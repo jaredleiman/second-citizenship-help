@@ -4,6 +4,8 @@
 (function () {
   "use strict";
 
+  var INQUIRY_ENDPOINT = "https://second-citizenship-inquiries.jaredleiman.workers.dev";
+
   var COUNTRY_ROUTES = {
     Italy: ["Descent", "Marriage", "Residency", "Investment"],
     Poland: ["Descent", "Marriage", "Residency"],
@@ -653,20 +655,79 @@
         return;
       }
 
+      var errorEl = form.querySelector("[data-form-error]");
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+      }
+
       var chosenCountry = countrySelect.value;
       var chosenRoute = routeSelect.value;
+      var payload = {};
+      var fd = new FormData(form);
+      fd.forEach(function (value, key) {
+        var strVal = String(value);
+        if ((key === "consent" || key === "marketing_opt_in") && strVal === "on") {
+          strVal = "Yes";
+        }
+        if (Object.prototype.hasOwnProperty.call(payload, key)) {
+          payload[key] = payload[key] + ", " + strVal;
+        } else {
+          payload[key] = strVal;
+        }
+      });
+      payload._page = window.location.href;
 
-      if (confirmationPanel && confirmationText) {
-        confirmationText.textContent =
-          "Thank you. In the live service, this inquiry would now go to one independent firm for " +
-          chosenCountry +
-          " and " +
-          chosenRoute +
-          ". That firm replies to you directly. Second Citizenship Help does not review or decide cases.";
-        form.hidden = true;
-        confirmationPanel.hidden = false;
-        confirmationPanel.focus();
-      }
+      submitBtn.disabled = true;
+
+      fetch(INQUIRY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Request failed");
+          }
+          return response.json();
+        })
+        .then(function (result) {
+          if (!result || result.ok !== true) {
+            throw new Error("Submission rejected");
+          }
+          if (confirmationPanel && confirmationText) {
+            confirmationText.textContent =
+              "Thank you. Your inquiry has been sent to one independent firm for " +
+              chosenCountry +
+              " and " +
+              chosenRoute +
+              ". That firm replies to you directly. Second Citizenship Help does not review or decide cases.";
+            form.hidden = true;
+            confirmationPanel.hidden = false;
+            confirmationPanel.focus();
+          }
+        })
+        .catch(function () {
+          if (!errorEl) {
+            errorEl = document.createElement("p");
+            errorEl.setAttribute("role", "alert");
+            errorEl.setAttribute("data-form-error", "");
+            errorEl.style.color = "var(--error, #9B2226)";
+            errorEl.style.fontSize = "0.9rem";
+            errorEl.style.fontWeight = "600";
+            errorEl.style.margin = "0.7rem 0 0";
+            if (statusHint && statusHint.parentNode === form) {
+              form.insertBefore(errorEl, statusHint.nextSibling);
+            } else if (submitBtn && submitBtn.parentNode === form) {
+              form.insertBefore(errorEl, submitBtn.nextSibling);
+            } else {
+              form.appendChild(errorEl);
+            }
+          }
+          errorEl.textContent = "Something went wrong sending your inquiry — please try again.";
+          errorEl.hidden = false;
+          submitBtn.disabled = false;
+        });
     });
 
     if (resetBtn && confirmationPanel) {
