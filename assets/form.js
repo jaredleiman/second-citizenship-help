@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var INQUIRY_ENDPOINT = "https://second-citizenship-inquiries.jaredleiman.workers.dev";
+  var FORMSPREE_ENDPOINT = "https://formspree.io/f/mbgyjgje";
 
   var COUNTRY_ROUTES = {
     Italy: ["Descent", "Marriage", "Residency", "Investment"],
@@ -677,22 +677,34 @@
         }
       });
       payload._page = window.location.href;
+      payload._subject =
+        "New inquiry — " +
+        (payload.target_country || chosenCountry) +
+        " / " +
+        (payload.route || chosenRoute) +
+        " — " +
+        (payload.full_name ? payload.full_name.trim() : "");
 
       submitBtn.disabled = true;
 
-      fetch(INQUIRY_ENDPOINT, {
+      fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify(payload)
       })
         .then(function (response) {
           if (!response.ok) {
             throw new Error("Request failed");
           }
-          return response.json();
+          return response.json().catch(function () {
+            return { ok: true };
+          });
         })
         .then(function (result) {
-          if (!result || result.ok !== true) {
+          if (result && (result.ok === false || (Array.isArray(result.errors) && result.errors.length > 0))) {
             throw new Error("Submission rejected");
           }
           if (confirmationPanel && confirmationText) {
