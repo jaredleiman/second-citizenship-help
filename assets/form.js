@@ -7,6 +7,7 @@
   var FORMSPREE_ENDPOINT = "https://formspree.io/f/mbgyjgje";
 
   var COUNTRY_ROUTES = {
+    Australia: ["Descent", "Reacquisition", "Residency"],
     Italy: ["Descent", "Marriage", "Residency", "Investment"],
     Poland: ["Descent", "Marriage", "Residency"],
     Germany: ["Descent", "Marriage", "Residency"],
@@ -44,6 +45,7 @@
     Colombia: ["Descent", "Residency"],
     "United Arab Emirates": ["Residency"],
     "South Korea": ["Descent", "Residency", "Investment"],
+    "Sri Lanka": ["Descent", "Reacquisition", "Residency"],
     India: ["OCI Status"],
     Canada: ["Descent"],
     Jamaica: ["Descent", "Marriage"],
@@ -53,6 +55,7 @@
     Armenia: ["Descent"],
     Vietnam: ["Descent", "Residency", "Investment"],
     Uruguay: ["Descent", "Residency"],
+    Venezuela: ["Descent", "Reacquisition"],
     "Costa Rica": ["Descent", "Residency"],
     Slovenia: ["Descent"],
     Kosovo: ["Descent"],
@@ -89,7 +92,8 @@
     "United Kingdom": ["Descent"],
     Netherlands: ["Descent"],
     Luxembourg: ["Descent"],
-    Nicaragua: ["Descent", "Residency"]
+    Nicaragua: ["Descent", "Residency"],
+    "New Zealand": ["Descent", "Residency"]
   };
 
   var CBI_COUNTRIES = [
