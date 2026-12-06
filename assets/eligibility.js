@@ -292,6 +292,46 @@
         ]
       },
       {
+        id: 'ecuador',
+        name: 'Ecuador',
+        guide: 'ecuador.html',
+        routes: [
+          {
+            id: 'marriage',
+            name: 'Naturalization through marriage or de facto union',
+            source: 'Ecuador guide, "Naturalization by marriage or de facto union"',
+            summary: 'Ecuadorian nationality by marriage or registered de facto union under the Organic Law of Human Mobility: two years from the marriage or union inscription, principal domicile in Ecuador, and a valid regular residence status.',
+            openWhy: 'Under the Organic Law of Human Mobility (LOMH), administered by the Cancilleria, a foreign national married to an Ecuadorian citizen, or joined in a legally registered de facto union (union de hecho), may petition for Ecuadorian nationality once at least two years have elapsed since the marriage ceremony or the civil-registry inscription of the union \u2014 provided the couple\u2019s principal domicile is inside Ecuador and the foreign spouse holds a valid regular migratory status at filing. The process includes formal document vetting and a personal interview with the Cancilleria, and Ecuadorian nationality is never forfeited by acquiring another nationality.',
+            questions: [
+              {
+                id: 'two-years',
+                text: 'Have at least two years passed since your marriage to an Ecuadorian citizen, or since the civil-registry inscription of your registered de facto union (union de hecho) with an Ecuadorian citizen?',
+                failIf: 'no',
+                note: 'The LOMH two-year span runs from the marriage ceremony or the civil-registry inscription of the union de hecho. Marriage to an Ecuadorian citizen alone, before that span elapses, confers nothing, and naturalization cannot be claimed from overseas.'
+              },
+              {
+                id: 'domicile-ecuador',
+                text: 'Is your principal domicile \u2014 yours and your spouse\u2019s \u2014 inside Ecuador?',
+                failIf: 'no',
+                note: 'Marriage to an Ecuadorian citizen does not confer naturalization from overseas. The couple must maintain their principal domicile inside Ecuador.'
+              },
+              {
+                id: 'regular-status',
+                text: 'Do you hold a valid regular migratory status under the LOMH \u2014 not a temporary visitor stay, and not an asylum or international-protection-seeker category?',
+                failIf: 'no',
+                note: 'The foreign applicant must hold a valid regular residence category under the LOMH at filing. Temporary visitor stays and asylum or international-protection-seeker categories are expressly excluded from eligibility.'
+              },
+              {
+                id: 'interview-records',
+                text: 'Can you complete the Cancilleria\u2019s formal document vetting and personal interview, with a dossier of an updated Ecuadorian marriage certificate or registered union record, proof of your residence status and domicile, apostilled and translated foreign birth certificates, clean criminal clearances, and identity documents for both spouses?',
+                dependsIf: 'no',
+                note: 'Applicants complete formal document vetting and a personal interview conducted by the Cancilleria; once the administrative naturalization act issues, registration for an Ecuadorian cedula with the Civil Registry is mandatory. Dossiers depend on the updated marriage or union record showing two years elapsed, residence and domicile proof, apostilled and translated birth certificates, clean criminal clearances, and identity documents for both spouses.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'finland',
         name: 'Finland',
         guide: 'finland.html',
@@ -720,6 +760,53 @@
         ]
       },
       {
+        id: 'israel',
+        name: 'Israel',
+        guide: 'israel.html',
+        routes: [
+          {
+            id: 'marriage',
+            name: 'Status for spouses of Israeli citizens (Gradual Process)',
+            source: 'Israel guide, "Status for spouses of Israeli citizens (Gradual Process)"',
+            summary: 'PIBA\u2019s multi-year Gradual Process (Halich Medorag) for a foreign spouse of an Israeli citizen who does not independently qualify under the Law of Return: advance entry clearance, a preliminary B/1 stage, then four years on an A/5 temporary residence permit with the couple\u2019s center of life in Israel.',
+            openWhy: 'When a foreign national marries an Israeli citizen and does not independently qualify under the Law of Return, the route is the Population and Immigration Authority\u2019s Gradual Process (Halich Medorag), applied for inside Israel with advance entry clearance obtained before the foreign spouse travels. For legally married couples it generally spans about four and a half years once approved: a preliminary stage of around six months on a B/1 work visa (which does not count toward the core clock), then four years on an A/5 temporary residence visa carrying an Israeli identity number, work authorization, and national health coverage. On satisfying the presence rules \u2014 residing in Israel for at least three of the four A/5 years, with the final two years continuous \u2014 the foreign spouse may opt for Israeli citizenship or permanent residence.',
+            questions: [
+              {
+                id: 'law-of-return',
+                text: 'Do you independently qualify under the Law of Return \u2014 for example, as a Jew, a child or grandchild of a Jew, or the spouse of one of those?',
+                failIf: 'yes',
+                failOutcome: 'depends',
+                note: 'The Gradual Process is the route for a foreign spouse of an Israeli citizen who does not independently qualify under the Law of Return. Section 4A extends oleh rights to a child of a Jew, a grandchild of a Jew, the spouse of a Jew, and the spouses of children and grandchildren of a Jew, excluding anyone who was a Jew and voluntarily changed their religion. If that describes you, the Law of Return is the primary route and eligibility is assessed by the Jewish Agency or Nativ and finalized by the Israeli authorities \u2014 a firm needs to identify which track applies.'
+              },
+              {
+                id: 'legally-married',
+                text: 'Are you legally married to an Israeli citizen?',
+                failIf: 'no',
+                note: 'The Gradual Process described in the guide is for legally married couples. Marriage to an Israeli citizen never grants immediate or automatic citizenship, and the process cannot be completed from abroad as a quick consular filing.'
+              },
+              {
+                id: 'entry-center-of-life',
+                text: 'Can you obtain advance entry clearance and carry out the process inside Israel, keeping your center of life (merkaz hayim) in Israel throughout \u2014 an initial preliminary stage of around six months on a B/1 work visa, followed by four years on an A/5 temporary residence permit?',
+                failIf: 'no',
+                note: 'Advance entry clearance is required before a foreign spouse travels to Israel to begin the track, and the couple applies inside Israel through PIBA. The preliminary B/1 stage does not count toward the core four-year A/5 residency clock, and throughout those years PIBA verifies that the couple maintains its center of life inside Israel.'
+              },
+              {
+                id: 'presence',
+                text: 'Can you meet the physical presence rules: residing in Israel for at least three of the four A/5 years, with the final two years continuous?',
+                dependsIf: 'no',
+                note: 'Citizenship or permanent residence at the end of the Gradual Process turns on satisfying those presence rules across the four A/5 years.'
+              },
+              {
+                id: 'genuine-marriage-records',
+                text: 'Can you document a genuine, ongoing shared life in Israel \u2014 apostilled foreign birth, marriage, and prior single-status or divorce records translated into Hebrew, police clearances, leases, utility statements, joint bank records, correspondence, and personal affidavits \u2014 and go through PIBA\u2019s joint and separate interviews and periodic audits?',
+                dependsIf: 'no',
+                note: 'Throughout the A/5 years PIBA conducts joint and separate interviews and periodic audits verifying that the marriage is genuine and that the couple\u2019s center of life remains in Israel; the supporting record categories in the question are the guide\u2019s evidence list for that verification.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'italy',
         name: 'Italy',
         guide: 'italy.html',
@@ -798,6 +885,40 @@
                 text: 'Can you provide clean criminal clearances from your country of origin and every country where you have resided since age fourteen?',
                 dependsIf: 'no',
                 note: 'Statutory conditions include clean criminal clearances from countries of origin and residence since age fourteen.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'jamaica',
+        name: 'Jamaica',
+        guide: 'jamaica.html',
+        routes: [
+          {
+            id: 'marriage',
+            name: 'Registration as a citizen by marriage (Form R1)',
+            source: 'Jamaica guide, "Registration as a citizen by marriage"',
+            summary: 'Registration as a Jamaican citizen by marriage on Form R1 through PICA, for husbands and wives of Jamaican citizens: no minimum marriage duration and no prior residence in Jamaica stated, with published fees of JMD $50,000 filed locally or USD $300 filed overseas.',
+            openWhy: 'Marriage to a Jamaican citizen makes a spouse eligible to apply for registration as a citizen by marriage \u2014 it does not confer citizenship automatically on the wedding date. Since the 1993 gender-equal constitutional amendment, both husbands and wives petition on Form R1, submitted in duplicate either directly at PICA offices in Jamaica or through a Jamaican diplomatic or consular post abroad; no prior residence in Jamaica is required, and Jamaica permits dual citizenship. Published fees are JMD $50,000 when lodged locally at PICA or USD $300 when filed overseas through Jamaican embassies and consulates in the United States.',
+            questions: [
+              {
+                id: 'spouse-jamaican',
+                text: 'Are you married to a Jamaican citizen?',
+                failIf: 'no',
+                note: 'Registration by marriage is open to the husband or wife of a Jamaican citizen, and the guide states no minimum length of marriage for Form R1. Marriage alone confers eligibility to apply, not citizenship itself.'
+              },
+              {
+                id: 'police-record',
+                text: 'Can you obtain a police clearance from your country of residence issued within the last six months?',
+                dependsIf: 'no',
+                note: 'The Form R1 dossier requires a recent police clearance issued within the preceding six months from the applicant\u2019s country of residence; an older record does not meet the stated requirement.'
+              },
+              {
+                id: 'dossier',
+                text: 'Can you assemble the full Form R1 dossier: the application in duplicate, an original or certified marriage certificate, original birth certificates and valid passports for both spouses, two certified passport photographs, and a formal cover letter addressed to the Minister of National Security and Justice?',
+                dependsIf: 'no',
+                note: 'A complete Form R1 marriage dossier contains exactly those items, filed either at PICA in Jamaica (JMD $50,000) or through a Jamaican embassy or consulate abroad (USD $300 in the United States). Name differences between birth and marriage records need official marriage certificates or deed polls tying every change together, or the application stalls.'
               }
             ]
           }
@@ -1320,6 +1441,40 @@
         ]
       },
       {
+        id: 'serbia',
+        name: 'Serbia',
+        guide: 'serbia.html',
+        routes: [
+          {
+            id: 'marriage',
+            name: 'Admission through marriage (Article 17)',
+            source: 'Serbia guide, "Admission through marriage (Article 17)"',
+            summary: 'Admission to Serbian citizenship for the foreign spouse of a Serbian citizen under Article 17: at least three years of marriage plus approved permanent settlement (stalno nastanjenje) in Serbia, with a certified written statement that the applicant considers Serbia their own state.',
+            openWhy: 'Under Article 17 of the Law on Citizenship of the Republic of Serbia, a foreign spouse who meets two concurrent conditions \u2014 at least three years of marriage to a Serbian citizen and approved permanent settlement (stalno nastanjenje) in Serbia \u2014 may be admitted to Serbian citizenship on submitting a certified written statement declaring that they consider the Republic of Serbia their own state. Unlike standard Article 14 naturalisation, Article 17 does not require the spouse to release their prior foreign citizenship.',
+            questions: [
+              {
+                id: 'married-three-years',
+                text: 'Have you been married to your Serbian-citizen spouse for at least three years?',
+                failIf: 'no',
+                note: 'Article 17 requires at least three years of marriage to a Serbian citizen as one of its two concurrent conditions; the marriage threshold and the permanent-settlement condition must both be met before applying.'
+              },
+              {
+                id: 'permanent-settlement',
+                text: 'Do you hold approved permanent settlement (stalno nastanjenje) in the Republic of Serbia?',
+                failIf: 'no',
+                note: 'Article 17 strictly requires approved permanent settlement inside Serbia in addition to the three years of marriage. It does not open an overseas consular admission route: spouses who have been married for three years while living abroad do not qualify until permanent settlement in Serbia is approved.'
+              },
+              {
+                id: 'statement-records',
+                text: 'Can you submit the certified written statement declaring that you consider the Republic of Serbia your own state, supported by the Serbian-recognized marriage certificate, proof of your spouse\u2019s Serbian citizenship, your permanent settlement approval, and identity records?',
+                dependsIf: 'no',
+                note: 'Once both Article 17 conditions are satisfied, admission turns on that certified allegiance statement and the supporting documentation the guide lists. Article 17 exempts the spouse from releasing prior foreign citizenship, unlike standard Article 14 naturalisation.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'slovakia',
         name: 'Slovakia',
         guide: 'slovakia.html',
@@ -1444,6 +1599,68 @@
         ]
       },
       {
+        id: 'switzerland',
+        name: 'Switzerland',
+        guide: 'switzerland.html',
+        routes: [
+          {
+            id: 'marriage',
+            name: 'Facilitated naturalisation for spouses (Article 21)',
+            source: 'Switzerland guide, "Marriage: Article 21 facilitated naturalisation in Switzerland and abroad"',
+            summary: 'Federal facilitated naturalisation under Article 21 SCA for spouses of Swiss citizens, on two tracks: in Switzerland, three years of marital union plus five years of Swiss residence; abroad, six years of marital union plus close ties to Switzerland.',
+            openWhy: 'Article 21 of the Swiss Citizenship Act (SCA) and Ordinance SR 141.01 give the foreign spouse of a Swiss citizen a facilitated naturalisation track. Living in Switzerland, the spouse must have been married to and living in a stable marital union with the Swiss citizen for at least three years and have resided in Switzerland for a total of five years, including the entire twelve months immediately before applying, with successful integration (B1 spoken and A2 written proficiency in German, French, or Italian among it). Living abroad, the spouse must have been married and living in marital union for at least six years and prove close ties to Switzerland. Switzerland has permitted unrestricted dual citizenship since January 1, 1992.',
+            questions: [
+              {
+                id: 'spouse-eligible',
+                text: 'Did your spouse already hold Swiss citizenship when you married \u2014 that is, they did not acquire it through ordinary naturalisation after the marriage \u2014 and is your spouse still living?',
+                failIf: 'no',
+                note: 'Across both Article 21 tracks, facilitated naturalisation is generally excluded where the Swiss spouse acquired Swiss citizenship through ordinary naturalisation after the marriage took place, or where the Swiss spouse died before the application was filed.'
+              },
+              {
+                id: 'lives-in-switzerland',
+                text: 'Do you live in Switzerland with your Swiss spouse?',
+                note: 'Article 21 runs on two tracks depending on residence: a domestic track for spouses residing in Switzerland and an abroad track for spouses residing outside it. The conditions differ, so the questions that follow track the one you are on.'
+              },
+              {
+                id: 'union-three-years',
+                text: 'Have you been married to, and living in a stable marital union with, your Swiss spouse for at least three years?',
+                showIf: { q: 'lives-in-switzerland', is: 'yes' },
+                failIf: 'no',
+                note: 'The domestic track (Article 21(1)) requires at least three years of marriage and stable marital union alongside the Swiss residence requirement.'
+              },
+              {
+                id: 'residence-five-years',
+                text: 'Have you resided in Switzerland for a total of five years, including the entire twelve months immediately before applying?',
+                showIf: { q: 'lives-in-switzerland', is: 'yes' },
+                failIf: 'no',
+                note: 'Article 21(1) requires five total years of residence in Switzerland, and the twelve months immediately preceding the application must be spent in Switzerland in full.'
+              },
+              {
+                id: 'integration',
+                text: 'Can you prove successful integration: respect for public order and constitutional values, B1 spoken and A2 written proficiency in German, French, or Italian, and economic participation with no unrepaid social assistance during the prior three years?',
+                showIf: { q: 'lives-in-switzerland', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Domestic applicants must prove successful integration under Ordinance SR 141.01, including the B1 oral and A2 written language levels in a Swiss national language and economic self-sufficiency. Supporting dossiers combine marriage and marital-union declarations, residence permits, language credentials, criminal, debt-enforcement, and tax compliance extracts, and integration references.'
+              },
+              {
+                id: 'union-six-years',
+                text: 'Have you been married to, and living in a marital union with, your Swiss spouse for at least six years?',
+                showIf: { q: 'lives-in-switzerland', is: 'no' },
+                failIf: 'no',
+                note: 'The abroad track (Article 21(2)) requires at least six years of marriage and marital union for a spouse residing outside Switzerland.'
+              },
+              {
+                id: 'close-ties',
+                text: 'Can you prove close ties to Switzerland \u2014 regular visits, competence in a Swiss national language, familiarity with Swiss society, and active Swiss contacts?',
+                showIf: { q: 'lives-in-switzerland', is: 'no' },
+                dependsIf: 'no',
+                note: 'Article 21(2) turns on provable close ties to Switzerland alongside the six years of marital union; supporting dossiers combine marriage and marital-union declarations, close-ties records, language credentials, and compliance extracts.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'ukraine',
         name: 'Ukraine',
         guide: 'ukraine.html',
@@ -1546,7 +1763,12 @@
     'italy/marriage': 'Marriage',
     'mexico/marriage': 'Marriage',
     'portugal/marriage': 'Marriage',
-    'spain/marriage': 'Marriage'
+    'spain/marriage': 'Marriage',
+    'ecuador/marriage': 'Marriage',
+    'israel/marriage': 'Marriage',
+    'jamaica/marriage': 'Marriage',
+    'serbia/marriage': 'Marriage',
+    'switzerland/marriage': 'Marriage'
   };
 
   function formRouteFor(countryId, routeId) {
@@ -1783,6 +2005,38 @@
       'married-one-year': 'Married 1+ year at filing, no legal or de facto separation',
       'registry-exams': 'Marriage recorded in the Spanish Civil Registry; CCSE and DELE A2 passable',
       'criminal-record': 'Can prove civic conduct through clean criminal clearances'
+    },
+    'ecuador/marriage': {
+      'two-years': '2+ years since the marriage or registered de facto union',
+      'domicile-ecuador': 'Principal domicile inside Ecuador',
+      'regular-status': 'Holds a valid regular LOMH residence status (not visitor or asylum categories)',
+      'interview-records': 'Can complete Cancilleria vetting and interview with the full dossier'
+    },
+    'israel/marriage': {
+      'law-of-return': 'Independently qualifies under the Law of Return',
+      'legally-married': 'Legally married to an Israeli citizen',
+      'entry-center-of-life': 'Can enter with advance clearance and keep center of life in Israel (B/1 stage, then 4 years A/5)',
+      'presence': 'Can meet the presence rules (3 of 4 A/5 years in Israel, final 2 continuous)',
+      'genuine-marriage-records': 'Can document genuine shared life and pass PIBA interviews and audits'
+    },
+    'jamaica/marriage': {
+      'spouse-jamaican': 'Married to a Jamaican citizen',
+      'police-record': 'Can obtain a police clearance issued within the last 6 months',
+      'dossier': 'Can assemble the full Form R1 dossier in duplicate'
+    },
+    'serbia/marriage': {
+      'married-three-years': 'Married to a Serbian citizen for 3+ years',
+      'permanent-settlement': 'Holds approved permanent settlement (stalno nastanjenje) in Serbia',
+      'statement-records': 'Can file the certified allegiance statement with the supporting records'
+    },
+    'switzerland/marriage': {
+      'spouse-eligible': 'Spouse held Swiss citizenship at the marriage and is still living',
+      'lives-in-switzerland': 'Lives in Switzerland with the Swiss spouse',
+      'union-three-years': 'Married and in stable marital union for 3+ years (domestic track)',
+      'residence-five-years': '5 total years of Swiss residence, incl. the full final 12 months',
+      'integration': 'Integration proven: B1 spoken / A2 written language, public order, self-sufficiency',
+      'union-six-years': 'Married and in marital union for 6+ years (abroad track)',
+      'close-ties': 'Can prove close ties to Switzerland'
     }
   };
 
