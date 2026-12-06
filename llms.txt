@@ -97,6 +97,13 @@ Second Citizenship Help is a matching service, not a law firm. It publishes fact
 - [Luxembourg](luxembourg.html): Luxembourg permanently closed Article 89 (1900 ancestor) recovery on December 31, 2025; only Article 23 Case 1 option (parent, adoptive parent, or grandparent, in-person signing in Luxembourg) and Article 7 remain open.
 - [Nicaragua](nicaragua.html): Nicaragua eliminated dual nationality on January 16, 2026 (Ley 1268, Art. 25/23, unsettled retroactivity for US-born duals) and repealed Law 694 in August 2024, leaving descent and MINT/DGME annual temporary residency without published USD thresholds.
 
+## Route Guides and Law-Change Tracker
+
+- [Citizenship by Descent](citizenship-by-descent.html): Every descent route documented in the country guides, grouped by region — generational limits, registration and retention rules, and restoration routes across 63 countries.
+- [Citizenship by Marriage](citizenship-by-marriage.html): Every spousal route documented in the country guides across 16 countries — declarations, facilitated naturalisation, and status processes.
+- [Residency and Investor Routes](residency-routes.html): Every residency and investor residency route documented in the country guides across 53 countries, plus the 6 citizenship-by-investment programs listed separately.
+- [Citizenship Law Changes](citizenship-law-changes.html): A dated, newest-first tracker of the law changes documented in the country guides — statutes, court judgments, closures, thresholds, and upcoming deadlines.
+
 ## Site Information
 
 - [Directory Home](index.html): Overview of how single-firm matching works, country index, and inquiry form.
