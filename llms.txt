@@ -103,6 +103,7 @@ Second Citizenship Help is a matching service, not a law firm. It publishes fact
 - [Citizenship by Marriage](citizenship-by-marriage.html): Every spousal route documented in the country guides across 16 countries — declarations, facilitated naturalisation, and status processes.
 - [Residency and Investor Routes](residency-routes.html): Every residency and investor residency route documented in the country guides across 53 countries, plus the 6 citizenship-by-investment programs listed separately.
 - [Citizenship Law Changes](citizenship-law-changes.html): A dated, newest-first tracker of the law changes documented in the country guides — statutes, court judgments, closures, thresholds, and upcoming deadlines.
+- [Eligibility Checker](eligibility-checker.html): A browser-only question tool covering twelve descent, restoration, declaration, and reacquisition routes (Italy, Poland, Ireland, Germany restoration and Section 5, Canada, Croatia, Greece, Mexico, Philippines, Austria, Lithuania); every question is drawn from the matching country guide, and no answers leave the visitor's browser.
 
 ## Site Information
 
