@@ -154,6 +154,54 @@
         ]
       },
       {
+        id: 'france',
+        name: 'France',
+        guide: 'france.html',
+        routes: [
+          {
+            id: 'descent-cnf',
+            name: 'Nationality by filiation (proof through a CNF)',
+            source: 'France guide, "Nationality by filiation and proof through a CNF"',
+            summary: 'French nationality transmitted by filiation from a French parent, proved for adults born abroad through a certificat de nationalité française (CNF) — subject to the Article 30-3 fifty-year non-use bar.',
+            openWhy: 'Under Article 18 of the French Civil Code, a child is French at birth whenever at least one parent held French nationality on the date of birth, and French law sets no fixed generational limit on filiation itself, so long as each link in the chain remained legally French when the next child was born. Adults born abroad prove that status through a certificat de nationalité française (CNF) issued by the clerk of the competent judicial court. France permits multiple nationalities.',
+            questions: [
+              {
+                id: 'parent-french',
+                text: 'Did at least one of your parents hold French nationality on the date of your birth, with your legal parentage (filiation) established during your minority?',
+                openIf: 'yes',
+                note: 'Under Article 18 of the Civil Code, a child is French at birth whenever at least one parent holds French nationality on the date of birth, provided legal parentage (filiation) is validly established during the child\u2019s minority. An adult born abroad proves that status with a certificat de nationalité française (CNF); consulates rarely issue a first French passport purely on an ancestor\u2019s civil birth extract.'
+              },
+              {
+                id: 'direct-line',
+                text: 'Do you have a French ancestor in your direct line — a grandparent or earlier ancestor — from whom French nationality could have passed down, generation by generation, to you?',
+                showIf: { q: 'parent-french', is: 'no' },
+                failIf: 'no',
+                note: 'Filiation itself has no fixed numerical generation limit, but nationality must have passed across every generation: each link in the chain must have remained legally French when the next child was born. Without a French ancestor in the direct line, there is no status for a CNF to attest.'
+              },
+              {
+                id: 'fifty-years',
+                text: 'Has your family lived continuously outside France for more than fifty years?',
+                showIf: { q: 'direct-line', is: 'yes' },
+                note: 'Article 30-3 of the Civil Code is engaged where the French ascendants have resided continuously outside France for over fifty years. Within that period the fifty-year bar does not apply, though the chain still has to be proved link by link before a CNF can issue.'
+              },
+              {
+                id: 'possession-detat',
+                text: 'During that time, did you, or the parent who would transmit nationality to you, show possession d\u2019état de Français — for example, holding a French passport or national identity card, or being actively registered at a French consulate?',
+                showIf: { q: 'fifty-years', is: 'yes' },
+                failIf: 'no',
+                note: 'Where the French ascendants have resided continuously outside France for over fifty years, a descendant may not prove French nationality by filiation unless either the claimant or the parent capable of transmitting nationality demonstrated possession d\u2019état de Français during that half-century, such as holding a French passport, national identity card, or active consular registration. Without it, Article 30-3 bars proof of filiation altogether, and courts may record loss by desuetude under Article 23-6.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the chain with full French civil status extracts, proof of the transmitting parent\u2019s French nationality, and legalized foreign birth and marriage records for each generation?',
+                dependsIf: 'no',
+                note: 'CNF files rest on full French civil status extracts, proof of the transmitting parent\u2019s French nationality, historical consular or identity records establishing possession d\u2019état where relevant, and legalized foreign vital records. The CNF does not create citizenship; it formally attests that the holder already possesses French nationality.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'germany',
         name: 'Germany',
         guide: 'germany.html',
@@ -250,6 +298,46 @@
                 text: 'Has every intervening marriage and birth in your line been recorded in Greek civil registers (through a consulate and the Special Civil Registry, the Eidiko Lixiarcheio), or can those recordings still be made?',
                 dependsIf: 'no',
                 note: 'Where an ancestor emigrated generations ago, every subsequent marriage and birth down to the applicant must be recorded through Greek consular channels and the Special Civil Registry (Eidiko Lixiarcheio) so the municipality can register the family status continuously.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'hungary',
+        name: 'Hungary',
+        guide: 'hungary.html',
+        routes: [
+          {
+            id: 'simplified-naturalisation',
+            name: 'Simplified naturalisation by descent',
+            source: 'Hungary guide, "Citizenship by descent: simplified naturalisation and verification"',
+            summary: 'Simplified naturalisation for descendants of Hungarian citizens: no residence in Hungary and no generational cap, but a non-negotiable spoken Hungarian interview and a handwritten Hungarian biography. A separate verification track confirms citizenship already held by birth, with no language interview.',
+            openWhy: 'Simplified naturalisation under Act LV of 1993 (as amended in 2010) lets a non-citizen who documents descent from an ancestor who held Hungarian citizenship naturalise without residing in Hungary and without a fixed generational limit, provided the applicant can converse in Hungarian at interview and submit a handwritten Hungarian biography. Where citizenship already passed by birth through an unbroken chain, verification of Hungarian citizenship (állampolgárság megállapítása) confirms it instead, and no language interview applies. Hungary allows dual and multiple citizenship.',
+            questions: [
+              {
+                id: 'hungarian-ancestor',
+                text: 'Do you have an ancestor who held Hungarian citizenship — including an ancestor born in territory that belonged to the Kingdom of Hungary before the post-World War I border changes?',
+                failIf: 'no',
+                note: 'Simplified naturalisation applies to non-citizens who can document descent from an ancestor who held Hungarian citizenship, including ancestors born in territories that belonged to the Kingdom of Hungary prior to post-World War I border changes, or who credibly establish Hungarian origin. Without such an ancestor the ancestry tracks do not open; regular naturalisation is a separate route requiring eight years of continuous registered residence in Hungary.'
+              },
+              {
+                id: 'unbroken-chain',
+                text: 'Might you already be a Hungarian citizen by birth — through a Hungarian parent or grandparent whose citizenship passed to each generation without lapsing under the historical loss rules?',
+                note: 'Verification of Hungarian citizenship confirms nationality already held from birth through an unbroken legal chain from a Hungarian parent or grandparent, and because it confirms preexisting nationality rather than granting naturalisation, no Hungarian language interview applies to verification cases. Whether a family line remained unbroken depends on the historical nationality rules in force at each generation\u2019s emigration, marriage, and birth dates — historical departures and pre-1957 marriage laws often break the chain.'
+              },
+              {
+                id: 'spoken-hungarian',
+                text: 'Can you hold a genuine, unscripted two-way conversation in Hungarian with a consular officer about your life and family history, and write a short autobiographical statement (önéletrajz) by hand in Hungarian?',
+                showIf: { q: 'unbroken-chain', is: 'no' },
+                failIf: 'no',
+                note: 'The language screen in simplified naturalisation is non-negotiable: consular officials conduct a two-way conversation in Hungarian about the applicant\u2019s life and family history and require a handwritten autobiographical statement composed in Hungarian. Formal academic language certificates are not required, but an applicant who cannot hold an unscripted exchange in Hungarian will not clear intake — and where the citizenship chain was broken, simplified naturalisation is the sole ancestry path, so this gate decides the case.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document every generation with civil or church birth, marriage, and death records, archival extracts showing the ancestor\u2019s Hungarian status, and official translations into Hungarian?',
+                dependsIf: 'no',
+                note: 'Both tracks rest on historical church or civil birth, marriage, and death records for each generation, archival registry extracts showing the ancestor\u2019s Hungarian status, official translations into Hungarian, and clean criminal record standing. Records for ancestors from pre-1920 Kingdom of Hungary territories are often stored in archives in present-day Slovakia, Romania, Serbia, Ukraine, or Croatia, and incomplete vital records or mismatched spellings stall verification of the ancestral link.'
               }
             ]
           }
@@ -498,6 +586,275 @@
             ]
           }
         ]
+      },
+      {
+        id: 'portugal',
+        name: 'Portugal',
+        guide: 'portugal.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by descent (children and grandchildren)',
+            source: 'Portugal guide, "Nationality by descent"',
+            summary: 'Portuguese nationality by origin for children of Portuguese nationals, and conditionally for grandchildren who prove effective ties to the Portuguese community, including sufficient command of the Portuguese language.',
+            openWhy: 'Under Law No. 37/81, children born abroad to a Portuguese father or mother acquire Portuguese nationality by origin once their birth is registered in the Portuguese civil registry, with no language test and no residence in Portugal. Grandchildren of an original Portuguese citizen who never lost Portuguese nationality may also claim nationality by origin from abroad, provided they establish effective ties to the Portuguese community, demonstrated primarily through sufficient command of the Portuguese language, together with clean criminal record clearances.',
+            questions: [
+              {
+                id: 'parent-portuguese',
+                text: 'Is at least one of your parents a Portuguese citizen?',
+                openIf: 'yes',
+                note: 'Under Law No. 37/81, children born abroad to a Portuguese father or mother acquire Portuguese nationality by origin once their birth is registered in the Portuguese civil registry or declared before civil registry authorities. No language test or residency in Portugal applies to a direct child of a Portuguese national.'
+              },
+              {
+                id: 'grandparent-portuguese',
+                text: 'Is at least one of your grandparents an original Portuguese citizen?',
+                showIf: { q: 'parent-portuguese', is: 'no' },
+                failIf: 'no',
+                note: 'Beyond the grandchild generation there is no unconditional overseas descent path: under Organic Law No. 1/2026, great-grandchildren do not receive an unconditional overseas descent path, and their statutory provision depends on lawful residence in Portugal and additional statutory criteria. The same law repealed the former Sephardic descent route.'
+              },
+              {
+                id: 'grandparent-kept',
+                text: 'Did that grandparent keep Portuguese nationality — that is, never lose it?',
+                showIf: { q: 'grandparent-portuguese', is: 'yes' },
+                failIf: 'no',
+                note: 'The grandchild category covers grandchildren of an original Portuguese citizen who never lost Portuguese nationality, and the guide lists verifying that the Portuguese grandparent never lost nationality among the checks a grandchild claim turns on. Where the intervening parent (the child of the Portuguese grandparent) is alive, registering that parent first often simplifies the next generation\u2019s claim into a direct parent-child filing.'
+              },
+              {
+                id: 'language-ties',
+                text: 'Can you demonstrate effective ties to the Portuguese community, in particular sufficient command of the Portuguese language?',
+                showIf: { q: 'grandparent-portuguese', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Grandchild claims are conditional rather than automatic: applicants must establish effective ties to the Portuguese community (laços de efetiva ligação), demonstrated primarily through sufficient command of the Portuguese language. Filing without language proof results in rejection or prolonged suspension.'
+              },
+              {
+                id: 'criminal-record',
+                text: 'Can you provide clean criminal record clearances from the countries where you have lived?',
+                showIf: { q: 'grandparent-portuguese', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Grandchild dossiers center on full Portuguese civil registry birth records (assentos de nascimento) for the Portuguese ancestor, apostilled foreign civil birth and marriage certificates tracing unbroken parentage, Portuguese language credentials, and criminal record certificates from countries of residence.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'romania',
+        name: 'Romania',
+        guide: 'romania.html',
+        routes: [
+          {
+            id: 'article-11',
+            name: 'Restoration of citizenship (Article 11)',
+            source: 'Romania guide, "Restoration of citizenship by descent (Article 11)"',
+            summary: 'Restoration of Romanian citizenship for former citizens who lost it involuntarily — principally through the 1940 territorial separations — and their descendants up to the third degree, now with a B1 Romanian requirement for descendants aged 65 or younger.',
+            openWhy: 'Article 11 of Law No. 21/1991 lets individuals who held Romanian citizenship and lost it for reasons not imputable to them, or whose citizenship was stripped against their will, regain Romanian citizenship alongside their descendants up to the third degree (children, grandchildren, and great-grandchildren). Article 11 applicants are not required to move to Romania; the statute expressly permits keeping foreign nationality and maintaining permanent domicile abroad.',
+            questions: [
+              {
+                id: 'within-third-degree',
+                text: 'Are you within three degrees of the former Romanian citizen — their child, grandchild, or great-grandchild?',
+                failIf: 'no',
+                note: 'Article 11 sets a hard statutory ceiling at the third degree of descent (children, grandchildren, and great-grandchildren). Great-great-grandchildren cannot claim directly under Article 11 unless an eligible parent or grandparent restores citizenship first to establish a closer qualifying link.'
+              },
+              {
+                id: 'involuntary-loss',
+                text: 'Did your ancestor lose Romanian citizenship for reasons not their fault — for example through the 1940 territorial changes affecting Bessarabia, Northern Bukovina, or the Hertza region, or by having it stripped against their will?',
+                failIf: 'no',
+                note: 'Article 11 does not cover every emigrant from modern Romania: it turns on proving that the ancestor held Romanian citizenship and lost it for non-imputable or involuntary reasons, such as the 1940 territorial annexations. Families whose ancestors voluntarily renounced citizenship or emigrated outside Article 11\u2019s scope face the stricter Article 10 rules, which extend only to the second degree (children and grandchildren).'
+              },
+              {
+                id: 'language-exempt',
+                text: 'Are you over 65 years old, or are you the former Romanian citizen yourself?',
+                note: 'Under Law No. 14/2025, only individuals who were themselves former Romanian citizens seeking restoration and applicants older than 65 are exempt from proving B1 Romanian proficiency. Descendants aged 65 or younger must present an accredited B1 certificate or proof of at least three years of high-school or university studies in Romanian.'
+              },
+              {
+                id: 'b1-language',
+                text: 'Can you prove B1 Romanian — an accredited B1 certificate, or a transcript showing at least three years of high-school or higher education conducted in Romanian?',
+                showIf: { q: 'language-exempt', is: 'no' },
+                dependsIf: 'no',
+                note: 'Law No. 14/2025 requires Article 11 descendants under age 65 to prove Romanian language proficiency at least at level B1, through a certificate from an accredited Romanian university, the Romanian Language Institute, or Romanian cultural institutes, or a transcript showing at least three years of high-school or higher education conducted in Romanian. Under Emergency Ordinance (OUG) No. 16/2026, transitional files may supply the B1 credential through March 14, 2027, after which incomplete files face dismissal.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the line with apostilled or superlegalized birth, marriage, and death certificates for each generation, plus archival proof of the ancestor\u2019s historical Romanian citizenship and territory?',
+                dependsIf: 'no',
+                note: 'Evidence submitted to the National Authority for Citizenship (ANC) or consular posts relies on apostilled or superlegalized civil birth, marriage, and death certificates tracing unbroken lineage up to the third degree back to the pre-loss ancestor, archival proof confirming the ancestor\u2019s historical Romanian citizenship and territory, translated criminal record certificates (cazier judiciar), and statutory loyalty declarations.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'slovakia',
+        name: 'Slovakia',
+        guide: 'slovakia.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent (Section 7)',
+            source: 'Slovakia guide, "Citizenship by descent up to the third generation"',
+            summary: 'Citizenship by descent for children, grandchildren, and great-grandchildren of Czechoslovak citizens born on the territory of present-day Slovakia — no Slovak language exam, no residence requirement, and no renunciation of existing citizenship.',
+            openWhy: 'Amendments to Act No. 40/1993 Coll. in force since April 1, 2022 created a direct three-generation citizenship-by-descent avenue covering children, grandchildren, and great-grandchildren of Czechoslovak citizens born on the territory of the Slovak Republic, and 2026 amendments lifted the earlier preliminary residency permit hurdle for qualifying descendants. The ancestry pathway requires no Slovak language examination, no investment, and no renunciation of existing foreign citizenship.',
+            questions: [
+              {
+                id: 'within-three-generations',
+                text: 'Is the ancestor you rely on your parent, grandparent, or great-grandparent?',
+                failIf: 'no',
+                note: 'Eligibility stops strictly at the third generation (great-grandchildren); fourth-generation descendants cannot file directly under Section 7 of Act No. 40/1993 Coll.'
+              },
+              {
+                id: 'born-in-slovakia',
+                text: 'Was that ancestor born within the territory of the present-day Slovak Republic?',
+                failIf: 'no',
+                note: 'Slovakia\u2019s descent statute requires the qualifying ancestor to have been born within the territory of the present-day Slovak Republic. Ancestors born in Bohemia, Moravia, Transcarpathian regions, or borderland districts now outside Slovakia fail the territorial condition even if they held Czechoslovak documents.'
+              },
+              {
+                id: 'czechoslovak-citizen',
+                text: 'Did that ancestor actually hold Czechoslovak citizenship — rather than emigrating permanently from the Austro-Hungarian Empire before Czechoslovakia was founded on October 28, 1918 and never acquiring it?',
+                failIf: 'no',
+                note: 'The qualifying ancestor must both have been born inside present-day Slovak territory and have actually held Czechoslovak citizenship. Czechoslovakia came into existence on October 28, 1918 and existed until December 31, 1992, so evidence must confirm the ancestor actually acquired Czechoslovak nationality rather than leaving the Austro-Hungarian Empire earlier and never returning or registering.'
+              },
+              {
+                id: 'records',
+                text: 'Can you prove the ancestor\u2019s Czechoslovak citizenship and Slovak birthplace with archival records — for example a historical Czechoslovak passport, a 1930 or 1940 census sheet, or a domicile certificate (domovský list) — plus apostilled birth and marriage records for every generation?',
+                dependsIf: 'no',
+                note: 'Proving the ancestor\u2019s Czechoslovak citizenship is central to the Ministry of the Interior\u2019s examination. Core records include Slovak archival birth extracts confirming birthplace within modern Slovakia, historical Czechoslovak passports, census sheets (such as the 1930 or 1940 census), domicile certificates (domovský list), or citizenship confirmations, apostilled civil birth and marriage records for every generation connecting the applicant to the ancestor, clean criminal clearances, and certified Slovak translations.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'spain',
+        name: 'Spain',
+        guide: 'spain.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by origin and by option',
+            source: 'Spain guide, "Nationality by origin and by option" and "What changed in 2025"',
+            summary: 'Spanish nationality through a Spanish parent, or by option through a parent who was originally Spanish and born in Spain. A grandparent alone no longer opens a claim from abroad since the Democratic Memory Law window closed on October 22, 2025, though a reduced one-year residence track inside Spain remains.',
+            openWhy: 'Under Article 17.1.a of the Spanish Civil Code, children born to a Spanish father or mother hold Spanish nationality by origin. Under Article 20.1.b, individuals whose father or mother was originally Spanish and born in Spain may claim nationality by option from abroad with no upper age limit and no prior residence in Spain. Files backed by a timely Democratic Memory Law electronic receipt from before the October 22, 2025 cutoff continue to be processed.',
+            questions: [
+              {
+                id: 'spanish-parent',
+                text: 'Is at least one of your parents a Spanish citizen?',
+                openIf: 'yes',
+                note: 'Under Article 17.1.a of the Spanish Civil Code, children born to a Spanish father or mother hold Spanish nationality by origin (nacionalidad de origen), acquired automatically at birth.'
+              },
+              {
+                id: 'parent-originally-spanish',
+                text: 'Was your father or mother originally Spanish and born in Spain — even if they later lost Spanish nationality?',
+                showIf: { q: 'spanish-parent', is: 'no' },
+                openIf: 'yes',
+                note: 'Under Article 20.1.b of the Civil Code, individuals whose father or mother was originally Spanish and born in Spain may claim nationality by option (nacionalidad por opción) from abroad with no upper age limit and no prior residence in Spain.'
+              },
+              {
+                id: 'spanish-grandparent',
+                text: 'Do you have a grandparent who was originally Spanish?',
+                showIf: { q: 'parent-originally-spanish', is: 'no' },
+                failIf: 'no',
+                note: 'With the Democratic Memory Law expired, having a Spanish grandparent alone no longer creates a general right to claim citizenship from outside Spain, and a more remote ancestor alone creates none either. Most consular descent claims from abroad now depend on having a Spanish parent.'
+              },
+              {
+                id: 'dml-receipt',
+                text: 'Did you secure an official appointment request or electronic receipt under the Democratic Memory Law before the window closed at 23:59 on October 22, 2025?',
+                showIf: { q: 'spanish-grandparent', is: 'yes' },
+                openIf: 'yes',
+                note: 'The application window under Additional Provision 8 of the Democratic Memory Law (Law 20/2022) closed permanently to new filings at 23:59 on October 22, 2025; consulates and civil registries process only files backed by a timely electronic receipt generated before that cutoff.'
+              },
+              {
+                id: 'one-year-residence',
+                text: 'Could you first secure a lawful Spanish residence permit and then live continuously in Spain for one year?',
+                showIf: { q: 'dml-receipt', is: 'no' },
+                failIf: 'no',
+                dependsIf: 'yes',
+                note: 'Article 22.2.f of the Civil Code remains on the books: someone born outside Spain to a parent or grandparent who was originally Spanish qualifies for a reduced one-year legal residence track inside Spain, provided the applicant first secures a lawful Spanish residence permit and resides continuously in Spain for one year. Grandchildren who missed the Democratic Memory Law deadline must look to this route, so a firm would build the case around the residence step rather than a claim filed from abroad.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ukraine',
+        name: 'Ukraine',
+        guide: 'ukraine.html',
+        routes: [
+          {
+            id: 'territorial-origin',
+            name: 'Citizenship by territorial origin (Article 8)',
+            source: 'Ukraine guide, "Citizenship by territorial origin and regulated dual status"',
+            summary: 'Ukrainian citizenship for people with family or personal roots on Ukrainian territory before August 24, 1991. Since January 16, 2026, adult applicants must pass three state exams in person inside Ukraine.',
+            openWhy: 'Article 8 of the Law on Citizenship of Ukraine allows individuals with pre-August 24, 1991 family or personal territorial roots to claim Ukrainian citizenship by territorial origin, bypassing standard multi-year residency rules. Under Law No. 4502-IX, effective January 16, 2026, and Cabinet of Ministers Resolution No. 1412, citizens of listed partner states including the United States file a declaration of recognition instead of renouncing their existing nationality.',
+            questions: [
+              {
+                id: 'territorial-link',
+                text: 'Were you, or a parent, grandparent, or great-grandparent of yours, born or permanently resident before August 24, 1991 on territory that became Ukraine, or within a listed historic Ukrainian state formation?',
+                failIf: 'no',
+                note: 'Article 8 defines eligibility through historical territorial ties prior to Ukrainian independence on August 24, 1991: the applicant, or a parent, grandparent, great-grandparent, full or half sibling, child, or grandchild, must have been born or permanently resided before that date on territory that became Ukraine or within listed historic Ukrainian state formations. Without that pre-1991 link, the territorial-origin route does not open.'
+              },
+              {
+                id: 'aggressor-citizenship',
+                text: 'Do you hold citizenship of the Russian Federation?',
+                failIf: 'yes',
+                note: 'Holding citizenship of an aggressor state such as the Russian Federation is strictly prohibited under the Law No. 4502-IX framework and triggers loss of Ukrainian nationality, so it bars this route regardless of the territorial link.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the pre-1991 territorial link and your lineage with archival or civil birth and residence records for each generation?',
+                dependsIf: 'no',
+                note: 'Evidentiary packets center on archival or civil birth and residence records substantiating the pre-August 24, 1991 territorial link, unbroken lineage vital records connecting the applicant to the qualifying relative, the three state examination certificates, and the declaration of recognition where applicable for approved-state citizens.'
+              },
+              {
+                id: 'exams-travel',
+                text: 'Are you able to travel in person to Ukraine to sit the three state exams — Ukrainian language at minimum B1 level, the Constitution of Ukraine, and Ukrainian history — at an authorized testing center inside Ukraine?',
+                dependsIf: 'no',
+                note: 'Starting January 16, 2026, adult Article 8 claimants must pass state examinations in Ukrainian language (minimum B1 level), the Constitution of Ukraine, and Ukrainian history. Official authorities confirm these computer-based exams cannot be sat at foreign embassies or consulates; applicants must travel in person to authorized testing centers inside Ukraine despite ongoing war conditions. Submitting the declaration of recognition never waives the three mandatory in-Ukraine exams.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'united-kingdom',
+        name: 'United Kingdom',
+        guide: 'united-kingdom.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent (Section 2, British Nationality Act 1981)',
+            source: 'United Kingdom guide, "British Nationality Act 1981: Section 2 descent and Sections 3(2) and 3(5)"',
+            summary: 'Automatic British citizenship passes only one generation born outside the United Kingdom: through a parent who is British otherwise than by descent. There is no general grandparent citizenship route, and the UK Ancestry visa is a Commonwealth-only visa, not a citizenship route.',
+            openWhy: 'Under Section 2 of the British Nationality Act 1981, anyone born outside the United Kingdom on or after January 1, 1983 becomes a British citizen by descent automatically if at least one parent was British otherwise than by descent at their birth, and eligible adults apply directly for a British passport using civil birth records and evidence of the parent\u2019s UK status. UK law permits dual citizenship freely. Beyond that one generation, only the narrow under-18 registration provisions in Sections 3(2) and 3(5) operate.',
+            questions: [
+              {
+                id: 'parent-otherwise-than-by-descent',
+                text: 'Was at least one of your parents a British citizen otherwise than by descent when you were born — for example born, adopted, naturalized, or registered in the United Kingdom, rather than born abroad to a British parent?',
+                openIf: 'yes',
+                note: 'The British Nationality Act 1981 divides citizens into those British otherwise than by descent and those British by descent. Only a parent in the otherwise-than-by-descent class passes British citizenship automatically to children born outside the UK under Section 2.'
+              },
+              {
+                id: 'parent-by-descent',
+                text: 'Was at least one of your parents a British citizen by descent — born outside the United Kingdom to a British parent?',
+                showIf: { q: 'parent-otherwise-than-by-descent', is: 'no' },
+                failIf: 'no',
+                note: 'Automatic British citizenship by descent stops strictly at one generation born outside the United Kingdom, and no general grandparent citizenship pathway exists: a UK-born grandparent alone gives an adult grandchild no automatic claim. The five-year UK Ancestry visa is not a citizenship route and is restricted to Commonwealth citizens (plus British Overseas Citizens, BOTCs, BN(O)s, and citizens of Zimbabwe), so a US-only citizen is ineligible for it unless they also hold a Commonwealth passport.'
+              },
+              {
+                id: 'under-18-registration',
+                text: 'Is the person this concerns under 18, with three continuous years of UK residence (total absences of no more than 270 days) — either by the British-by-descent parent, ending before the child\u2019s birth, with a grandparent who was British otherwise than by descent (Section 3(2)), or by the child and both parents immediately before applying (Section 3(5))?',
+                showIf: { q: 'parent-by-descent', is: 'yes' },
+                failIf: 'no',
+                note: 'When a child is born abroad to a parent who is British solely by descent, automatic transmission ends. Sections 3(2) and 3(5) registration operates strictly before age 18, and both provisions require three continuous years of UK residence with total absences capped at 270 days; both routes close permanently at age 18.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with civil birth records and evidence of the parent\u2019s British status at the relevant time?',
+                dependsIf: 'no',
+                note: 'Eligible adults under Section 2 apply directly for a British passport using civil birth records and evidence of the parent\u2019s UK status. Section 3(5) registration additionally requires the written consent of both parents and good character from age 10.'
+              }
+            ]
+          }
+        ]
       }
     ]
   };
@@ -587,6 +944,58 @@
       'ancestor-post-1920': 'Ancestor held Polish citizenship on or after Jan 31, 1920',
       'loss-events': 'Ancestor lost Polish citizenship before the next generation was born',
       'records': 'Can document every generation with civil and archival records'
+    },
+    'france/descent-cnf': {
+      'parent-french': 'Parent held French nationality at your birth',
+      'direct-line': 'French ancestor in the direct line',
+      'fifty-years': 'Family lived continuously outside France for over 50 years',
+      'possession-detat': 'You or the transmitting parent held French documents or consular registration',
+      'records': 'Can document the chain with French civil status extracts and legalized records'
+    },
+    'hungary/simplified-naturalisation': {
+      'hungarian-ancestor': 'Ancestor held Hungarian citizenship',
+      'unbroken-chain': 'May already be a citizen by birth through an unbroken chain',
+      'spoken-hungarian': 'Can converse in Hungarian and write a handwritten biography in Hungarian',
+      'records': 'Can document every generation with records and Hungarian translations'
+    },
+    'portugal/descent': {
+      'parent-portuguese': 'Parent is a Portuguese citizen',
+      'grandparent-portuguese': 'Grandparent is an original Portuguese citizen',
+      'grandparent-kept': 'Grandparent never lost Portuguese nationality',
+      'language-ties': 'Can show Portuguese language knowledge / effective ties to Portugal',
+      'criminal-record': 'Can provide clean criminal record clearances'
+    },
+    'romania/article-11': {
+      'within-third-degree': 'Within three degrees of the former Romanian citizen',
+      'involuntary-loss': 'Ancestor lost Romanian citizenship involuntarily (e.g. 1940 territorial changes)',
+      'language-exempt': 'Over 65, or the former Romanian citizen yourself',
+      'b1-language': 'Can prove B1 Romanian or three years of study in Romanian',
+      'records': 'Can document the line with apostilled certificates and archival proof'
+    },
+    'slovakia/descent': {
+      'within-three-generations': 'Ancestor is a parent, grandparent, or great-grandparent',
+      'born-in-slovakia': 'Ancestor born within present-day Slovakia',
+      'czechoslovak-citizen': 'Ancestor actually held Czechoslovak citizenship',
+      'records': 'Can prove it with Slovak archival records and apostilled generation records'
+    },
+    'spain/descent': {
+      'spanish-parent': 'Parent is a Spanish citizen',
+      'parent-originally-spanish': 'Parent was originally Spanish and born in Spain',
+      'spanish-grandparent': 'Grandparent was originally Spanish',
+      'dml-receipt': 'Democratic Memory Law receipt secured before Oct 22, 2025',
+      'one-year-residence': 'Could live legally in Spain for one continuous year'
+    },
+    'ukraine/territorial-origin': {
+      'territorial-link': 'Family born or resident on Ukrainian territory before Aug 24, 1991',
+      'aggressor-citizenship': 'Holds Russian citizenship',
+      'records': 'Can document the pre-1991 link and lineage with archival records',
+      'exams-travel': 'Able to travel to Ukraine for the three state exams'
+    },
+    'united-kingdom/descent': {
+      'parent-otherwise-than-by-descent': 'Parent was British otherwise than by descent',
+      'parent-by-descent': 'Parent was British by descent',
+      'under-18-registration': 'Under 18 with the three-year UK residence test met (Section 3(2) or 3(5))',
+      'records': 'Can document the claim with birth records and evidence of the parent\u2019s status'
     }
   };
 
