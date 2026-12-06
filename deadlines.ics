@@ -1,0 +1,183 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Second Citizenship Help//Citizenship Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Second Citizenship Help — Citizenship Deadlines
+X-WR-CALDESC:Citizenship deadlines that can close a route: declaration wind
+ ows, reacquisition cutoffs, transitional filing dates, and program closure
+ s documented in the Second Citizenship Help country guides.
+BEGIN:VEVENT
+UID:deadline-romania-article-11-20270314@secondcitizenshiphelp.com
+DTSTAMP:20261206T194630Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Romania: Article 11 restoration transitional language files deadlin
+ e
+DESCRIPTION:Descendants under 65 must show a B1 Romanian credential. Transi
+ tional files may supply it through this date\; incomplete files after it f
+ ace dismissal.\n\nCountry guide: https://secondcitizenshiphelp.com/romania
+ .html\nAll deadlines: https://secondcitizenshiphelp.com/citizenship-deadli
+ nes.html
+URL:https://secondcitizenshiphelp.com/romania.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P90D
+DESCRIPTION:Reminder: Romania: Article 11 restoration transitional language
+  files deadline
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Reminder: Romania: Article 11 restoration transitional language
+  files deadline
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-italy-reacquisition-20271231@secondcitizenshiphelp.com
+DTSTAMP:20261206T194630Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Italy: Reacquisition of citizenship (Law 74/2025) window closes
+DESCRIPTION:The window that opened on July 1\, 2025 for former citizens who
+  lost Italian citizenship under prior laws closes\, and the reacquisition 
+ route ends with it.\n\nCountry guide: https://secondcitizenshiphelp.com/it
+ aly.html\nAll deadlines: https://secondcitizenshiphelp.com/citizenship-dea
+ dlines.html
+URL:https://secondcitizenshiphelp.com/italy.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P90D
+DESCRIPTION:Reminder: Italy: Reacquisition of citizenship (Law 74/2025) win
+ dow closes
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Reminder: Italy: Reacquisition of citizenship (Law 74/2025) win
+ dow closes
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-malta-living-parent-20280801@secondcitizenshiphelp.com
+DTSTAMP:20261206T194630Z
+DTSTART;VALUE=DATE:20280801
+DTEND;VALUE=DATE:20280802
+SUMMARY:Malta: Descent living-parent registration deadline
+DESCRIPTION:A living intervening parent in a multi-generation chain must ac
+ quire Maltese citizenship by this date. If they do not\, the descent link 
+ breaks for everyone below them in the line.\n\nCountry guide: https://seco
+ ndcitizenshiphelp.com/malta.html\nAll deadlines: https://secondcitizenship
+ help.com/citizenship-deadlines.html
+URL:https://secondcitizenshiphelp.com/malta.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P90D
+DESCRIPTION:Reminder: Malta: Descent living-parent registration deadline
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Reminder: Malta: Descent living-parent registration deadline
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-st-kitts-cbi-20290131@secondcitizenshiphelp.com
+DTSTAMP:20261206T194630Z
+DTSTART;VALUE=DATE:20290131
+DTEND;VALUE=DATE:20290201
+SUMMARY:St. Kitts and Nevis: Citizenship by investment last day for new app
+ lications
+DESCRIPTION:Last day for new CBI applications. Pending files finish process
+ ing by December 31\, 2029\, and the programme permanently closes on Januar
+ y 1\, 2030.\n\nCountry guide: https://secondcitizenshiphelp.com/st-kitts-a
+ nd-nevis.html\nAll deadlines: https://secondcitizenshiphelp.com/citizenshi
+ p-deadlines.html
+URL:https://secondcitizenshiphelp.com/st-kitts-and-nevis.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P90D
+DESCRIPTION:Reminder: St. Kitts and Nevis: Citizenship by investment last d
+ ay for new applications
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Reminder: St. Kitts and Nevis: Citizenship by investment last d
+ ay for new applications
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-grenada-cbi-proposed-20290131@secondcitizenshiphelp.com
+DTSTAMP:20261206T194630Z
+DTSTART;VALUE=DATE:20290131
+DTEND;VALUE=DATE:20290201
+SUMMARY:Grenada: Citizenship by investment proposed intake end
+DESCRIPTION:The European Commission's proposed transition timetable ends in
+ take on this date\, with file completion by December 31\, 2029 and propose
+ d closure on January 1\, 2030. Grenada has not finalized a wind-down agree
+ ment\, so these dates are proposed\, not settled.\n\nCountry guide: https:
+ //secondcitizenshiphelp.com/grenada.html\nAll deadlines: https://secondcit
+ izenshiphelp.com/citizenship-deadlines.html
+URL:https://secondcitizenshiphelp.com/grenada.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P90D
+DESCRIPTION:Reminder: Grenada: Citizenship by investment proposed intake en
+ d
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Reminder: Grenada: Citizenship by investment proposed intake en
+ d
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-dominica-cbi-20300101@secondcitizenshiphelp.com
+DTSTAMP:20261206T194630Z
+DTSTART;VALUE=DATE:20300101
+DTEND;VALUE=DATE:20300102
+SUMMARY:Dominica: Citizenship by investment programme concludes
+DESCRIPTION:The EU-negotiated structured conclusion announced on November 2
+ 9\, 2026 takes effect and the CBI programme concludes.\n\nCountry guide: h
+ ttps://secondcitizenshiphelp.com/dominica.html\nAll deadlines: https://sec
+ ondcitizenshiphelp.com/citizenship-deadlines.html
+URL:https://secondcitizenshiphelp.com/dominica.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P90D
+DESCRIPTION:Reminder: Dominica: Citizenship by investment programme conclud
+ es
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Reminder: Dominica: Citizenship by investment programme conclud
+ es
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-germany-section-5-20310819@secondcitizenshiphelp.com
+DTSTAMP:20261206T194630Z
+DTSTART;VALUE=DATE:20310819
+DTEND;VALUE=DATE:20310820
+SUMMARY:Germany: Section 5 StAG declaration window expires
+DESCRIPTION:The ten-year statutory window for declarations by descendants e
+ xcluded under past gender-discriminatory rules expires. The declaration mu
+ st be in by this date.\n\nCountry guide: https://secondcitizenshiphelp.com
+ /germany.html\nAll deadlines: https://secondcitizenshiphelp.com/citizenshi
+ p-deadlines.html
+URL:https://secondcitizenshiphelp.com/germany.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P90D
+DESCRIPTION:Reminder: Germany: Section 5 StAG declaration window expires
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P30D
+DESCRIPTION:Reminder: Germany: Section 5 StAG declaration window expires
+END:VALARM
+END:VEVENT
+END:VCALENDAR
