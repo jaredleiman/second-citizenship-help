@@ -72,6 +72,46 @@
         ]
       },
       {
+        id: 'brazil',
+        name: 'Brazil',
+        guide: 'brazil.html',
+        routes: [
+          {
+            id: 'marriage',
+            name: 'Naturalization through marriage or stable union',
+            source: 'Brazil guide, "Naturalization through marriage or stable union"',
+            summary: 'Ordinary naturalization shortened from four years to one year of indefinite-term residence in Brazil for spouses and stable-union partners of Brazilian citizens.',
+            openWhy: 'Under Law No. 13.445/2017, an applicant legally married to, or living in a recognised stable union (união estável) with, a Brazilian citizen — with the couple neither judicially nor de facto separated at the time nationality is granted — needs only one year of indefinite-term residence in Brazil instead of the ordinary four, counted from the date Federal Police records reflect indefinite-term residence status (residência por prazo indeterminado), documented through the National Migratory Registry Card (CRNM). The applicant must also have full civil capacity, clean criminal clearances, and the capacity to communicate in Portuguese; citizens of Portuguese-speaking nations are exempt from language testing and likewise qualify for the one-year reduction.',
+            questions: [
+              {
+                id: 'indefinite-residence',
+                text: 'Have you held indefinite-term residence in Brazil for at least one year, as shown in Federal Police records and on your National Migratory Registry Card (CRNM)?',
+                failIf: 'no',
+                note: 'The one-year spousal clock runs strictly from the date Federal Police records reflect indefinite-term residence status (residência por prazo indeterminado), documented through the CRNM. Time in Brazil on a temporary status does not start it, and marriage alone without that residence year opens nothing.'
+              },
+              {
+                id: 'union-standing',
+                text: 'Are you legally married to, or living in a recognised stable union (união estável) with, a Brazilian citizen — and are you neither judicially nor de facto separated?',
+                failIf: 'no',
+                note: 'The reduction applies when the foreign applicant is legally married to or living in a recognized stable union (uniao estavel) with a Brazilian citizen, and the couple is neither judicially nor de facto separated at the time nationality is granted.'
+              },
+              {
+                id: 'portuguese',
+                text: 'Can you communicate in Portuguese, proven by an accepted credential such as the Celpe-Bras exam or an accredited Brazilian higher-education course certificate — or are you a citizen of a Portuguese-speaking nation?',
+                dependsIf: 'no',
+                note: 'Beyond the residence year, the applicant must prove capacity to communicate in Portuguese through an accepted credential such as the Celpe-Bras exam or an accredited Brazilian higher-education course certificate. Citizens of Portuguese-speaking nations are exempted from language testing.'
+              },
+              {
+                id: 'criminal-record',
+                text: 'Can you provide clean criminal clearances from Brazil and from your country of origin?',
+                dependsIf: 'no',
+                note: 'Spousal naturalization records center on the CRNM card verifying indefinite residence, an up-to-date Brazilian marriage certificate or public deed of stable union, Brazilian and foreign criminal record clearances duly legalized or apostilled and sworn-translated into Portuguese, proof of Portuguese proficiency, and local residence records.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'canada',
         name: 'Canada',
         guide: 'canada.html',
@@ -150,6 +190,33 @@
                 note: 'Article 11 evidence turns on apostilled civil certificates connecting every generation, archival or passenger records confirming permanent emigration from Croatian territory before October 8, 1991, criminal background clearances, and a biographical narrative.'
               }
             ]
+          },
+          {
+            id: 'marriage',
+            name: 'Citizenship through marriage (Article 10)',
+            source: 'Croatia guide, "Citizenship through marriage"',
+            summary: 'Spousal naturalisation under Article 10 for a foreign spouse who holds approved permanent residence in Croatia and lives in the country.',
+            openWhy: 'Under Article 10 of the Croatian Citizenship Act, a foreign spouse who has secured approved permanent residence in the Republic of Croatia and physically lives in the country qualifies for naturalisation with meaningful relief from standard naturalisation: exemption from the eight-year continuous residence requirement, exemption from releasing foreign nationality, and exemption from the Croatian language and culture examination — while still facing clean legal-standing and constitutional-order checks.',
+            questions: [
+              {
+                id: 'permanent-residence',
+                text: 'Have you secured approved permanent residence in Croatia, and do you physically live in Croatia?',
+                failIf: 'no',
+                note: 'Marriage to a Croatian citizen does not grant citizenship automatically and does not permit naturalisation from outside Croatia. A foreign spouse qualifies under Article 10 only after securing approved permanent residence in the Republic of Croatia and physically living in the country.'
+              },
+              {
+                id: 'marriage-registered',
+                text: 'Is your marriage officially registered in Croatia, and can you document your spouse\u2019s Croatian citizenship?',
+                dependsIf: 'no',
+                note: 'Key records for an Article 10 filing include the official marriage certificate registered in Croatia, proof of the spouse\u2019s Croatian citizenship, permanent residence approval and local address registration inside Croatia, criminal clearances, and identity documents.'
+              },
+              {
+                id: 'legal-standing',
+                text: 'Can you clear the clean legal-standing and constitutional-order checks that Article 10 still applies?',
+                dependsIf: 'no',
+                note: 'Article 10 exempts the spouse from the eight-year residence requirement, from releasing foreign nationality, and from the Croatian language and culture examination, while still facing clean legal-standing and constitutional-order checks.'
+              }
+            ]
           }
         ]
       },
@@ -196,6 +263,45 @@
                 text: 'Can you document the chain with full French civil status extracts, proof of the transmitting parent\u2019s French nationality, and legalized foreign birth and marriage records for each generation?',
                 dependsIf: 'no',
                 note: 'CNF files rest on full French civil status extracts, proof of the transmitting parent\u2019s French nationality, historical consular or identity records establishing possession d\u2019état where relevant, and legalized foreign vital records. The CNF does not create citizenship; it formally attests that the holder already possesses French nationality.'
+              }
+            ]
+          },
+          {
+            id: 'marriage',
+            name: 'Acquisition of nationality by marriage (Article 21-2)',
+            source: 'France guide, "Acquisition of French nationality by marriage"',
+            summary: 'Acquisition of French nationality by declaration for the foreign spouse of a French citizen, after four or five years of marriage, fileable from France or from abroad.',
+            openWhy: 'Article 21-2 of the Civil Code enables a foreign spouse of a French citizen to acquire nationality by declaration rather than discretionary naturalisation, and France allows eligible spouses to file either from inside France or from abroad. The standard waiting period is four years from the date of marriage, extended to five years where the residence or consular-registration conditions are not met, assuming an uninterrupted affective and material community of life (communauté de vie) and that the French spouse kept French nationality throughout. Foreign marriages must be transcribed into French civil status registers before declaration, and since January 1, 2026, spouses must prove B2-level French in both spoken and written form.',
+            questions: [
+              {
+                id: 'married-four-years',
+                text: 'Have you been married to your French-citizen spouse for at least four years?',
+                failIf: 'no',
+                note: 'The standard waiting period under Article 21-2 is four years from the date of marriage, assuming an uninterrupted affective and material community of life (communauté de vie) and confirming that the French spouse kept French nationality throughout.'
+              },
+              {
+                id: 'married-five-years',
+                text: 'Have you been married for at least five years?',
+                note: 'The required period extends to five years of marriage if the foreign spouse has not lived legally and continuously in France for at least three years since the wedding, unless the couple resided abroad and the French spouse remained continuously inscribed on the consular register of French citizens abroad during that period. Five full years of marriage satisfies the duration test either way.'
+              },
+              {
+                id: 'residence-or-consular',
+                text: 'Since the wedding, have you lived legally and continuously in France for at least three years — or, if you lived abroad, did your French spouse remain continuously inscribed on the consular register of French citizens abroad during that period?',
+                showIf: { q: 'married-five-years', is: 'no' },
+                failIf: 'no',
+                note: 'Where the marriage is under five years old, the four-year track depends on at least three years of legal, continuous residence in France since the wedding, or on the French spouse\u2019s continuous inscription on the consular register of French citizens abroad while the couple resided abroad. Without one of those, the five-year period applies instead.'
+              },
+              {
+                id: 'community-of-life',
+                text: 'Has your community of life with your spouse — affective and material — been uninterrupted since the marriage, and has your spouse kept French nationality throughout?',
+                failIf: 'no',
+                note: 'Article 21-2 assumes an uninterrupted affective and material community of life (communauté de vie) and confirmation that the French spouse kept French nationality throughout the marriage.'
+              },
+              {
+                id: 'transcription-b2',
+                text: 'Has your marriage been transcribed into the French civil status registers, and can you prove B2-level French in both spoken and written form?',
+                dependsIf: 'no',
+                note: 'Foreign marriages must be transcribed into French civil status registers before declaration. Since January 1, 2026, spouses must also prove B2-level French in both spoken and written form. Required records include the French-transcribed marriage extract, proof of the spouse\u2019s French nationality, joint residential and financial evidence of shared life, consular registration confirmation where living abroad, B2 language certification, and police clearances.'
               }
             ]
           }
@@ -265,6 +371,39 @@
                 note: 'Unlike Nazi-era restoration, Section 5 declarations expire by statute on August 19, 2031. Archival retrieval across German and foreign registries can take considerable time, so waiting until late in the decade risks missing the statutory receipt deadline.'
               }
             ]
+          },
+          {
+            id: 'marriage',
+            name: 'Facilitated naturalization for spouses (Section 9 StAG)',
+            source: 'Germany guide, "Facilitated naturalization for spouses"',
+            summary: 'Shortened naturalisation for the foreign spouse or registered civil partner of a German citizen: three years of lawful residence in Germany and two years of marriage.',
+            openWhy: 'Under Section 9 StAG, the foreign spouse or registered civil partner of a German citizen qualifies for shortened naturalization after three years of lawful habitual residence in Germany and two years of marriage or partnership. Applicants must also meet the Section 10(1) StAG benchmarks: B1 German language proficiency, passing the civic naturalization exam, affirming the Basic Law, a clean criminal history, and independent household support without welfare benefits.',
+            questions: [
+              {
+                id: 'residence-three-years',
+                text: 'Have you lived lawfully and habitually in Germany for at least three years?',
+                failIf: 'no',
+                note: 'Marriage to a German citizen confers no automatic citizenship and requires living in Germany. Section 9 StAG shortens naturalisation for a spouse only after three years of lawful habitual residence in Germany.'
+              },
+              {
+                id: 'married-two-years',
+                text: 'Have you been married to, or in a registered civil partnership with, your German spouse for at least two years?',
+                failIf: 'no',
+                note: 'Section 9 StAG requires two years of marriage or registered partnership alongside the three years of lawful habitual residence in Germany.'
+              },
+              {
+                id: 'b1-civic',
+                text: 'Can you meet the language and civics benchmarks — B1 German and passing the civic naturalization exam — and affirm the Basic Law?',
+                dependsIf: 'no',
+                note: 'Applicants must meet the Section 10(1) StAG benchmarks: B1 German language proficiency, passing the civic naturalization exam, and affirming the Basic Law. Required documentation spans residence registration, civil marriage records, language and civics certificates, and proof of household income.'
+              },
+              {
+                id: 'self-support',
+                text: 'Can you support your household independently, without welfare benefits, and show a clean criminal history?',
+                dependsIf: 'no',
+                note: 'Section 10(1) StAG benchmarks carried into Section 9 include a clean criminal history and independent household support without welfare benefits.'
+              }
+            ]
           }
         ]
       },
@@ -298,6 +437,46 @@
                 text: 'Has every intervening marriage and birth in your line been recorded in Greek civil registers (through a consulate and the Special Civil Registry, the Eidiko Lixiarcheio), or can those recordings still be made?',
                 dependsIf: 'no',
                 note: 'Where an ancestor emigrated generations ago, every subsequent marriage and birth down to the applicant must be recorded through Greek consular channels and the Special Civil Registry (Eidiko Lixiarcheio) so the municipality can register the family status continuously.'
+              }
+            ]
+          },
+          {
+            id: 'marriage',
+            name: 'Naturalisation through marriage',
+            source: 'Greece guide, "Naturalisation through marriage"',
+            summary: 'Residency-based naturalisation for spouses of Greek citizens living in Greece: a shortened three-year residence period with a common child, otherwise the standard seven years.',
+            openWhy: 'Under the Greek Nationality Code, marriage interacts with Greece\u2019s residency naturalisation rules: a foreign spouse residing permanently and legally in Greece qualifies for a shortened three-year residence period only when the couple has a common child together; where there is no common child, the standard seven-year continuous legal residence period applies. In either case, the marriage must be transcribed in the Greek Special Civil Registry, and the applicant must hold an eligible residence permit, pass national examinations in Greek language (B1 level) and Greek history and civic institutions, show economic and tax integration, and clear criminal record checks.',
+            questions: [
+              {
+                id: 'resident-greece',
+                text: 'Do you live permanently and legally in Greece, holding an eligible residence permit?',
+                failIf: 'no',
+                note: 'Marriage to a Greek citizen never grants citizenship automatically, and Greek law does not allow foreign spouses residing abroad to naturalise through marriage. The spousal track is residency naturalisation inside Greece under the Greek Nationality Code.'
+              },
+              {
+                id: 'common-child',
+                text: 'Do you and your Greek spouse have a common child together?',
+                note: 'A foreign spouse residing permanently and legally in Greece qualifies for a shortened three-year residence period only when the couple has a common child together. Where a married couple has no common child, the foreign spouse remains subject to the standard seven-year continuous legal residence period.'
+              },
+              {
+                id: 'residence-three-years',
+                text: 'Have you completed three years of legal residence in Greece?',
+                showIf: { q: 'common-child', is: 'yes' },
+                failIf: 'no',
+                note: 'With a common child, the shortened qualifying period is three years of permanent, legal residence in Greece.'
+              },
+              {
+                id: 'residence-seven-years',
+                text: 'Have you completed seven years of continuous legal residence in Greece?',
+                showIf: { q: 'common-child', is: 'no' },
+                failIf: 'no',
+                note: 'Without a common child, the foreign spouse remains subject to the standard seven-year continuous legal residence period.'
+              },
+              {
+                id: 'exams-transcription',
+                text: 'Has your marriage been transcribed in the Greek Special Civil Registry, and can you pass the national examinations in Greek language (B1) and Greek history and civic institutions, with economic and tax integration shown?',
+                dependsIf: 'no',
+                note: 'In either case, the marriage must be transcribed in the Greek Special Civil Registry, and the applicant must hold an eligible residence permit, pass national examinations in Greek language (B1 level) and Greek history and civic institutions, show economic and tax integration, and clear criminal record checks.'
               }
             ]
           }
@@ -388,6 +567,33 @@
                 note: 'Descent files turn on full long-form civil records for every link in the chain connecting the Irish-born ancestor through each intervening parent to you, supported by current identity documents and proof of residential address.'
               }
             ]
+          },
+          {
+            id: 'marriage',
+            name: 'Naturalisation through marriage or civil partnership',
+            source: 'Ireland guide, "Naturalisation through marriage or civil partnership"',
+            summary: 'A shortened naturalisation track for spouses and civil partners of Irish citizens who reside on the island of Ireland: three years of marriage and three years of reckonable residence.',
+            openWhy: 'The Irish Nationality and Citizenship Act 1956 provides a shortened naturalisation track for spouses and civil partners of Irish citizens who reside on the island of Ireland: at least three years of marriage or civil partnership, cohabitation as a couple, and three years of reckonable residence on the island of Ireland (which uniquely includes residence in Northern Ireland as well as the Republic of Ireland) within the five years preceding the application, with the final twelve months immediately before applying spent in continuous residence on the island. Applicants must also intend to continue residing on the island and satisfy good character requirements.',
+            questions: [
+              {
+                id: 'residence-island',
+                text: 'Have you built up three years of reckonable residence on the island of Ireland (the Republic or Northern Ireland) within the five years before applying, including the final twelve months continuously?',
+                failIf: 'no',
+                note: 'Being married to an Irish citizen does not confer citizenship automatically and does not open a consular naturalisation track from abroad. The statutory test requires three years of reckonable residence on the island of Ireland within the five years preceding the application, and within that total the final twelve months immediately before applying must be continuous residence on the island of Ireland.'
+              },
+              {
+                id: 'married-three-years',
+                text: 'Have you been married to, or in a recognised civil partnership with, your Irish-citizen spouse for at least three years, living together as a couple?',
+                failIf: 'no',
+                note: 'The statutory test requires at least three years of marriage or civil partnership and cohabitation as a couple, alongside the residence test.'
+              },
+              {
+                id: 'intention-character',
+                text: 'Do you intend to continue residing on the island of Ireland, and can you satisfy the good character requirements?',
+                dependsIf: 'no',
+                note: 'Applicants must intend to continue residing on the island and satisfy good character requirements. Supporting records consist of the civil marriage or civil partnership certificate, proof of the spouse\u2019s Irish citizenship, documentary proof of living together, residence permissions and day-count evidence across the qualifying years, and police and tax compliance records.'
+              }
+            ]
           }
         ]
       },
@@ -433,6 +639,45 @@
                 note: 'For a dual citizen born abroad, Article 3-bis of Law 91/1992 (inserted by Law 74/2025 and upheld by Constitutional Court Judgment 63/2026) allows recognition only if at least one of these is true: a pre-March 27, 2025 application, appointment, or court filing; a parent or grandparent who held exclusively Italian citizenship; or an Italian parent who lived legally in Italy for at least two consecutive years before your birth. None of the three was answered yes.'
               }
             }
+          },
+          {
+            id: 'marriage',
+            name: 'Citizenship by marriage (iure matrimonii)',
+            source: 'Italy guide, "Citizenship by marriage (iure matrimonii)"',
+            summary: 'Citizenship by marriage under Article 5 of Law 91/1992: three years of marriage abroad or two years of legal residence in Italy, halved where the couple has minor children.',
+            openWhy: 'Article 5 of Law 91/1992 allows the foreign spouse of an Italian citizen to apply after three years of marriage when living abroad, or two years of legal residence in Italy after marrying; both periods drop by half (to eighteen months abroad or one year in Italy) if the couple has minor children together. The marriage must remain legally intact without separation until the decree issues, and statutory conditions include certified B1 Italian language proficiency, clean criminal clearances, transcription of the foreign marriage into an Italian municipality\u2019s civil register, and, for couples residing abroad, a current AIRE registration for the Italian spouse.',
+            questions: [
+              {
+                id: 'duration',
+                text: 'Have you been married to your Italian-citizen spouse for at least three years while living abroad, or lived legally in Italy for at least two years after the marriage — or half those periods (eighteen months abroad, one year in Italy) if you have minor children together?',
+                failIf: 'no',
+                note: 'Article 5 allows the foreign spouse to apply after three years of marriage when living abroad, or two years of legal residence in Italy after marrying. Both periods drop by half (to eighteen months abroad or one year in Italy) if the couple has minor children together.'
+              },
+              {
+                id: 'marriage-intact',
+                text: 'Is your marriage still legally intact, with no separation, and expected to remain so until the citizenship decree is issued?',
+                failIf: 'no',
+                note: 'The marriage must remain legally intact without separation until the decree issues.'
+              },
+              {
+                id: 'b1-italian',
+                text: 'Can you prove certified B1 Italian language proficiency?',
+                dependsIf: 'no',
+                note: 'Statutory conditions for citizenship by marriage include certified B1 Italian language proficiency.'
+              },
+              {
+                id: 'transcription-aire',
+                text: 'Has your foreign marriage been transcribed into an Italian municipality\u2019s civil register — and, if you live abroad, is your Italian spouse\u2019s AIRE registration current?',
+                dependsIf: 'no',
+                note: 'Statutory conditions include transcription of the foreign marriage into an Italian municipality\u2019s civil register. Couples residing abroad must also keep the Italian spouse\u2019s AIRE registration current.'
+              },
+              {
+                id: 'criminal-record',
+                text: 'Can you provide clean criminal clearances from your country of origin and every country where you have resided since age fourteen?',
+                dependsIf: 'no',
+                note: 'Statutory conditions include clean criminal clearances from countries of origin and residence since age fourteen.'
+              }
+            ]
           }
         ]
       },
@@ -514,6 +759,39 @@
                 text: 'Can you produce certified proof of the Mexican parent\u2019s nationality (a Mexican birth certificate, nationality certificate, or valid Mexican passport) and your own apostilled or legalized birth record showing parentage?',
                 dependsIf: 'no',
                 note: 'Consular and civil-registry files turn on certified proof of the parent\u2019s Mexican nationality and the applicant\u2019s apostilled or legalized foreign birth record showing parentage, with valid photo identification for the parties.'
+              }
+            ]
+          },
+          {
+            id: 'marriage',
+            name: 'Naturalization through marriage to a Mexican citizen',
+            source: 'Mexico guide, "Naturalization through marriage to a Mexican citizen"',
+            summary: 'A shortened SRE naturalization track for foreign spouses of Mexican citizens: two continuous years of lawful residence in Mexico while married, instead of the standard five.',
+            openWhy: 'Foreign spouses of Mexican citizens may apply to the Ministry of Foreign Affairs (Secretaría de Relaciones Exteriores, SRE) for a letter of naturalization under a shortened residence track: rather than five years under standard naturalization, a married applicant must document two continuous years of lawful physical residence inside Mexico immediately preceding the filing date while married to the Mexican spouse, on a temporary or permanent resident card issued by the National Migration Institute (INM). Applicants must also be legal adults, demonstrate Spanish language ability and pass SRE examinations on Mexican history and culture (subject to statutory exemptions), and substantiate a continuing marital household in Mexico.',
+            questions: [
+              {
+                id: 'residence-two-years',
+                text: 'Have you lived lawfully and continuously inside Mexico for the two years immediately before filing, while married to your Mexican spouse, on a temporary or permanent resident card issued by the INM (not a temporary resident student card)?',
+                failIf: 'no',
+                note: 'A married applicant must document two continuous years of lawful physical residence inside Mexico immediately preceding the filing date while married to the Mexican spouse. Qualifying residence must be held on a temporary resident or permanent resident card issued by the INM, with at least six months of validity left at filing; time spent in Mexico on a temporary resident student card does not count toward naturalization.'
+              },
+              {
+                id: 'marriage-household',
+                text: 'Is your marriage documented by a Mexican civil marriage certificate (or an apostilled foreign marriage certificate officially transcribed into the Mexican civil registry at least two years earlier), and can you show a continuing marital household in Mexico?',
+                failIf: 'no',
+                note: 'Spousal naturalization dossiers rest on a Mexican civil marriage certificate (or an apostilled foreign marriage certificate officially transcribed into the Mexican civil registry dated at least two years earlier) and sworn statements confirming marital cohabitation, alongside valid INM resident cards verifying the two-year stay.'
+              },
+              {
+                id: 'exams-spanish',
+                text: 'Are you a legal adult who can demonstrate Spanish language ability and pass the SRE examinations on Mexican history and culture, unless a statutory exemption applies to you?',
+                dependsIf: 'no',
+                note: 'Applicants must be legal adults, demonstrate Spanish language ability, and pass SRE examinations on Mexican history and culture, subject to statutory age or other legal exemptions.'
+              },
+              {
+                id: 'records',
+                text: 'Can you produce the dossier records: valid INM resident cards, an apostilled and officially translated foreign birth certificate, and full passport copies?',
+                dependsIf: 'no',
+                note: 'Spousal naturalization dossiers rest on valid INM resident cards verifying the two-year stay, an apostilled and officially translated foreign birth certificate, full passport copies, the marriage documentation, sworn statements confirming marital cohabitation, and examination clearances.'
               }
             ]
           }
@@ -632,6 +910,39 @@
                 showIf: { q: 'grandparent-portuguese', is: 'yes' },
                 dependsIf: 'no',
                 note: 'Grandchild dossiers center on full Portuguese civil registry birth records (assentos de nascimento) for the Portuguese ancestor, apostilled foreign civil birth and marriage certificates tracing unbroken parentage, Portuguese language credentials, and criminal record certificates from countries of residence.'
+              }
+            ]
+          },
+          {
+            id: 'marriage',
+            name: 'Nationality through marriage or de facto union',
+            source: 'Portugal guide, "Nationality through marriage or de facto union"',
+            summary: 'Portuguese nationality by declaration after more than three years of marriage to a Portuguese citizen, or a judicially recognised de facto union of the same duration — no prior residence in Portugal required.',
+            openWhy: 'Article 3 of the Portuguese Nationality Law permits a foreign spouse married to a Portuguese citizen for more than three years to acquire Portuguese nationality by declaration, without needing to reside in Portugal prior to applying. The same three-year duration applies to partners in a non-marital stable union (união de facto), who must first obtain a Portuguese judicial judgment (sentença judicial) formally recognizing the stable union before submitting the declaration. Foreign marriages must be transcribed into the Portuguese civil registry, and all applicants face statutory opposition checks concerning effective ties to the Portuguese community and criminal history.',
+            questions: [
+              {
+                id: 'married-three-years',
+                text: 'Have you been married to your Portuguese-citizen spouse — or in a stable de facto union with them — for more than three years?',
+                failIf: 'no',
+                note: 'Article 3 permits a foreign spouse married to a Portuguese citizen for more than three years to acquire Portuguese nationality by declaration. The same three-year duration applies to partners in a non-marital stable union (união de facto).'
+              },
+              {
+                id: 'union-recognised',
+                text: 'Is the union formally recognised for Portuguese purposes — your marriage transcribed into the Portuguese civil registry, or, for a de facto union, a Portuguese court judgment (sentça judicial) recognising the union?',
+                dependsIf: 'no',
+                note: 'Foreign marriages must be transcribed into the Portuguese civil registry so Portuguese authorities hold a domestic record of the union. Partners in a de facto union cannot rely on foreign cohabitation affidavits alone; they must first obtain a Portuguese judicial judgment (sentça judicial) formally recognizing the stable union for more than three years before submitting the nationality declaration.'
+              },
+              {
+                id: 'ties',
+                text: 'Can you show effective ties to the Portuguese community sufficient to withstand the statutory opposition checks?',
+                dependsIf: 'no',
+                note: 'All applicants face statutory opposition checks concerning effective ties to the Portuguese community and criminal history. Required records include documentation of ties to Portugal alongside the transcribed marriage record or court recognition ruling and proof of the partner\u2019s Portuguese nationality.'
+              },
+              {
+                id: 'criminal-record',
+                text: 'Can you provide clean criminal record clearances?',
+                dependsIf: 'no',
+                note: 'All applicants face statutory opposition checks concerning effective ties to the Portuguese community and criminal history, and dossiers include clean criminal record clearances and foreign civil birth certificates.'
               }
             ]
           }
@@ -771,6 +1082,39 @@
                 note: 'Article 22.2.f of the Civil Code remains on the books: someone born outside Spain to a parent or grandparent who was originally Spanish qualifies for a reduced one-year legal residence track inside Spain, provided the applicant first secures a lawful Spanish residence permit and resides continuously in Spain for one year. Grandchildren who missed the Democratic Memory Law deadline must look to this route, so a firm would build the case around the residence step rather than a claim filed from abroad.'
               }
             ]
+          },
+          {
+            id: 'marriage',
+            name: 'Nationality through marriage',
+            source: 'Spain guide, "Nationality through marriage"',
+            summary: 'Marriage to a Spanish citizen shortens residence naturalisation to one year of legal residence in Spain, with at least one year of marriage at filing.',
+            openWhy: 'Under Article 22.2.d of the Spanish Civil Code, marriage to a Spanish citizen shortens the residency naturalization period to one year: the applicant must hold one full year of continuous legal residence in Spain and must have been legally married to a Spanish national for at least one year at the moment of filing, without legal or de facto separation. The marriage must be recorded in the Spanish Civil Registry, applicants must prove civic conduct through clean criminal clearances, and they must pass the Instituto Cervantes civic knowledge test (CCSE) along with the DELE A2 Spanish language examination, from which native Spanish-speaking nationals of Spanish-speaking countries are exempt.',
+            questions: [
+              {
+                id: 'residence-one-year',
+                text: 'Do you hold, or will you complete, one full year of continuous legal residence in Spain?',
+                failIf: 'no',
+                note: 'Marrying a Spanish citizen does not grant nationality automatically, nor can a foreign spouse naturalize from outside Spain solely on the strength of the marriage. Under Article 22.2.d, marriage instead shortens the residency naturalization period to one year of continuous legal residence in Spain.'
+              },
+              {
+                id: 'married-one-year',
+                text: 'Will you have been legally married to your Spanish spouse for at least one year at the moment of filing, without legal or de facto separation?',
+                failIf: 'no',
+                note: 'The applicant must have been legally married to a Spanish national for at least one year at the moment of filing, without legal or de facto separation, alongside the one year of continuous legal residence in Spain.'
+              },
+              {
+                id: 'registry-exams',
+                text: 'Will your marriage be recorded in the Spanish Civil Registry, and can you pass the CCSE civic knowledge test and the DELE A2 Spanish language examination (unless you are a national of a Spanish-speaking country, who is exempt from the language exam)?',
+                dependsIf: 'no',
+                note: 'The marriage must be recorded in the Spanish Civil Registry. Applicants must pass the Instituto Cervantes civic knowledge test (CCSE) along with the DELE A2 Spanish language examination; native Spanish-speaking nationals from Spanish-speaking countries are exempt from the language exam.'
+              },
+              {
+                id: 'criminal-record',
+                text: 'Can you prove civic conduct through clean criminal clearances?',
+                dependsIf: 'no',
+                note: 'Applicants must also prove civic conduct through clean criminal clearances.'
+              }
+            ]
           }
         ]
       },
@@ -863,9 +1207,21 @@
 
   /* The inquiry form's route values (assets/form.js COUNTRY_ROUTES).
    * Every checker flow maps to "Descent" except Philippine
-   * reacquisition, whose form route value is "Reacquisition". */
+   * reacquisition, whose form route value is "Reacquisition", and
+   * the marriage flows, whose form route value is "Marriage" (every
+   * country with a marriage flow offers "Marriage" on its own form). */
   var FORM_ROUTES = {
-    'philippines/ra-9225': 'Reacquisition'
+    'philippines/ra-9225': 'Reacquisition',
+    'brazil/marriage': 'Marriage',
+    'croatia/marriage': 'Marriage',
+    'france/marriage': 'Marriage',
+    'germany/marriage': 'Marriage',
+    'greece/marriage': 'Marriage',
+    'ireland/marriage': 'Marriage',
+    'italy/marriage': 'Marriage',
+    'mexico/marriage': 'Marriage',
+    'portugal/marriage': 'Marriage',
+    'spain/marriage': 'Marriage'
   };
 
   function formRouteFor(countryId, routeId) {
@@ -996,6 +1352,67 @@
       'parent-by-descent': 'Parent was British by descent',
       'under-18-registration': 'Under 18 with the three-year UK residence test met (Section 3(2) or 3(5))',
       'records': 'Can document the claim with birth records and evidence of the parent\u2019s status'
+    },
+    'brazil/marriage': {
+      'indefinite-residence': 'Held indefinite-term residence in Brazil for 1+ year (CRNM)',
+      'union-standing': 'Married to, or in a recognised stable union with, a Brazilian citizen, not separated',
+      'portuguese': 'Can communicate in Portuguese, or exempt as a Portuguese-speaking national',
+      'criminal-record': 'Can provide clean criminal clearances from Brazil and country of origin'
+    },
+    'croatia/marriage': {
+      'permanent-residence': 'Holds approved permanent residence in Croatia and lives there',
+      'marriage-registered': 'Marriage registered in Croatia; spouse\u2019s Croatian citizenship documented',
+      'legal-standing': 'Can clear the legal-standing and constitutional-order checks'
+    },
+    'france/marriage': {
+      'married-four-years': 'Married to a French citizen for 4+ years',
+      'married-five-years': 'Married for 5+ years',
+      'residence-or-consular': '3+ years legal residence in France since the wedding, or spouse on the consular register abroad',
+      'community-of-life': 'Community of life uninterrupted; spouse kept French nationality throughout',
+      'transcription-b2': 'Marriage transcribed in French registers; B2 French proven'
+    },
+    'germany/marriage': {
+      'residence-three-years': 'Lived lawfully and habitually in Germany for 3+ years',
+      'married-two-years': 'Married or in a registered partnership for 2+ years',
+      'b1-civic': 'B1 German and civic exam benchmarks met',
+      'self-support': 'Household self-supporting without welfare; clean criminal history'
+    },
+    'greece/marriage': {
+      'resident-greece': 'Lives permanently and legally in Greece on an eligible permit',
+      'common-child': 'Couple has a common child',
+      'residence-three-years': 'Completed 3 years of legal residence in Greece',
+      'residence-seven-years': 'Completed 7 years of continuous legal residence in Greece',
+      'exams-transcription': 'Marriage transcribed in the Special Civil Registry; Greek B1 and civics exams passable'
+    },
+    'ireland/marriage': {
+      'residence-island': '3 years reckonable residence on the island of Ireland in the last 5, final 12 months continuous',
+      'married-three-years': 'Married or in a civil partnership for 3+ years, living together',
+      'intention-character': 'Intends to keep residing on the island; good character requirements met'
+    },
+    'italy/marriage': {
+      'duration': 'Married 3+ years abroad or 2+ years resident in Italy (halved with minor children)',
+      'marriage-intact': 'Marriage legally intact, no separation, until the decree',
+      'b1-italian': 'Certified B1 Italian proven',
+      'transcription-aire': 'Marriage transcribed in Italy; spouse\u2019s AIRE registration current',
+      'criminal-record': 'Clean criminal clearances from origin and residence countries since age 14'
+    },
+    'mexico/marriage': {
+      'residence-two-years': '2 continuous years lawful residence in Mexico on an INM resident card',
+      'marriage-household': 'Marriage documented 2+ years; continuing marital household in Mexico',
+      'exams-spanish': 'Adult; Spanish ability and SRE history/culture exams passable',
+      'records': 'Can produce INM cards, apostilled translated birth certificate, passport copies'
+    },
+    'portugal/marriage': {
+      'married-three-years': 'Married or in a de facto union for more than 3 years',
+      'union-recognised': 'Marriage transcribed in Portugal, or de facto union recognised by a Portuguese court',
+      'ties': 'Can show effective ties to the Portuguese community',
+      'criminal-record': 'Can provide clean criminal record clearances'
+    },
+    'spain/marriage': {
+      'residence-one-year': 'Holds, or will complete, 1 year of continuous legal residence in Spain',
+      'married-one-year': 'Married 1+ year at filing, no legal or de facto separation',
+      'registry-exams': 'Marriage recorded in the Spanish Civil Registry; CCSE and DELE A2 passable',
+      'criminal-record': 'Can prove civic conduct through clean criminal clearances'
     }
   };
 
