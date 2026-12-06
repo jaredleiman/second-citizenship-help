@@ -757,12 +757,111 @@
       });
     }
 
+    function slugify(value) {
+      return String(value)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    /* Eligibility-checker prefill. The checker's result link carries
+     * the visitor's own context as query parameters:
+     *   ?from=checker&country=<slug>&route=<form route value>
+     *   &route_label=<checker route label>&outcome=<open|depends|closed>
+     *   &summary=<compact Q&A summary>
+     * When present, pre-select the country and route, pre-fill the
+     * notes field with the checker result (the visitor can edit or
+     * delete it before submitting), and add hidden fields so the
+     * context reaches the submission even if the notes are cleared.
+     * With no checker parameters this is a no-op: form behavior is
+     * exactly the pre-existing behavior. */
+    function applyCheckerPrefill() {
+      var params;
+      try {
+        params = new URLSearchParams(window.location.search);
+      } catch (e) {
+        return;
+      }
+      if (params.get("from") !== "checker") {
+        return;
+      }
+      var outcome = params.get("outcome") || "";
+      var summary = params.get("summary") || "";
+      var routeLabel = params.get("route_label") || "";
+      var routeParam = params.get("route") || "";
+      if (!outcome && !summary) {
+        return;
+      }
+
+      var countrySlug = params.get("country") || "";
+      if (countrySlug) {
+        for (var i = 0; i < countrySelect.options.length; i++) {
+          var optValue = countrySelect.options[i].value;
+          if (optValue && slugify(optValue) === countrySlug) {
+            if (countrySelect.value !== optValue) {
+              countrySelect.value = optValue;
+              syncRouteOptions();
+            }
+            break;
+          }
+        }
+      }
+
+      if (routeParam) {
+        for (var j = 0; j < routeSelect.options.length; j++) {
+          if (routeSelect.options[j].value === routeParam) {
+            routeSelect.value = routeParam;
+            break;
+          }
+        }
+        syncActiveModule();
+      }
+
+      if (notesField) {
+        var outcomeText =
+          outcome === "open"
+            ? "This route looks open based on the guide"
+            : outcome === "closed"
+              ? "This route looks closed on these facts"
+              : outcome === "depends"
+                ? "It depends on facts a firm needs to check"
+                : outcome;
+        var line = "Eligibility checker result: " + outcomeText + ".";
+        if (routeLabel) {
+          line += " Route checked: " + routeLabel + ".";
+        }
+        if (summary) {
+          line += " " + summary;
+        }
+        var max = parseInt(notesField.getAttribute("maxlength"), 10) || 500;
+        if (line.length > max - 2) {
+          line = line.slice(0, max - 2);
+        }
+        notesField.value = line + "\n\n";
+      }
+
+      function addHidden(name, value) {
+        if (!value || form.querySelector('input[name="' + name + '"]')) {
+          return;
+        }
+        var input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      }
+      addHidden("checker_outcome", outcome);
+      addHidden("checker_route", routeLabel || routeParam);
+      addHidden("checker_country", countrySelect.value);
+    }
+
     // Initialize state on page load
     var initialCountry = form.getAttribute("data-default-country") || countrySelect.value;
     if (initialCountry) {
       countrySelect.value = initialCountry;
     }
     syncRouteOptions();
+    applyCheckerPrefill();
     updateNotesCount();
     updateSubmitState();
   }

@@ -1,8 +1,13 @@
 /* Second Citizenship Help — eligibility checker.
  *
  * All logic runs in the visitor's browser from the data object below.
- * No answers are sent anywhere, stored, or tracked: there is no form,
- * no network call, and no analytics hook in this file.
+ * The checker itself stores nothing, tracks nothing, and makes no
+ * network call. If the visitor clicks a result's inquiry link, the
+ * outcome and a short summary of the answers they gave travel in that
+ * link (as URL query parameters) and are pre-filled into the country
+ * guide's inquiry form, where the visitor can review, edit, or delete
+ * them before anything is submitted. Nothing is carried anywhere
+ * unless the visitor chooses to follow that link.
  *
  * Every question, gate, and explanatory note is drawn from the matching
  * country guide on this site (the section each flow was taken from is
@@ -497,6 +502,119 @@
     ]
   };
 
+  /* ---------- inquiry-form handoff ---------- */
+
+  /* The inquiry form's route values (assets/form.js COUNTRY_ROUTES).
+   * Every checker flow maps to "Descent" except Philippine
+   * reacquisition, whose form route value is "Reacquisition". */
+  var FORM_ROUTES = {
+    'philippines/ra-9225': 'Reacquisition'
+  };
+
+  function formRouteFor(countryId, routeId) {
+    return FORM_ROUTES[countryId + '/' + routeId] || 'Descent';
+  }
+
+  /* Short plain-English labels for each question, used to build the
+   * compact answers summary carried in the inquiry link. Keyed by
+   * country id / route id / question id. */
+  var SHORT_LABELS = {
+    'austria/section-58c': {
+      'direct-descendant': 'Direct-line descendant of the persecuted person',
+      'persecuted': 'Ancestor persecuted by the Nazi regime',
+      'residence-departure': 'Ancestor lived in Austria and left by May 15, 1955',
+      'ancestor-status': 'Ancestor held Austrian or successor-state citizenship, or was stateless'
+    },
+    'canada/descent': {
+      'canadian-ancestor': 'Canadian citizen ancestor in the direct line',
+      'born-before-cutoff': 'Born or adopted outside Canada before Dec 15, 2025',
+      'parent-born-in-canada': 'Canadian parent born in Canada',
+      'presence-test': 'Parent can document 1,095 days in Canada, or was in Crown service',
+      'records': 'Can obtain long-form civil records from the original offices'
+    },
+    'croatia/article-11': {
+      'emigrant': 'Ancestor permanently left Croatia before Oct 8, 1991',
+      'lineal-descendant': 'Direct lineal descendant of that emigrant',
+      'records': 'Can document every generation with apostilled records'
+    },
+    'germany/restoration': {
+      'persecuted': 'Ancestor persecuted by the Nazi regime, 1933-45',
+      'loss': 'Ancestor lost, or was denied, citizenship through that persecution',
+      'descendant': 'Descendant of that persecuted ancestor',
+      'records': 'Can document the line with German records and certificates'
+    },
+    'germany/section-5': {
+      'born-after-1949': 'Claim runs through a person born after May 23, 1949',
+      'category': 'Family matches one of the Section 5 situations',
+      'deadline': 'Can file so the declaration arrives by Aug 19, 2031'
+    },
+    'greece/descent': {
+      'descendant': 'Direct descendant of a Greek citizen',
+      'municipal-roll': 'Ancestor appears on a Greek municipal roll',
+      'chain-recorded': 'Every generation recorded in Greek civil registers, or recordable'
+    },
+    'ireland/descent-fbr': {
+      'parent-born': 'Parent born on the island of Ireland',
+      'grandparent-born': 'Grandparent born on the island of Ireland',
+      'great-grandparent-born': 'Great-grandparent born on the island of Ireland',
+      'parent-registered-first': 'Parent was on the Foreign Births Register before your birth',
+      'records': 'Can document every link with long-form civil records'
+    },
+    'italy/descent': {
+      'pre-cutoff-filing': 'Filed, booked, or petitioned by Mar 27, 2025',
+      'exclusive-parent-grandparent': 'Parent or grandparent held only Italian citizenship',
+      'parent-residence': 'Italian parent lived in Italy 2+ years before your birth',
+      'naturalization-break': 'Ancestor naturalized abroad before the next generation was born'
+    },
+    'lithuania/reinstatement': {
+      'pre-1940-citizen': 'Ancestor held Lithuanian citizenship before Jun 15, 1940',
+      'within-three-generations': 'Within three generations of that ancestor',
+      'archival-proof': 'Pre-1940 citizenship confirmable in Lithuanian archives',
+      'dual-exception': 'Ancestor was deported, or left, before Mar 11, 1990 (dual-citizenship exception)'
+    },
+    'mexico/descent': {
+      'parent-national': 'Parent holds or held Mexican nationality',
+      'mexican-ancestor': 'Mexican-born grandparent or other direct-line Mexican ancestor',
+      'parent-registered': 'Parent already documented their own Mexican nationality',
+      'records': 'Can produce certified proof of the parent\u2019s nationality and own birth record'
+    },
+    'philippines/ra-9225': {
+      'natural-born': 'Was a natural-born citizen of the Philippines',
+      'lost-by-naturalization': 'Lost Philippine citizenship by naturalizing in another country',
+      'records': 'Can document former natural-born status and the naturalization certificate'
+    },
+    'poland/descent': {
+      'ancestor-post-1920': 'Ancestor held Polish citizenship on or after Jan 31, 1920',
+      'loss-events': 'Ancestor lost Polish citizenship before the next generation was born',
+      'records': 'Can document every generation with civil and archival records'
+    }
+  };
+
+  function answerLabel(a) {
+    return a === 'yes' ? 'Yes' : a === 'no' ? 'No' : 'Not sure';
+  }
+
+  /* Compact plain-English summary of the questions actually answered,
+   * e.g. "Parent born on the island of Ireland: No; Grandparent born
+   * on the island of Ireland: Yes". Capped so the URL stays short. */
+  function buildSummaryText(country, route, answers) {
+    var labels = SHORT_LABELS[country.id + '/' + route.id] || {};
+    var parts = [];
+    route.questions.forEach(function (q) {
+      if (!isVisible(q, answers)) return;
+      var a = answers[q.id];
+      if (a !== 'yes' && a !== 'no' && a !== 'unsure') return;
+      parts.push((labels[q.id] || q.id) + ': ' + answerLabel(a));
+    });
+    var text = parts.join('; ');
+    while (text.length > 320 && parts.length > 1) {
+      parts.pop();
+      text = parts.join('; ');
+    }
+    if (text.length > 320) text = text.slice(0, 317) + '...';
+    return text;
+  }
+
   /* ---------- evaluation ---------- */
 
   function findCountry(id) {
@@ -716,7 +834,20 @@
 
       var cta = document.createElement('a');
       cta.className = 'checker-cta';
-      cta.href = country.guide + '#inquiry';
+      /* Carry the visitor's own context to the guide's inquiry form:
+       * country slug, the form's route value, the checker's route
+       * label, the outcome state, and a compact summary of the
+       * answers they gave. assets/form.js reads these parameters and
+       * pre-fills the form. If the visitor never clicks, nothing
+       * leaves this page. */
+      cta.href = country.guide +
+        '?from=checker' +
+        '&country=' + encodeURIComponent(country.id) +
+        '&route=' + encodeURIComponent(formRouteFor(country.id, route.id)) +
+        '&route_label=' + encodeURIComponent(route.name) +
+        '&outcome=' + encodeURIComponent(result.state) +
+        '&summary=' + encodeURIComponent(buildSummaryText(country, route, answers)) +
+        '#inquiry';
       cta.textContent = 'Ask about ' + country.name + ' \u2014 send an inquiry';
       resultWrap.appendChild(cta);
 
@@ -742,7 +873,12 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { DATA: DATA, evaluate: evaluate };
+    module.exports = {
+      DATA: DATA,
+      evaluate: evaluate,
+      formRouteFor: formRouteFor,
+      buildSummaryText: buildSummaryText
+    };
   }
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {

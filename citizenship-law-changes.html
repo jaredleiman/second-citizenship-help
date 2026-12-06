@@ -48,6 +48,17 @@
 }
   </script>
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .alerts-signup { background: var(--surface-alt); border: 1px solid var(--rule); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .alerts-signup h2 { margin-top: 0; }
+    .alerts-label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    .alerts-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .alerts-input { flex: 1 1 16rem; padding: 0.6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); }
+    .alerts-button { background: var(--navy); color: #FFFFFF; border: none; padding: 0.6rem 1.3rem; font: inherit; font-weight: 600; cursor: pointer; }
+    .alerts-button:hover { background: var(--navy-hover); }
+    .alerts-button:disabled { opacity: 0.6; cursor: default; }
+    .alerts-status { margin: 0.75rem 0 0; font-weight: 600; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -136,6 +147,21 @@
           <p class="lead">
             This page tracks the citizenship and residency law changes documented in the country guides on this site — new statutes, court judgments, program closures, and threshold changes — newest first. Every entry is drawn from, and links to, the guide where the change is documented, and the tracker is updated as the guides are revised when laws move. It records only changes the guides themselves document; it is not a news feed.
           </p>
+
+          <section class="alerts-signup" aria-labelledby="alerts-signup-heading">
+            <h2 id="alerts-signup-heading">Get citizenship law changes by email</h2>
+            <p>A short email about once a month, and whenever a tracked law changes, covering the changes documented on this page.</p>
+            <form class="alerts-form" action="https://formspree.io/f/mbgyjgje" method="post" data-alerts-form>
+              <input type="hidden" name="signup_type" value="law-change-alerts">
+              <input type="hidden" name="_subject" value="Law-change alerts signup">
+              <label class="alerts-label" for="alerts-email">Email address</label>
+              <span class="alerts-row">
+                <input class="alerts-input" type="email" id="alerts-email" name="email" required autocomplete="email" placeholder="you@example.com">
+                <button class="alerts-button" type="submit">Sign up</button>
+              </span>
+              <p class="alerts-status" data-alerts-status role="status" hidden></p>
+            </form>
+          </section>
 
           <nav class="page-toc" aria-label="Page contents">
             <p class="page-toc-title">On this page</p>
@@ -339,6 +365,7 @@
 
   <script src="assets/nav.js"></script>
   <script src="assets/form.js"></script>
+  <script src="assets/alerts.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7e71be1d6e6440db949580a06666170"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

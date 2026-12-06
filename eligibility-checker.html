@@ -64,6 +64,15 @@
     .checker-cta:hover { background: var(--navy-hover); color: #FFFFFF; }
     .checker-restart { font: inherit; background: none; border: 1px solid var(--navy); color: var(--navy); padding: 0.55rem 1.2rem; cursor: pointer; margin-top: 1rem; }
     .checker-restart:hover { background: var(--navy); color: #FFFFFF; }
+    .alerts-signup { background: var(--surface-alt); border: 1px solid var(--rule); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .alerts-signup h2 { margin-top: 0; }
+    .alerts-label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    .alerts-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .alerts-input { flex: 1 1 16rem; padding: 0.6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); }
+    .alerts-button { background: var(--navy); color: #FFFFFF; border: none; padding: 0.6rem 1.3rem; font: inherit; font-weight: 600; cursor: pointer; }
+    .alerts-button:hover { background: var(--navy-hover); }
+    .alerts-button:disabled { opacity: 0.6; cursor: default; }
+    .alerts-status { margin: 0.75rem 0 0; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -151,7 +160,7 @@
         <article class="editorial-column">
 
           <p class="lead">
-            Pick a country and a route, then answer a few yes-or-no questions. Every question is drawn from the rules stated in that country&#8217;s guide on this site &#8212; the generational limits, registration rules, deadlines, and exclusivity tests that decide real cases. The checker runs entirely in your browser: your answers are not sent anywhere, stored, or tracked.
+            Pick a country and a route, then answer a few yes-or-no questions. Every question is drawn from the rules stated in that country&#8217;s guide on this site &#8212; the generational limits, registration rules, deadlines, and exclusivity tests that decide real cases. The checker runs entirely in your browser: your answers are not stored or tracked. If you follow a result&#8217;s link to a country guide&#8217;s inquiry form, your outcome and a short summary of your answers travel in that link and are pre-filled into the form, where you can review, change, or delete them before anything is sent.
           </p>
           <p>
             The result is one of three readings of the guide&#8217;s rules: the route looks open to you, the route looks closed on these facts, or it depends on facts a firm needs to check. Each result explains why, in the guide&#8217;s own terms, and links to the full country guide and its inquiry form. This is general information about how routes work, not legal advice, and it is not a decision on your case &#8212; the firm that receives an inquiry reviews your situation and decides whether you qualify.
@@ -204,6 +213,21 @@
             </p>
           </section>
 
+          <section class="alerts-signup" aria-labelledby="alerts-signup-heading">
+            <h2 id="alerts-signup-heading">Get citizenship law changes by email</h2>
+            <p>A short email about once a month, and whenever a tracked law changes, covering the changes documented on this site.</p>
+            <form class="alerts-form" action="https://formspree.io/f/mbgyjgje" method="post" data-alerts-form>
+              <input type="hidden" name="signup_type" value="law-change-alerts">
+              <input type="hidden" name="_subject" value="Law-change alerts signup">
+              <label class="alerts-label" for="alerts-email">Email address</label>
+              <span class="alerts-row">
+                <input class="alerts-input" type="email" id="alerts-email" name="email" required autocomplete="email" placeholder="you@example.com">
+                <button class="alerts-button" type="submit">Sign up</button>
+              </span>
+              <p class="alerts-status" data-alerts-status role="status" hidden></p>
+            </form>
+          </section>
+
           <section aria-labelledby="checker-disclosure">
             <h2 id="checker-disclosure">Disclosure</h2>
             <p>
@@ -238,6 +262,7 @@
   <script src="assets/nav.js"></script>
   <script src="assets/form.js"></script>
   <script src="assets/eligibility.js"></script>
+  <script src="assets/alerts.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7e71be1d6e6440db949580a06666170"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
