@@ -373,6 +373,35 @@ textarea:focus-visible,
   border-bottom-color: var(--gold);
 }
 
+/* Route list in the slide-out menu: same link treatment as the country
+   list, but single-column because the labels are long. */
+.menu-route-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.menu-route-list a {
+  display: block;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.94rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color 0.18s ease, padding-left 0.18s ease;
+}
+
+.menu-route-list a:hover {
+  color: var(--gold-light);
+  padding-left: 0.25rem;
+}
+
+.menu-route-list a[aria-current="page"] {
+  color: var(--gold-light);
+  font-weight: 700;
+  border-bottom-color: var(--gold);
+}
+
 /* =========================================================
  * Homepage Full-Bleed Hero + Country Search
  * ========================================================= */
