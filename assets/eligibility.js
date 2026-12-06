@@ -72,6 +72,48 @@
         ]
       },
       {
+        id: 'australia',
+        name: 'Australia',
+        guide: 'australia.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent (Section 16)',
+            source: 'Australia guide, "Citizenship by descent and Form 118"',
+            summary: 'Australian citizenship by descent under Section 16 of the Citizenship Act 2007: a person born outside Australia on or after January 26, 1949 whose parent was an Australian citizen at the time of the birth may apply at any age on Form 118, with an added two-year presence condition where the parent was themselves a citizen by descent or under the adoption provisions.',
+            openWhy: 'Section 16 of the Australian Citizenship Act 2007 lets a person born outside Australia on or after January 26, 1949 whose parent was an Australian citizen at the time of the birth apply for citizenship by descent at any age, on Form 118 for a fee of AUD 380; citizenship begins when the application is approved and registered. Australia permits dual and multiple citizenship, so no renunciation of another citizenship is required.',
+            questions: [
+              {
+                id: 'parent-citizen-at-birth',
+                text: 'Was at least one of your parents an Australian citizen at the time of your birth?',
+                failIf: 'no',
+                note: 'Section 16(2) tests the parent\u2019s status at the moment of the birth, not at the date of application: a parent who became an Australian citizen only after the birth does not transmit citizenship by descent to that child. A separate limb of Section 16 covers people born outside Australia or New Guinea before January 26, 1949 whose parent was an Australian citizen on January 26, 1949.'
+              },
+              {
+                id: 'parent-by-descent',
+                text: 'Was that parent themselves an Australian citizen by descent, or a citizen under the Act\u2019s adoption provisions, at the time of your birth?',
+                showIf: { q: 'parent-citizen-at-birth', is: 'yes' },
+                note: 'The added Section 16(2)(b) presence condition applies only where the parent held citizenship by descent or under the adoption provisions. A parent who was a citizen in another way \u2014 for example by birth in Australia or by conferral \u2014 transmits descent without it.'
+              },
+              {
+                id: 'parent-two-years',
+                text: 'Has that parent been present in Australia, other than as an unlawful non-citizen, for a total of at least two years at any time before the application is made?',
+                showIf: { q: 'parent-by-descent', is: 'yes' },
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Section 16(2)(b) conditions a second-generation claim on the parent having spent a total of at least two years present in Australia (the years need not be continuous), and filing without evidence of that presence invites refusal. The condition falls away only where the applicant has never been a national or citizen of any country, so whether that stateless exception applies, or how the parent\u2019s presence can be evidenced, is a fact a firm needs to check.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with your full birth certificate naming your parents and evidence that a parent was an Australian citizen when you were born \u2014 such as the parent\u2019s citizenship or naturalisation certificate, or the parent\u2019s full Australian birth certificate?',
+                dependsIf: 'no',
+                note: 'The Department of Home Affairs evidence guidance calls for the applicant\u2019s full birth certificate and proof of the parent\u2019s citizenship at the time of the birth. Where the parent was born in Australia on or after August 20, 1986, the file must also show the parent was a citizen at birth, through the grandparent\u2019s citizenship certificate or Australian birth certificate; where a parent\u2019s own status is uncertain, an application for evidence of citizenship on Form 119 (fee AUD 290) can establish it first.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'belgium',
         name: 'Belgium',
         guide: 'belgium.html',
@@ -1164,6 +1206,47 @@
         ]
       },
       {
+        id: 'new-zealand',
+        name: 'New Zealand',
+        guide: 'new-zealand.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent (Section 7)',
+            source: 'New Zealand guide, "Citizenship by descent under Section 7 and registration"',
+            summary: 'New Zealand citizenship by descent under Section 7 of the Citizenship Act 1977 reaches exactly one generation born abroad: a person born outside New Zealand on or after January 1, 1978 is a citizen by descent only if a parent was at the time of the birth a citizen otherwise than by descent, and the status must be registered with the Department of Internal Affairs before a passport can be issued.',
+            openWhy: 'Section 7(1) of the Citizenship Act 1977 makes a person born outside New Zealand on or after January 1, 1978 a citizen by descent where their mother or father was at the time of the birth a New Zealand citizen otherwise than by descent \u2014 born in New Zealand or holding citizenship by grant. The status is registered with the Department of Internal Affairs (fee NZ$278), and registration is required before a New Zealand passport can be issued. New Zealand places no restriction on dual or multiple nationality.',
+            questions: [
+              {
+                id: 'parent-citizen',
+                text: 'Was at least one of your parents a New Zealand citizen at the time of your birth?',
+                failIf: 'no',
+                note: 'Section 7 turns on the parent\u2019s status at the moment of your birth, and there is no general grandparent pathway: a New Zealand-born grandparent gives a grandchild born overseas no claim unless the intervening parent themselves held citizenship otherwise than by descent. The process is also different for people born before January 1, 1978, whom the Citizenship Office directs to contact it directly.'
+              },
+              {
+                id: 'parent-otherwise-than-descent',
+                text: 'Was that parent a New Zealand citizen otherwise than by descent \u2014 that is, born in New Zealand, or a citizen by grant?',
+                showIf: { q: 'parent-citizen', is: 'yes' },
+                note: 'A parent who was born in New Zealand, or who received citizenship by grant, is a citizen otherwise than by descent and passes citizenship by descent to a child born anywhere in the world. A parent who is themselves only a citizen by descent does not transmit the status to the next generation born abroad.'
+              },
+              {
+                id: 'stateless-exception',
+                text: 'If your parent was a citizen by descent only: would you otherwise be stateless \u2014 that is, do you hold no other citizenship at all?',
+                showIf: { q: 'parent-otherwise-than-descent', is: 'no' },
+                failIf: 'no',
+                note: 'Section 7(1)(b) is the single statutory exception: a child born abroad to a citizen by descent is a citizen by descent if the child would otherwise be stateless. Section 6(4) also deems a person born abroad to a parent serving overseas in the State services or the Armed Forces (or the public service of Niue, Tokelau, or the Cook Islands) to be a citizen otherwise than by descent \u2014 a further fact a firm should check before treating the line as stopped.'
+              },
+              {
+                id: 'registration',
+                text: 'Have you registered your citizenship by descent with the Department of Internal Affairs, or can you do so \u2014 Form DRG002 if you are 16 or over, Form DRG001 for a child of 15 or under, at a fee of NZ$278?',
+                dependsIf: 'no',
+                note: 'The Department of Internal Affairs states the position plainly: you are not officially a citizen until you have registered, and no New Zealand passport can be issued on an unregistered descent claim. Registration runs on original documents \u2014 the applicant\u2019s full birth certificate showing the parents\u2019 names, a current passport or photo identification, and two passport-style photographs \u2014 and the Citizenship Office advises allowing at least 8 weeks (40 working days) plus delivery time.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'norway',
         name: 'Norway',
         guide: 'norway.html',
@@ -1599,6 +1682,75 @@
         ]
       },
       {
+        id: 'sri-lanka',
+        name: 'Sri Lanka',
+        guide: 'sri-lanka.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent (Section 5(2))',
+            source: 'Sri Lanka guide, "Descent: a Sri Lankan parent and the one-year registration rule"',
+            summary: 'Sri Lankan citizenship by descent under Section 5(2) of the Citizenship Act, No. 18 of 1948: a person born outside Sri Lanka to a parent who was a Sri Lankan citizen at the time of the birth holds the status only if the birth is registered within one year, or within such further period as the Minister may for good cause allow.',
+            openWhy: 'Section 5(2) of the Citizenship Act gives a person born outside Sri Lanka the status of a citizen by descent where either parent was a citizen of Sri Lanka at the time of the birth and the birth is registered within one year at a Sri Lankan consulate or with the Department of Immigration and Emigration (registration fee Rs. 5,750). Descent runs strictly from parent to child, and each generation born abroad depends on its own registration.',
+            questions: [
+              {
+                id: 'parent-citizen',
+                text: 'Was at least one of your parents a citizen of Sri Lanka at the time of your birth?',
+                failIf: 'no',
+                note: 'Descent under Section 5 passes from a parent who is a citizen at the time of the child\u2019s birth: there is no grandparent provision, and a grandparent\u2019s citizenship helps only if each intervening generation held and, where required, registered the status in turn. Where a link in the chain was never registered, Section 11 registration may be available, but it requires ordinary residence in Sri Lanka.'
+              },
+              {
+                id: 'registered-within-year',
+                text: 'Was your birth registered within one year of your birth, at a Sri Lankan consulate or with the Department of Immigration and Emigration, as Section 5(2) requires?',
+                showIf: { q: 'parent-citizen', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Citizenship by descent for a child born outside Sri Lanka is conditional on registration within one year, or within such further period as the Minister may for good cause allow. The Department accepts overseas birth registration after the first year on payment of an additional Rs. 500 for each year of delay on top of the Rs. 5,750 fee; if registration is no longer possible, Section 11(1)(b)(ii) covers a person who would have been a citizen under Section 5(2) if the birth had been registered, but that route requires ordinary residence in Sri Lanka.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with your birth certificate from the country of birth (with an English translation if the original is not in English), the consular birth certificate, both parents\u2019 original birth certificates, and your parents\u2019 marriage certificate?',
+                showIf: { q: 'parent-citizen', is: 'yes' },
+                dependsIf: 'no',
+                note: 'The Department\u2019s document list for overseas birth registration is the child\u2019s birth certificate, the consular birth certificate issued under the Births and Deaths Registration Act, the original birth certificates of both parents, the parents\u2019 original marriage certificate, the parents\u2019 travel documents and visas held at the time of the birth, and the registration or dual citizenship certificate of any parent who holds citizenship in one of those ways.'
+              }
+            ]
+          },
+          {
+            id: 'section-19',
+            name: 'Dual citizenship resumption (Section 19(2))',
+            source: 'Sri Lanka guide, "Dual citizenship: resumption and retention under Section 19"',
+            summary: 'Resumption of Sri Lankan citizenship under Section 19(2) of the Citizenship Act by a former citizen whose citizenship ceased under Section 19, 20, or 21, allowing them to resume Sri Lankan status while remaining a citizen of the other country, within the Department\u2019s dual citizenship categories A to G and subject to ministerial approval.',
+            openWhy: 'Section 19(2) of the Citizenship Act lets a person whose Sri Lankan citizenship has ceased under Section 19, 20, or 21 apply to resume the status of a citizen of Sri Lanka while remaining a citizen of the other country. The Minister may make the declaration only if satisfied that it would be of benefit to Sri Lanka, and the Department charges the fee \u2014 USD 2,000 for the main applicant and USD 500 for a spouse or an unmarried child under 22 \u2014 only after the Minister approves.',
+            questions: [
+              {
+                id: 'former-citizen',
+                text: 'Were you yourself formerly a citizen of Sri Lanka, by descent or by registration?',
+                failIf: 'no',
+                note: 'Section 19(2) resumption covers only a person whose own Sri Lankan citizenship has ceased under Section 19, 20, or 21. It is not a first-time ancestry route: a person who was never a Sri Lankan citizen cannot use it on the strength of a Sri Lankan parent or grandparent.'
+              },
+              {
+                id: 'ceased-by-naturalization',
+                text: 'Did your Sri Lankan citizenship cease because you voluntarily became a citizen of another country?',
+                dependsIf: 'no',
+                note: 'Sri Lanka\u2019s default rule is that citizenship does not survive voluntary foreign naturalization: under Section 20(5) a citizen by descent, and under Section 21(1) a citizen by registration, ceases to be a citizen on voluntarily becoming a citizen of another country. Section 19(3) retention is the companion declaration, applied for before the loss occurs; if your citizenship ceased in some other way, a firm needs to confirm which provision applies.'
+              },
+              {
+                id: 'category-a-g',
+                text: 'Do you fit one of the Department\u2019s dual citizenship categories A to G \u2014 for example, aged over 55, a one-year diploma or professional qualification, Rs. 2.5 million in Sri Lankan property or a three-year fixed deposit, a USD 25,000 three-year deposit or investment, or the spouse or unmarried child under 22 of a qualifying applicant?',
+                dependsIf: 'no',
+                note: 'The Department of Immigration and Emigration states that any applicant who belongs to one of the categories A to G in Form \u2018S\u2019 can apply for dual citizenship, and the Minister may make the declaration only if satisfied it would, in all the circumstances, be of benefit to Sri Lanka. Category G applications for children born outside Sri Lanka should be submitted before the child completes 21 years and 6 months.'
+              },
+              {
+                id: 'records',
+                text: 'Can you assemble the Form \u2018S\u2019 file \u2014 the application with its supporting affidavit and three passport-size colour photographs, a certified copy of your foreign citizenship certificate and foreign passport, and a police clearance report from the country of your foreign citizenship not older than twelve months?',
+                dependsIf: 'no',
+                note: 'Each member of a family submits a separate Form \u2018S\u2019. A resumption applicant submits a certified copy of the foreign citizenship certificate and of the bio data and observation pages of the foreign passport, a recent police clearance report (applicants above 16 only), and the previous Sri Lankan passport if available; the fee is charged only after ministerial approval, and the date of payment is the effective date of the dual citizenship.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'switzerland',
         name: 'Switzerland',
         guide: 'switzerland.html',
@@ -1741,6 +1893,88 @@
             ]
           }
         ]
+      },
+      {
+        id: 'venezuela',
+        name: 'Venezuela',
+        guide: 'venezuela.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by birth abroad (Article 32)',
+            source: 'Venezuela guide, "Nationality by birth abroad (Article 32)"',
+            summary: 'Venezuelan nationality by birth for persons born abroad under Article 32 of the Constitution of 1999: unconditional where both parents are Venezuelan by birth, conditional on residence in Venezuela or a declaration of will where one parent is, and subject to the 18/25 age windows where the parent is Venezuelan by naturalization.',
+            openWhy: 'Article 32 of the Constitution makes a person born abroad Venezuelan by birth where both parents are Venezuelan by birth (Article 32(2)); where one parent is Venezuelan by birth, on establishing residence in Venezuela or declaring the will to adopt Venezuelan nationality (Article 32(3)); and where the parent is Venezuelan by naturalization, on establishing residence before eighteen and declaring the will before twenty-five (Article 32(4)). Article 34 provides that Venezuelan nationality is not lost by acquiring another nationality.',
+            questions: [
+              {
+                id: 'both-parents-by-birth',
+                text: 'Were both of your parents Venezuelan by birth?',
+                note: 'Under Article 32(2), a person born in foreign territory to a father and a mother who are both Venezuelan by birth is Venezuelan by birth with no further condition. Where only one parent qualifies, Article 32(3) adds a condition, and a naturalized parent\u2019s child faces the age windows of Article 32(4).'
+              },
+              {
+                id: 'one-parent-by-birth',
+                text: 'Was at least one of your parents Venezuelan by birth?',
+                showIf: { q: 'both-parents-by-birth', is: 'no' },
+                note: 'Every birth-abroad category in Article 32 is defined by a parent\u2019s status. A Venezuelan grandparent does not transmit nationality on their own: the intervening parent must hold Venezuelan nationality by birth in their own right \u2014 including, where Article 32(3) applies to them, having perfected it through residence or a declaration \u2014 before the next generation can claim through them.'
+              },
+              {
+                id: 'residence-or-declaration',
+                text: 'Have you established your residence in Venezuela, or formally declared your will to adopt Venezuelan nationality?',
+                showIf: { q: 'one-parent-by-birth', is: 'yes' },
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Article 32(3) conditions the status on establishing residence in Venezuela or declaring the will to adopt the nationality; skipping both acts leaves the claim unperfected. Under Article 10 of the Ley de Nacionalidad y Ciudadan\u00eda the declaration is inscribed in the Registro Civil of the jurisdiction of the parents\u2019 last domicile in Venezuela, and Venezuelan consulates register births abroad and issue a Venezuelan partida de nacimiento free of charge.'
+              },
+              {
+                id: 'naturalized-parent',
+                text: 'Was at least one of your parents Venezuelan by naturalization?',
+                showIf: { q: 'one-parent-by-birth', is: 'no' },
+                failIf: 'no',
+                note: 'If neither parent was Venezuelan by birth or by naturalization, no Article 32 birth-abroad category applies: every category turns on a parent\u2019s status, and a grandparent transmits nothing directly. The remaining route is ordinary naturalization under Article 21 of the Ley de Nacionalidad y Ciudadan\u00eda \u2014 ten years of residence, reduced to five for nationals of Spain, Portugal, Italy, and Latin American and Caribbean countries.'
+              },
+              {
+                id: 'age-windows',
+                text: 'Did you establish residence in Venezuela before turning eighteen, and declare your will to adopt Venezuelan nationality before turning twenty-five?',
+                showIf: { q: 'naturalized-parent', is: 'yes' },
+                failIf: 'no',
+                note: 'Article 32(4) sets both windows for the child of a naturalized Venezuelan: residence in Venezuela before eighteen and the declaration of will before twenty-five. Miss either deadline and the by-birth category closes, leaving ordinary naturalization under Article 21 of the Ley de Nacionalidad y Ciudadan\u00eda as the remaining route.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim for consular birth registration \u2014 your apostilled local birth certificate, the Venezuelan parent\u2019s c\u00e9dula de identidad, passport, and own partida de nacimiento (plus the naturalization gazette where a parent is naturalized), and the parents\u2019 last domicile address in Venezuela?',
+                dependsIf: 'no',
+                note: 'Births abroad are inscribed at Venezuelan consular offices, which exercise Registro Civil functions, and the consular registration act is free of charge under Article 55 of the Ley Org\u00e1nica de Servicio Consular. Sequence matters: the registration must be completed before a first passport appointment with SAIME, because the Venezuelan birth record is the principal requirement for issuing the passport.'
+              }
+            ]
+          },
+          {
+            id: 'article-36',
+            name: 'Recovery of nationality (Article 36)',
+            source: 'Venezuela guide, "Renunciation and recovery of nationality"',
+            summary: 'Recovery of Venezuelan nationality by birth under Article 36 of the Constitution and Article 16 of the Ley de Nacionalidad y Ciudadanía, by a person who formally renounced it, after no less than two years of domicile in Venezuela and the declaration of will to recover it.',
+            openWhy: 'Article 36 of the Constitution and Article 16 of the Ley de Nacionalidad y Ciudadanía allow a person who renounced Venezuelan nationality by birth to recover it by becoming domiciled in the territory of the Republic for a period of no less than two years and manifesting the will to do so. Because Article 34 provides that nationality is not lost by acquiring another nationality, recovery is relevant only to those who completed a formal renunciation.',
+            questions: [
+              {
+                id: 'venezuelan-by-birth',
+                text: 'Were you yourself Venezuelan by birth?',
+                failIf: 'no',
+                note: 'Article 36 recovery restores nationality by birth to the person who renounced it; it is not an ancestry route for someone who never held it. A Venezuelan by naturalization who renounced recovers the nationality only by again meeting the naturalization requirements of Article 33 of the Constitution.'
+              },
+              {
+                id: 'express-renunciation',
+                text: 'Did you lose that nationality by an express renunciation before the competent Venezuelan authority \u2014 the Registro Civil, or a consulate if you renounced abroad?',
+                dependsIf: 'no',
+                note: 'Nationality by birth is lost only by express renunciation (Article 13 of the Ley), valid only once another nationality is held, and a renunciation made abroad produces no effect in Venezuela until it is inscribed in the Registro Civil (Article 15). Venezuelans who naturalized abroad without ever renouncing remain Venezuelan under Article 34 and do not need to recover anything.'
+              },
+              {
+                id: 'two-years-domicile',
+                text: 'Have you been domiciled in Venezuela for no less than two years, and are you ready to make the declaration of will to recover the nationality?',
+                dependsIf: 'no',
+                note: 'Article 36 of the Constitution and Article 16 of the Ley require both elements: domicile in the territory of the Republic for a period of no less than two years, followed by the declaration of will to recover the nationality, in the form the Regulation provides. The recovery cannot be completed from abroad without that residence period.'
+              }
+            ]
+          }
+        ]
       }
     ]
   };
@@ -1748,12 +1982,15 @@
   /* ---------- inquiry-form handoff ---------- */
 
   /* The inquiry form's route values (assets/form.js COUNTRY_ROUTES).
-   * Every checker flow maps to "Descent" except Philippine
-   * reacquisition, whose form route value is "Reacquisition", and
+   * Every checker flow maps to "Descent" except the reacquisition
+   * flows (Philippine RA 9225, Sri Lanka Section 19(2), Venezuela
+   * Article 36), whose form route value is "Reacquisition", and
    * the marriage flows, whose form route value is "Marriage" (every
    * country with a marriage flow offers "Marriage" on its own form). */
   var FORM_ROUTES = {
     'philippines/ra-9225': 'Reacquisition',
+    'sri-lanka/section-19': 'Reacquisition',
+    'venezuela/article-36': 'Reacquisition',
     'brazil/marriage': 'Marriage',
     'croatia/marriage': 'Marriage',
     'france/marriage': 'Marriage',
@@ -1880,6 +2117,42 @@
       'natural-born': 'Was a natural-born citizen of the Philippines',
       'lost-by-naturalization': 'Lost Philippine citizenship by naturalizing in another country',
       'records': 'Can document former natural-born status and the naturalization certificate'
+    },
+    'australia/descent': {
+      'parent-citizen-at-birth': 'Parent was an Australian citizen at your birth',
+      'parent-by-descent': 'Parent was a citizen by descent or under the adoption provisions',
+      'parent-two-years': 'Parent spent a total of 2+ years present in Australia before the application',
+      'records': 'Can document the claim with a full birth certificate and proof of the parent\u2019s citizenship at your birth'
+    },
+    'new-zealand/descent': {
+      'parent-citizen': 'Parent was a New Zealand citizen at your birth',
+      'parent-otherwise-than-descent': 'Parent was a citizen otherwise than by descent (born in NZ or by grant)',
+      'stateless-exception': 'Would otherwise be stateless (Section 7(1)(b) exception)',
+      'registration': 'Registered, or can register, descent with the Department of Internal Affairs (NZ$278)'
+    },
+    'sri-lanka/descent': {
+      'parent-citizen': 'Parent was a Sri Lankan citizen at your birth',
+      'registered-within-year': 'Birth registered within one year under Section 5(2)',
+      'records': 'Can document the claim with birth, consular birth, and parents\u2019 certificates'
+    },
+    'sri-lanka/section-19': {
+      'former-citizen': 'Was formerly a citizen of Sri Lanka',
+      'ceased-by-naturalization': 'Citizenship ceased on voluntarily taking another citizenship',
+      'category-a-g': 'Fits a dual citizenship category A to G',
+      'records': 'Can assemble the Form \u2018S\u2019 file with affidavit, foreign citizenship certificate, and police clearance'
+    },
+    'venezuela/descent': {
+      'both-parents-by-birth': 'Both parents Venezuelan by birth',
+      'one-parent-by-birth': 'One parent Venezuelan by birth',
+      'residence-or-declaration': 'Established residence in Venezuela or declared the will to adopt the nationality',
+      'naturalized-parent': 'Parent Venezuelan by naturalization',
+      'age-windows': 'Met the Article 32(4) windows (residence before 18, declaration before 25)',
+      'records': 'Can document the claim for consular birth registration'
+    },
+    'venezuela/article-36': {
+      'venezuelan-by-birth': 'Was Venezuelan by birth',
+      'express-renunciation': 'Lost it by express renunciation before a Venezuelan authority',
+      'two-years-domicile': 'Domiciled in Venezuela for 2+ years and ready to declare the will to recover'
     },
     'poland/descent': {
       'ancestor-post-1920': 'Ancestor held Polish citizenship on or after Jan 31, 1920',
