@@ -72,6 +72,77 @@
         ]
       },
       {
+        id: 'belgium',
+        name: 'Belgium',
+        guide: 'belgium.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent and age-28 retention (Articles 8 and 22)',
+            source: 'Belgium guide, "Descent: Article 8 parentage and Article 22 age-28 conservation"',
+            summary: 'Belgian citizenship by descent under the Belgian Nationality Code: automatic transmission from a Belgian parent under Article 8 (with a declaration of attribution before age 5 where the parent was also born abroad), and automatic loss at age 28 for born-abroad dual nationals who take no retention step between ages 18 and 28 under Article 22.',
+            openWhy: 'Under Article 8 of the Belgian Nationality Code, a child born in Belgium to a Belgian parent, or born abroad to a Belgian parent who was born in Belgium, is Belgian automatically at birth; where the Belgian parent was also born abroad, a declaration of attribution signed before the child\u2019s fifth birthday achieves the same result. Born-abroad dual nationals keep that citizenship past age 28 only by taking one of the Article 22 retention steps between ages 18 and 28. Belgium has permitted full dual nationality since April 28, 2008.',
+            questions: [
+              {
+                id: 'parent-belgian',
+                text: 'Was at least one of your parents a Belgian citizen when you were born?',
+                note: 'Belgian citizenship by descent is anchored at the parent generation under Article 8. A Belgian grandparent confers nothing directly; what matters is the parent\u2019s own status and, where the parent was born abroad, whether the parent\u2019s own position was secured.'
+              },
+              {
+                id: 'parent-born-in-belgium',
+                text: 'Was your Belgian parent born in Belgium, or were you born in Belgium?',
+                showIf: { q: 'parent-belgian', is: 'yes' },
+                note: 'A child born in Belgium to a Belgian parent, or born abroad to a Belgian parent who was personally born in Belgium, is Belgian automatically at birth under Article 8 — no declaration is needed. The declaration of attribution matters only where the Belgian parent was also born outside Belgium.'
+              },
+              {
+                id: 'attribution-declaration',
+                text: 'Did your Belgian parent sign a formal declaration of attribution at a Belgian consulate or Belgian municipality before your fifth birthday?',
+                showIf: { q: 'parent-born-in-belgium', is: 'no' },
+                failIf: 'no',
+                note: 'Where the Belgian parent was also born outside Belgium (after January 1, 1985) and the child is born abroad, automatic transmission stops: the parent must sign a declaration of attribution strictly before the child\u2019s fifth birthday. Once the child reaches age 5 without that declaration, the administrative attribution route disappears.'
+              },
+              {
+                id: 'retention-28-parent',
+                text: 'Were you born outside Belgium after January 1, 1967, and do you also hold another citizenship? If so, did you keep Belgian nationality past age 28 — between your 18th and 28th birthdays, did you live mainly in Belgium, work abroad for the Belgian government or a Belgian-law company or association, sign a declaration of retention at a Belgian consulate, or obtain a Belgian passport or eID (the passport/eID step counts only if you had not yet turned 28 on July 12, 2018)? Answer Yes if you were born in Belgium, hold only Belgian citizenship, or are still under 28.',
+                showIf: { q: 'parent-born-in-belgium', is: 'yes' },
+                openIf: 'yes',
+                failIf: 'no',
+                note: 'Under Article 22 paragraph 1(5), dual nationals born abroad after January 1, 1967 automatically lose Belgian nationality on their 28th birthday unless they took one of the retention steps between ages 18 and 28. The Law of June 18, 2018 made a Belgian passport or eID obtained in that window a valid retention step, but only for people who had not yet turned 28 on July 12, 2018; anyone who turned 28 before that date without Belgian residence, qualifying Belgian-entity employment, or a conservation declaration lost nationality automatically even if they held a Belgian passport.'
+              },
+              {
+                id: 'retention-28-attribution',
+                text: 'Were you born outside Belgium after January 1, 1967, and do you also hold another citizenship? If so, did you keep Belgian nationality past age 28 — between your 18th and 28th birthdays, did you live mainly in Belgium, work abroad for the Belgian government or a Belgian-law company or association, sign a declaration of retention at a Belgian consulate, or obtain a Belgian passport or eID (the passport/eID step counts only if you had not yet turned 28 on July 12, 2018)? Answer Yes if you were born in Belgium, hold only Belgian citizenship, or are still under 28.',
+                showIf: { q: 'attribution-declaration', is: 'yes' },
+                openIf: 'yes',
+                failIf: 'no',
+                note: 'Under Article 22 paragraph 1(5), dual nationals born abroad after January 1, 1967 automatically lose Belgian nationality on their 28th birthday unless they took one of the retention steps between ages 18 and 28. The Law of June 18, 2018 made a Belgian passport or eID obtained in that window a valid retention step, but only for people who had not yet turned 28 on July 12, 2018; anyone who turned 28 before that date without Belgian residence, qualifying Belgian-entity employment, or a conservation declaration lost nationality automatically even if they held a Belgian passport.'
+              },
+              {
+                id: 'grandparent-belgian',
+                text: 'Was at least one of your grandparents a Belgian citizen?',
+                showIf: { q: 'parent-belgian', is: 'no' },
+                failIf: 'no',
+                note: 'Without a Belgian parent or a Belgian grandparent, the Belgium guide identifies no descent route. Belgium has no grandparent or emigrant-descendant pathway of its own; a grandparent matters only through the parent\u2019s status.'
+              },
+              {
+                id: 'parent-held-at-birth',
+                text: 'Did your parent — the child of that Belgian grandparent — hold Belgian citizenship when you were born (including citizenship they held because an attribution declaration was made for them as a child, or because they took their own Article 22 retention steps)?',
+                showIf: { q: 'grandparent-belgian', is: 'yes' },
+                failIf: 'no',
+                note: 'Article 8 transmits citizenship from a parent who held it at the child\u2019s birth. A Belgian grandparent whose own child never held Belgian citizenship — or who lost it at 28 under Article 22 before you were born — passes nothing to you, and the guide identifies no direct grandparent route.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with Belgian civil-registry extracts proving the parent\u2019s nationality and place of birth, and your own birth certificate legalized or apostilled and translated into French, Dutch, or German?',
+                showIf: { q: 'parent-held-at-birth', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Article 8 dossiers rest on Belgian civil-registry extracts proving the parent\u2019s nationality and place of birth, the child\u2019s full foreign birth certificate legalized or apostilled and translated into French, Dutch, or German, and, for retention cases, a passport or eID issued between ages 18 and 28, a consular conservation declaration, or municipal and employment proof.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'brazil',
         name: 'Brazil',
         guide: 'brazil.html',
@@ -215,6 +286,57 @@
                 text: 'Can you clear the clean legal-standing and constitutional-order checks that Article 10 still applies?',
                 dependsIf: 'no',
                 note: 'Article 10 exempts the spouse from the eight-year residence requirement, from releasing foreign nationality, and from the Croatian language and culture examination, while still facing clean legal-standing and constitutional-order checks.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'finland',
+        name: 'Finland',
+        guide: 'finland.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Descent, age-22 retention, and former-citizen declaration (Sections 9, 34, and 29)',
+            source: 'Finland guide, "Descent: Section 9 parentage, Section 34 age-22 retention, and Section 29 scope"',
+            summary: 'Finnish citizenship by descent under Kansalaisuuslaki 359/2003: transmission confined to the parent generation under Section 9, automatic loss at age 22 for born-abroad dual citizens without a sufficient connection under Section 34, and reacquisition by declaration under Section 29 for former Finnish citizens only. Adult grandchildren have no direct citizenship route; a separate Migri descendant residence permit exists instead.',
+            openWhy: 'Finland\u2019s Nationality Act (Kansalaisuuslaki 359/2003) confines citizenship by descent to the parent generation under Section 9, keeps born-abroad dual citizens past age 22 only where the Section 34 sufficient connection is maintained, and lets former Finnish citizens reacquire citizenship by Section 29 declaration (form KAN_7, with no residence in Finland required). Finland has accepted dual citizenship since June 1, 2003. For descendants beyond the parent generation, the route the guide identifies is Migri\u2019s descendant residence permit, which carries unrestricted work rights in Finland and feeds into naturalisation (eight years, or five with Finnish or Swedish language skills).',
+            questions: [
+              {
+                id: 'parent-finnish',
+                text: 'Was at least one of your parents a Finnish citizen when you were born?',
+                note: 'Section 9 transmits Finnish citizenship from a parent only. Transmission is automatic where the mother is Finnish, or where the Finnish father was married to the mother at birth; a child born abroad out of wedlock to a Finnish father and a foreign mother on or after June 1, 2003 is not a citizen automatically — paternity must be legally confirmed and a citizenship declaration filed with Migri (a full application for births before June 1, 2003). There is no direct descent route from a grandparent.'
+              },
+              {
+                id: 'retention-kept',
+                text: 'Were you born outside Finland, and do you also hold another citizenship? If so, did you keep your Finnish citizenship past age 22 — seven years living in Finland or another Nordic country before turning 22, or one of the steps taken between ages 18 and 21 (obtaining a Finnish passport or identity card, completing Finnish military or non-military service, or filing a written retention notice with DVV or a Finnish mission)? Answer Yes if you were born in Finland, hold only Finnish citizenship, or are still under 22.',
+                showIf: { q: 'parent-finnish', is: 'yes' },
+                openIf: 'yes',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Under Section 34, a dual citizen born abroad loses Finnish citizenship automatically at age 22 without a sufficient connection: seven years of residence in Finland or another Nordic country before 22, or an affirmative step between ages 18 and 21 (a Finnish passport or identity card, Finnish military or non-military service, or a written retention notice to DVV or a Finnish diplomatic mission). Losing citizenship at 22 makes you a former Finnish citizen, and former citizens can reacquire by Section 29 declaration — a firm needs to confirm your status and which filing applies.'
+              },
+              {
+                id: 'former-citizen',
+                text: 'Did you personally hold Finnish citizenship at some point in the past — for example, you were born Finnish and later lost it?',
+                showIf: { q: 'parent-finnish', is: 'no' },
+                openIf: 'yes',
+                note: 'Section 29 reacquisition is reserved strictly for people who personally held Finnish citizenship before, including those who lost it at age 22 under Section 34. They file declaration form KAN_7 through Enter Finland or a Finnish mission, with in-person identity verification and no residence in Finland required; since December 17, 2025, declarations undergo Supo and NBI national-security screening. Minor children under 18 in the former citizen\u2019s custody may join as co-applicants, but Section 29 never reaches adult children or grandchildren.'
+              },
+              {
+                id: 'grandparent-finnish',
+                text: 'Was at least one of your grandparents a Finnish citizen by birth?',
+                showIf: { q: 'former-citizen', is: 'no' },
+                failIf: 'no',
+                note: 'Without a Finnish parent and without former Finnish citizenship of your own, a Finnish grandparent is the only remaining connection the guide addresses — and it supports a residence permit, not citizenship. With no Finnish grandparent either, the guide identifies no route.'
+              },
+              {
+                id: 'residence-permit',
+                text: 'Would you consider moving to Finland under Migri\u2019s descendant residence permit — a paper-filed permit for descendants of a Finnish citizen by birth, with unrestricted work rights in Finland and a path to naturalisation later (eight years, or five with Finnish or Swedish language skills)?',
+                showIf: { q: 'grandparent-finnish', is: 'yes' },
+                failIf: 'no',
+                note: 'This is a residence permit, not citizenship. Finland grants no direct citizenship by descent to adult grandchildren, and Section 29 declarations are reserved for former Finnish citizens themselves. Migri\u2019s separate descendant residence permit — for a descendant of a Finnish citizen by birth (parent or grandparent) or of a former Finnish citizen — is the only descendant route the guide identifies; it provides unrestricted work rights and feeds into naturalisation under the residence rules in force since October 1, 2024.'
               }
             ]
           }
@@ -722,6 +844,63 @@
         ]
       },
       {
+        id: 'luxembourg',
+        name: 'Luxembourg',
+        guide: 'luxembourg.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Descent and the Article 23 Case 1 option (Article 89 recovery closed)',
+            source: 'Luxembourg guide, "Law of 8 March 2017: Article 23 Case 1 option and Article 7"',
+            summary: 'Luxembourgish nationality under the Law of 8 March 2017: automatic descent from a Luxembourgish parent under Article 7, and the Article 23 Case 1 option for adults whose parent, adoptive parent, or grandparent is or was a Luxembourgish national. The widely publicised Article 89 recovery programme (an ancestor holding Luxembourgish nationality on January 1, 1900) is permanently closed — its final declaration deadline expired on December 31, 2025.',
+            openWhy: 'Under the Law of 8 March 2017, Article 7 recognises automatic Luxembourgish nationality by descent for children of a Luxembourgish parent, and Article 23 Case 1 gives an adult whose parent, adoptive parent, or grandparent is or was a Luxembourgish national — where nationality did not pass automatically — an option with no filing deadline, no Sproochentest language exam, no Vivre ensemble civics course, and no residence in Luxembourg required. Applicants must clear Ministry of Justice criminal-record (honourability) vetting and sign the declaration in person before the civil registrar in Luxembourg. Luxembourg permits dual and multiple nationality.',
+            questions: [
+              {
+                id: 'parent-luxembourgish',
+                text: 'Was at least one of your parents a Luxembourgish national when you were born?',
+                openIf: 'yes',
+                note: 'Article 7 of the Law of 8 March 2017 recognises automatic Luxembourgish nationality by descent for children born to a Luxembourgish parent, with no filing deadline and full dual-citizenship protection. If nationality passed to you automatically, no option filing is needed.'
+              },
+              {
+                id: 'grandparent-luxembourgish',
+                text: 'Was at least one of your grandparents — or an adoptive parent — a Luxembourgish national, in a case where nationality did not pass down to you automatically?',
+                showIf: { q: 'parent-luxembourgish', is: 'no' },
+                note: 'Article 23 Case 1 is open strictly to an adult whose parent, adoptive parent, or grandparent is or was a Luxembourgish national, where nationality was not passed down automatically. It carries no expiration deadline, but its generational reach halts at the grandparent tier.'
+              },
+              {
+                id: 'adult-vetting-signing',
+                text: 'Are you 18 or older, and can you travel to Luxembourg to sign the nationality declaration in person before the civil registrar (the City of Luxembourg registrar if you live abroad), and provide criminal-record certificates from your country of origin and countries of residence for Ministry of Justice vetting?',
+                showIf: { q: 'grandparent-luxembourgish', is: 'yes' },
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Article 23 Case 1 waives the Sproochentest language exam, the Vivre ensemble civics course, and any residence in Luxembourg — but two conditions govern every file: honourability vetting on criminal-record certificates from the country of origin and countries of residence, and an in-person appearance before the civil registrar in Luxembourg to sign the declaration. Postal or consular signing is unavailable, so a case that cannot yet meet these conditions depends on facts and timing a firm must check.'
+              },
+              {
+                id: 'great-grandparent-luxembourgish',
+                text: 'Was at least one of your great-grandparents a Luxembourgish national?',
+                showIf: { q: 'grandparent-luxembourgish', is: 'no' },
+                failIf: 'no',
+                note: 'With no Luxembourgish parent or grandparent, and no great-grandparent either, the guide identifies no surviving lineage route. The Article 89 recovery programme that once reached distant ancestors is permanently closed, and Article 23 Case 1 stops at the grandparent generation.'
+              },
+              {
+                id: 'intervening-established',
+                text: 'Has the intervening generation — your parent or grandparent — already established Luxembourgish nationality themselves, or could they establish it first (for example, under Article 23 Case 1)?',
+                showIf: { q: 'great-grandparent-luxembourgish', is: 'yes' },
+                failIf: 'no',
+                note: 'Eligibility under Article 23 Case 1 halts squarely at the grandparent tier: a Luxembourgish great-grandparent alone cannot anchor an adult application unless an intervening parent or grandparent already holds, or first establishes, Luxembourgish nationality. The route that once reached a January 1, 1900 ancestor — Article 89 recovery — is permanently closed: Stage 1 certificates ended December 31, 2018, the final Stage 2 declaration deadline expired December 31, 2025, and the City of Luxembourg confirms no Article 89 requests are considered from January 1, 2026, with no statutory extension.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the line with civil records for each generation, plus criminal-record certificates from your country of origin and countries of residence?',
+                showIf: { q: 'intervening-established', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Article 23 Case 1 files rest on civil records proving each generation\u2019s status and foreign criminal-record certificates from the country of origin and countries of residence, examined by the Ministry of Justice under the honourability condition.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'mexico',
         name: 'Mexico',
         guide: 'mexico.html',
@@ -792,6 +971,152 @@
                 text: 'Can you produce the dossier records: valid INM resident cards, an apostilled and officially translated foreign birth certificate, and full passport copies?',
                 dependsIf: 'no',
                 note: 'Spousal naturalization dossiers rest on valid INM resident cards verifying the two-year stay, an apostilled and officially translated foreign birth certificate, full passport copies, the marriage documentation, sworn statements confirming marital cohabitation, and examination clearances.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'netherlands',
+        name: 'Netherlands',
+        guide: 'netherlands.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Descent, the latent-Dutch option, and the 13-year rule (Articles 3, 6, and 15 RWN)',
+            source: 'Netherlands guide, "Rijkswet op het Nederlanderschap: parent transmission, option, and retention"',
+            summary: 'Dutch nationality under the Netherlands Nationality Act (RWN): automatic transmission from a parent who held Dutch nationality at the child\u2019s birth under Article 3 — with no grandparent or emigrant-descendant route — the Article 6 option procedure for narrow categories led by pre-1985 latent Dutch claimants, and automatic loss after 13 years abroad for adult dual nationals under Article 15(1)(c).',
+            openWhy: 'Under Article 3 RWN, a child is Dutch automatically at birth if a parent held Dutch nationality on that date, and Dutch nationality law contains no general grandparent or multi-generational emigrant route. The Article 6 option procedure covers narrowly enumerated categories — principally latent Dutch citizens born before January 1, 1985 to a Dutch mother and a non-Dutch father — filed at a Dutch consulate or municipality with no civic integration exam and no renunciation. Adult dual nationals living outside the Kingdom of the Netherlands and the EU must reset the Article 15(1)(c) 13-year clock with a Dutch passport, identity card, or Certificate of Possession of Dutch Nationality.',
+            questions: [
+              {
+                id: 'parent-dutch',
+                text: 'Did at least one of your parents hold Dutch nationality on the day you were born? (If you were born before January 1, 1985 to a Dutch mother and a non-Dutch father, answer No — the latent-Dutch option below covers that case.)',
+                note: 'Under Article 3 RWN, a child acquires Dutch citizenship automatically at birth if at least one parent held Dutch nationality on that date (either parent since January 1, 1985; a Dutch father only beforehand). The parent must not have lost Dutch nationality before the child\u2019s birth — a parent who voluntarily naturalized abroad, or who silently lost Dutch nationality under an earlier loss period, could not transmit it.'
+              },
+              {
+                id: 'clock-reset',
+                text: 'Do you hold Dutch nationality alongside another nationality and live outside the Kingdom of the Netherlands and the European Union? If so, have you reset the statutory clock within the last 13 years (10 years for periods ending before April 1, 2022) — by obtaining a Dutch passport, a Dutch identity card, or a Certificate of Possession of Dutch Nationality? Answer Yes if you live in the Kingdom or the EU, hold only Dutch nationality, or are under 18.',
+                showIf: { q: 'parent-dutch', is: 'yes' },
+                openIf: 'yes',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Under Article 15(1)(c) RWN, an adult Dutch dual national living continuously outside the Kingdom of the Netherlands and the EU loses Dutch citizenship automatically after 13 consecutive years (10 years before April 1, 2022) without a fresh Dutch passport, identity card, or Certificate of Possession. The April 2022 extension to 13 years did not revive losses already completed, but the same reform created an option-recovery track applying EU proportionality assessment under the CJEU Tjebbes ruling — whether it reaches your case is a fact a firm must check.'
+              },
+              {
+                id: 'latent-dutch',
+                text: 'Were you born before January 1, 1985 to a Dutch mother and a non-Dutch father?',
+                showIf: { q: 'parent-dutch', is: 'no' },
+                openIf: 'yes',
+                note: 'Latent Dutch citizens (latente Nederlanders) — people born before January 1, 1985 to a Dutch mother and a non-Dutch father, who were excluded at birth under pre-1985 law — may declare Dutch citizenship through the Article 6(1)(i) option procedure at a Dutch consulate (Netherlands Worldwide) or municipality, without a civic integration exam and without renouncing their existing citizenship.'
+              },
+              {
+                id: 'former-dutch-loss',
+                text: 'Did you, or your parent, once hold Dutch citizenship and lose it automatically under the former 10-year rule or the current 13-year rule for living abroad?',
+                showIf: { q: 'latent-dutch', is: 'no' },
+                failIf: 'yes',
+                failOutcome: 'depends',
+                note: 'An option-recovery track added on April 1, 2022 addresses former Dutch nationals who lost citizenship automatically under the 10-year or 13-year rule, applying an EU proportionality assessment following the CJEU Tjebbes ruling. Because the assessment weighs the consequences of the loss case by case, whether recovery is available depends on facts a firm must check — the 2022 extension itself did not retroactively reverse losses completed before April 1, 2022.'
+              },
+              {
+                id: 'grandparent-dutch',
+                text: 'Was at least one of your grandparents a Dutch citizen?',
+                showIf: { q: 'former-dutch-loss', is: 'no' },
+                failIf: 'no',
+                note: 'Dutch law contains no general grandparent or multi-generational emigrant route. Outside automatic birth transmission from a parent who was Dutch on your birthdate, eligibility is confined to the strictly enumerated Article 6 option groups. With no Dutch grandparent either, the guide identifies no route.'
+              },
+              {
+                id: 'parent-held-at-birth',
+                text: 'Did your parent — the child of that Dutch grandparent — hold Dutch nationality on the day you were born?',
+                showIf: { q: 'grandparent-dutch', is: 'yes' },
+                failIf: 'no',
+                note: 'Article 3 transmits nationality only from a parent who held it on the child\u2019s birthdate. A Dutch grandparent whose child had already lost Dutch nationality before you were born — or who never held it — passes nothing to you, and no RWN provision grants automatic citizenship through a grandparent or remote emigrant ancestor.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with civil birth and marriage records for each generation and evidence of your parent\u2019s Dutch status on your birthdate?',
+                showIf: { q: 'parent-held-at-birth', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Dutch descent files turn on confirming the parent held Dutch nationality on the child\u2019s birthdate and never lost it beforehand through voluntary foreign naturalization or an earlier statutory loss period; the IND, Dutch municipalities, and Netherlands Worldwide administer the records and declarations involved.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'norway',
+        name: 'Norway',
+        guide: 'norway.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent and age-22 retention (Sections 4 and 24)',
+            source: 'Norway guide, "Descent: Section 4 parental divide and Section 24 age-22 bibehold"',
+            summary: 'Norwegian citizenship by descent under Statsborgerloven: automatic transmission from a Norwegian parent under Section 4 (with a September 1, 2006 marital divide for children of Norwegian fathers), and automatic loss at age 22 for born-abroad dual nationals who meet neither the residence floors nor a UDI retention (bibehold) decision under Section 24.',
+            openWhy: 'Under Section 4 of Statsborgerloven, a child born on or after September 1, 2006 is Norwegian automatically at birth whenever either parent held Norwegian citizenship, regardless of marriage or birthplace; for earlier births, automatic transmission required a Norwegian mother or a Norwegian father married to the mother. Born-abroad dual nationals keep citizenship past 22 only with two years of residence in Norway, seven years across Norway and other Nordic countries, or a UDI retention (bibehold) decision obtained before turning 22. Norway has permitted dual nationality since January 1, 2020, when a notification scheme also opened for former citizens who lost nationality by naturalizing elsewhere before 2020.',
+            questions: [
+              {
+                id: 'parent-norwegian',
+                text: 'Was at least one of your parents a Norwegian citizen when you were born?',
+                note: 'Section 4 transmits Norwegian citizenship from a parent only; Norwegian law provides no grandparent route. What matters is the parent\u2019s status at your birth and, for births before September 1, 2006, the parents\u2019 marital status.'
+              },
+              {
+                id: 'born-after-2006',
+                text: 'Were you born on or after September 1, 2006?',
+                showIf: { q: 'parent-norwegian', is: 'yes' },
+                note: 'September 1, 2006 is the statutory divide. For births on or after that date, either Norwegian parent transmits automatically regardless of marital status or birthplace, including where a Norwegian father died before the child\u2019s birth. Earlier births follow the prior rule, asked about next.'
+              },
+              {
+                id: 'pre-2006-transmission',
+                text: 'For your birth before September 1, 2006: was your mother Norwegian, or was your Norwegian father legally married to your mother at the time of your birth?',
+                showIf: { q: 'born-after-2006', is: 'no' },
+                failIf: 'no',
+                note: 'For births before September 1, 2006, automatic citizenship attached only if the mother was Norwegian or a Norwegian father was legally married to the mother at the time of birth. An unmarried Norwegian father did not transmit nationality automatically under the prior law.'
+              },
+              {
+                id: 'retention-after-2006',
+                text: 'Were you born outside Norway, and do you also hold another citizenship? If so, have you avoided automatic loss at age 22 — at least two years living in Norway, or at least seven years living in Norway and other Nordic countries combined, before turning 22, or a retention (bibehold) decision from UDI obtained before you turned 22? Answer Yes if you were born in Norway, hold only Norwegian citizenship, or are still under 22.',
+                showIf: { q: 'born-after-2006', is: 'yes' },
+                openIf: 'yes',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Under Section 24, dual nationals born outside Norway lose citizenship automatically on their 22nd birthday unless they meet the two-year Norwegian or seven-year Nordic residence floors, or obtained a UDI bibehold decision beforehand (UDI\u2019s benchmark is roughly six months of cumulative stays in Norway, or strong documented ties). Section 24 paragraph 3 lets UDI consider a late filing only where the applicant is not significantly to blame for missing the deadline — whether your case fits that exception, or the post-2020 notification scheme for former citizens, is a fact a firm must check.'
+              },
+              {
+                id: 'retention-pre-2006',
+                text: 'Were you born outside Norway, and do you also hold another citizenship? If so, have you avoided automatic loss at age 22 — at least two years living in Norway, or at least seven years living in Norway and other Nordic countries combined, before turning 22, or a retention (bibehold) decision from UDI obtained before you turned 22? Answer Yes if you were born in Norway, hold only Norwegian citizenship, or are still under 22.',
+                showIf: { q: 'pre-2006-transmission', is: 'yes' },
+                openIf: 'yes',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Under Section 24, dual nationals born outside Norway lose citizenship automatically on their 22nd birthday unless they meet the two-year Norwegian or seven-year Nordic residence floors, or obtained a UDI bibehold decision beforehand (UDI\u2019s benchmark is roughly six months of cumulative stays in Norway, or strong documented ties). Section 24 paragraph 3 lets UDI consider a late filing only where the applicant is not significantly to blame for missing the deadline — whether your case fits that exception, or the post-2020 notification scheme for former citizens, is a fact a firm must check.'
+              },
+              {
+                id: 'former-citizen',
+                text: 'Did you personally hold Norwegian citizenship in the past and lose it by acquiring another citizenship before January 1, 2020?',
+                showIf: { q: 'parent-norwegian', is: 'no' },
+                openIf: 'yes',
+                note: 'When Norway permitted dual citizenship on January 1, 2020, it also established a notification scheme allowing former Norwegian citizens who lost nationality under the old single-citizenship rule — by naturalizing elsewhere before 2020 — to regain Norwegian status without renouncing their foreign passport.'
+              },
+              {
+                id: 'grandparent-norwegian',
+                text: 'Was at least one of your grandparents a Norwegian citizen?',
+                showIf: { q: 'former-citizen', is: 'no' },
+                failIf: 'no',
+                note: 'Without a Norwegian parent and without former Norwegian citizenship of your own, a Norwegian grandparent is the only remaining connection — and Section 4 gives a grandparent no transmitting power of their own. With no Norwegian grandparent either, the guide identifies no route.'
+              },
+              {
+                id: 'parent-held-at-birth',
+                text: 'Did your parent — the child of that Norwegian grandparent — hold Norwegian citizenship when you were born (for example, because they kept it past age 22 under Section 24)?',
+                showIf: { q: 'grandparent-norwegian', is: 'yes' },
+                failIf: 'no',
+                note: 'Section 4 turns on the parent\u2019s citizenship at your birth, not the grandparent\u2019s. A Norwegian grandparent whose child never held Norwegian citizenship, or who lost it at 22 under Section 24 before you were born, passes nothing to you, and the guide identifies no direct grandparent route or descendant permit for Norway.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with National Population Register entries or historical Norwegian passport records establishing your parent\u2019s status at your birth, your full birth certificate, and — for a pre-September 2006 paternal claim — your parents\u2019 marriage certificate?',
+                showIf: { q: 'parent-held-at-birth', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Norwegian verification records rely on National Population Register entries or historical Norwegian passport records establishing the parent\u2019s status at birth, the applicant\u2019s full birth certificate, and the parents\u2019 marriage certificate for any pre-September 1, 2006 paternal claim. Retention petitions center on travel logs, residence records, and family documentation.'
               }
             ]
           }
@@ -1238,6 +1563,16 @@
       'residence-departure': 'Ancestor lived in Austria and left by May 15, 1955',
       'ancestor-status': 'Ancestor held Austrian or successor-state citizenship, or was stateless'
     },
+    'belgium/descent': {
+      'parent-belgian': 'Parent was a Belgian citizen at your birth',
+      'parent-born-in-belgium': 'Belgian parent born in Belgium, or you were born in Belgium',
+      'attribution-declaration': 'Parent signed a declaration of attribution before your 5th birthday',
+      'retention-28-parent': 'Kept Belgian nationality past 28 (Article 22 retention step, ages 18-28)',
+      'retention-28-attribution': 'Kept Belgian nationality past 28 (Article 22 retention step, ages 18-28)',
+      'grandparent-belgian': 'Grandparent was a Belgian citizen',
+      'parent-held-at-birth': 'Parent held Belgian citizenship when you were born',
+      'records': 'Can document the claim with Belgian registry extracts and a translated birth certificate'
+    },
     'canada/descent': {
       'canadian-ancestor': 'Canadian citizen ancestor in the direct line',
       'born-before-cutoff': 'Born or adopted outside Canada before Dec 15, 2025',
@@ -1285,11 +1620,39 @@
       'archival-proof': 'Pre-1940 citizenship confirmable in Lithuanian archives',
       'dual-exception': 'Ancestor was deported, or left, before Mar 11, 1990 (dual-citizenship exception)'
     },
+    'luxembourg/descent': {
+      'parent-luxembourgish': 'Parent was a Luxembourgish national at your birth',
+      'grandparent-luxembourgish': 'Grandparent (or adoptive parent) was a Luxembourgish national',
+      'adult-vetting-signing': '18 or older; can sign in person in Luxembourg and provide criminal-record certificates',
+      'great-grandparent-luxembourgish': 'Great-grandparent was a Luxembourgish national',
+      'intervening-established': 'Parent or grandparent has established, or could first establish, Luxembourgish nationality',
+      'records': 'Can document each generation and provide criminal-record certificates'
+    },
     'mexico/descent': {
       'parent-national': 'Parent holds or held Mexican nationality',
       'mexican-ancestor': 'Mexican-born grandparent or other direct-line Mexican ancestor',
       'parent-registered': 'Parent already documented their own Mexican nationality',
       'records': 'Can produce certified proof of the parent\u2019s nationality and own birth record'
+    },
+    'netherlands/descent': {
+      'parent-dutch': 'Parent held Dutch nationality on your birthdate',
+      'clock-reset': '13-year clock reset with a Dutch passport, ID card, or Certificate of Possession',
+      'latent-dutch': 'Born before Jan 1, 1985 to a Dutch mother and non-Dutch father (latent Dutch)',
+      'former-dutch-loss': 'You or your parent lost Dutch citizenship under the 10-year or 13-year rule',
+      'grandparent-dutch': 'Grandparent was a Dutch citizen',
+      'parent-held-at-birth': 'Parent held Dutch nationality on your birthdate',
+      'records': 'Can document each generation and the parent\u2019s Dutch status at your birth'
+    },
+    'norway/descent': {
+      'parent-norwegian': 'Parent was a Norwegian citizen at your birth',
+      'born-after-2006': 'Born on or after Sep 1, 2006',
+      'pre-2006-transmission': 'Pre-2006 birth: Norwegian mother, or Norwegian father married to your mother',
+      'retention-after-2006': 'Kept Norwegian citizenship past 22 (residence floors or UDI bibehold)',
+      'retention-pre-2006': 'Kept Norwegian citizenship past 22 (residence floors or UDI bibehold)',
+      'former-citizen': 'Personally held Norwegian citizenship and lost it before 2020',
+      'grandparent-norwegian': 'Grandparent was a Norwegian citizen',
+      'parent-held-at-birth': 'Parent held Norwegian citizenship when you were born',
+      'records': 'Can document the claim with population-register or passport records and certificates'
     },
     'philippines/ra-9225': {
       'natural-born': 'Was a natural-born citizen of the Philippines',
@@ -1300,6 +1663,13 @@
       'ancestor-post-1920': 'Ancestor held Polish citizenship on or after Jan 31, 1920',
       'loss-events': 'Ancestor lost Polish citizenship before the next generation was born',
       'records': 'Can document every generation with civil and archival records'
+    },
+    'finland/descent': {
+      'parent-finnish': 'Parent was a Finnish citizen at your birth',
+      'retention-kept': 'Kept Finnish citizenship past 22 (Section 34 connection or retention step)',
+      'former-citizen': 'Personally held Finnish citizenship in the past',
+      'grandparent-finnish': 'Grandparent was a Finnish citizen by birth',
+      'residence-permit': 'Would consider Migri\u2019s descendant residence permit'
     },
     'france/descent-cnf': {
       'parent-french': 'Parent held French nationality at your birth',
