@@ -254,6 +254,229 @@
             ]
           }
         ]
+      },
+      {
+        id: 'portugal',
+        name: 'Portugal',
+        guide: 'portugal.html',
+        source: 'Portugal guide, "Nationality by descent"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Full Portuguese civil registry birth records (assentos de nascimento) for the Portuguese ancestor'
+            ]
+          },
+          {
+            title: 'Linking documents — each generation',
+            items: [
+              'Apostilled foreign civil birth certificates tracing unbroken parentage',
+              'Apostilled foreign civil marriage certificates tracing unbroken parentage'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Portuguese language credentials, where required for grandchildren',
+              'Criminal record certificates from countries of residence'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'spain',
+        name: 'Spain',
+        guide: 'spain.html',
+        source: 'Spain guide, "Nationality by origin and by option"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Literal Spanish civil registry birth certificate (certificación literal) for the Spanish parent or grandparent',
+              'Proof of the parent\u2019s status as originally Spanish'
+            ]
+          },
+          {
+            title: 'Linking documents — each generation',
+            items: [
+              'Apostilled foreign vital records proving unbroken parentage'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'france',
+        name: 'France',
+        guide: 'france.html',
+        source: 'France guide, "Nationality by filiation and proof through a CNF"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Full French civil status extracts',
+              'Proof of the transmitting parent\u2019s French nationality'
+            ]
+          },
+          {
+            title: 'Linking documents — each link in the chain',
+            items: [
+              'Legalized foreign vital records'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Historical consular or identity records establishing possession d\u2019état, where relevant'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'austria',
+        name: 'Austria',
+        guide: 'austria.html',
+        source: 'Austria guide, "Descent: Section 58c restoration and ordinary transmission"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Historical residence registration extracts (Meldezettel)',
+              'Archival records proving the persecuted ancestor\u2019s status and departure on or before May 15, 1955'
+            ]
+          },
+          {
+            title: 'Linking documents — each generation',
+            items: [
+              'Birth records proving unbroken direct descent down to the applicant',
+              'Marriage records proving unbroken direct descent down to the applicant',
+              'Name-change records proving unbroken direct descent down to the applicant'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Criminal clearances',
+              'Identity documents'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'hungary',
+        name: 'Hungary',
+        guide: 'hungary.html',
+        source: 'Hungary guide, "Citizenship by descent: simplified naturalisation and verification"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Archival registry extracts showing the ancestor\u2019s Hungarian status'
+            ]
+          },
+          {
+            title: 'Linking documents — each generation',
+            items: [
+              'Historical church or civil birth records for each generation',
+              'Historical church or civil marriage records for each generation',
+              'Historical church or civil death records for each generation'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'A handwritten Hungarian biography (önéletrajz), for simplified naturalisation',
+              'Proof of clean criminal record standing',
+              'Identity documentation'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Official translations into Hungarian'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mexico',
+        name: 'Mexico',
+        guide: 'mexico.html',
+        source: 'Mexico guide, "Mexican nationality by birth abroad (descent)"',
+        groups: [
+          {
+            title: 'Parent documents',
+            items: [
+              'Certified proof of the parent\u2019s Mexican nationality — a Mexican birth certificate (acta de nacimiento), nationality certificate, or valid Mexican passport'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'The applicant\u2019s apostilled or legalized foreign birth record showing parentage',
+              'Valid photo identification for the parties',
+              'Witnesses or parental marriage records, where local registry rules require them'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'romania',
+        name: 'Romania',
+        guide: 'romania.html',
+        source: 'Romania guide, "Restoration of citizenship by descent (Article 11)"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Archival proof confirming the ancestor\u2019s historical Romanian citizenship and territory'
+            ]
+          },
+          {
+            title: 'Linking documents — each generation',
+            items: [
+              'Apostilled or superlegalized civil birth certificates tracing unbroken lineage up to the third degree',
+              'Apostilled or superlegalized civil marriage certificates tracing unbroken lineage up to the third degree',
+              'Apostilled or superlegalized civil death certificates tracing unbroken lineage up to the third degree'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Translated criminal record certificates (cazier judiciar) from origin and residence jurisdictions',
+              'Valid passport copies',
+              'Statutory loyalty declarations',
+              'B1 Romanian language certificate or three-year Romanian-study credentials, for descendants aged 65 or younger'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'united-kingdom',
+        name: 'United Kingdom',
+        guide: 'united-kingdom.html',
+        source: 'United Kingdom guide, "British Nationality Act 1981: Section 2 descent and Sections 3(2) and 3(5)"',
+        groups: [
+          {
+            title: 'Parent documents',
+            items: [
+              'Evidence of the parent\u2019s UK status as British otherwise than by descent'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Civil birth records',
+              'British passport application — eligible adults apply directly for a British passport'
+            ]
+          },
+          {
+            title: 'Historical registration routes',
+            items: [
+              'Section 4C registration records, for children of pre-1983 British mothers',
+              'Form UKF, for children of pre-July 1, 2006 unmarried British fathers'
+            ]
+          }
+        ]
       }
     ]
   };
