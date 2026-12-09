@@ -153,29 +153,21 @@ Second Citizenship Help is a matching service, not a law firm. It publishes fact
 - [Mexico Document Checklist](checklist-mexico.html): Printable checklist of the record categories the Mexico guide names for a nationality-by-birth file.
 - [Romania Document Checklist](checklist-romania.html): Printable checklist of the record categories the Romania guide names for a restoration file.
 - [United Kingdom Document Checklist](checklist-united-kingdom.html): Printable checklist of the record categories the United Kingdom guide names for a descent file.
-- [Serbia Document Checklist](checklist-serbia.html): Printable checklist of the record categories the Serbia guide names for a descent file.
-- [Montenegro Document Checklist](checklist-montenegro.html): Printable checklist of the record categories the Montenegro guide names for a descent file.
-- [Slovakia Document Checklist](checklist-slovakia.html): Printable checklist of the record categories the Slovakia guide names for a descent file.
-- [Slovenia Document Checklist](checklist-slovenia.html): Printable checklist of the record categories the Slovenia guide names for a descent file.
-- [Bulgaria Document Checklist](checklist-bulgaria.html): Printable checklist of the record categories the Bulgaria guide names for a descent and origin file.
-- [Ukraine Document Checklist](checklist-ukraine.html): Printable checklist of the record categories the Ukraine guide names for a territorial-origin file.
-- [Luxembourg Document Checklist](checklist-luxembourg.html): Printable checklist of the record categories the Luxembourg guide names for an Article 23 Case 1 option file.
-- [Latvia Document Checklist](checklist-latvia.html): Printable checklist of the record categories the Latvia guide names for an exile-descendant registration file.
 - [Citizenship Deadlines Calendar](deadlines.ics): Subscribable iCalendar feed of the filing deadlines on the deadlines page, with 90-day and 30-day reminders.
 - [Embed the Eligibility Checker](embed-checker.html): Any site may embed the eligibility checker free with visible attribution; the page carries the copyable embed code and the plain-language terms.
 - [RSS Feed](feed.xml): All blog posts and the law-change tracker as an RSS 2.0 feed.
-- [Document Checklist](document-checklist.html): Interactive per-country document checklists for 24 descent routes (Italy, Ireland, Poland, Germany, Greece, Canada, Croatia, Lithuania, Portugal, Spain, France, Austria, Hungary, Mexico, Romania, United Kingdom, Serbia, Montenegro, Slovakia, Slovenia, Bulgaria, Ukraine, Luxembourg, Latvia), built only from what each country guide states; progress is kept in the browser and printing is the save mechanism.
+- [Document Checklist](document-checklist.html): Interactive per-country document checklists for 8 descent routes (Italy, Ireland, Poland, Germany, Greece, Canada, Croatia, Lithuania), built only from what each country guide states; progress is kept in the browser and printing is the save mechanism.
 - [Italy vs Ireland: Citizenship by Descent Compared](compare-italy-vs-ireland-citizenship.html): Head-to-head of Italy's post-2025 descent tests and Ireland's Foreign Births Register, with verdicts by parent, grandparent, and great-grandparent cases.
 - [Germany: Section 5 Declaration vs Restoration](compare-germany-section-5-vs-restoration.html): Which German route a family belongs in, the August 19, 2031 Section 5 deadline, and how the two routes differ.
 - [Portugal vs Greece: Residency and Investor Routes Compared](compare-portugal-vs-greece-residency.html): Investor minimums, whether property qualifies, non-investor routes, and each country's stated path to citizenship.
 
 ## Guías en español
 
-- [Guías en español](es/): Mexico, Spain, Argentina, Italy, Portugal, Germany, Poland, Ireland, Greece, Canada, France, the United Kingdom, Hungary, Romania, Croatia, Austria, Brazil, Bulgaria, Czechia, Finland, Lithuania, Latvia, Estonia, Slovakia, and Slovenia country guides in Spanish — complete translations of the English guides, same facts, dates, and disclosure.
+- [Guías en español](es/): Mexico, Spain, Argentina, Italy, Portugal, Germany, Poland, Ireland, Greece, Canada, France, the United Kingdom, Hungary, Romania, Croatia, Austria, Brazil, Bulgaria, Czechia, Finland, Lithuania, Latvia, Estonia, Slovakia, Slovenia, Ukraine, Luxembourg, Serbia, Montenegro, North Macedonia, Bosnia and Herzegovina, Albania, Armenia, Moldova, and the Netherlands country guides in Spanish — complete translations of the English guides, same facts, dates, and disclosure.
 
 ## Guias em português
 
-- [Guias em português](pt/): Brazil, Portugal, Italy, Spain, Mexico, Germany, Poland, Ireland, Greece, Canada, Argentina, Austria, France, Hungary, Romania, the United Kingdom, and Croatia country guides in Brazilian Portuguese — complete translations of the English guides, same facts, dates, and disclosure.
+- [Guias em português](pt/): Brazil, Portugal, Italy, Spain, Mexico, Germany, Poland, Ireland, Greece, Canada, Argentina, Austria, France, Hungary, Romania, the United Kingdom, Croatia, Ukraine, Lithuania, Czechia, Bulgaria, Slovakia, Slovenia, Serbia, and Luxembourg country guides in Brazilian Portuguese — complete translations of the English guides, same facts, dates, and disclosure.
 
 ## Site Information
 
