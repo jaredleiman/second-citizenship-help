@@ -477,6 +477,263 @@
             ]
           }
         ]
+      },
+      {
+        id: 'serbia',
+        name: 'Serbia',
+        guide: 'serbia.html',
+        source: 'Serbia guide, "Descent: Article 18 emigrant descendants and Article 23 ethnic Serbs"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Archival or historical records proving the emigrant ancestor\u2019s permanent emigration from Serbian territory (Article 18)',
+              'Official historical documents explicitly recording Serbian ethnicity \u2014 such as church baptism or marriage registries, census extracts, or earlier public documents stating Serbian nationality (Article 23)'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 each generation',
+            items: [
+              'Civil birth certificates tracing every generation down from the emigrant',
+              'Civil marriage certificates tracing every generation down from the emigrant'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Apostilled vital records (Article 23 files)'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Identity documents',
+              'A signed written declaration affirming that you consider the Republic of Serbia your own state'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'montenegro',
+        name: 'Montenegro',
+        guide: 'montenegro.html',
+        source: 'Montenegro guide, "Citizenship by origin and emigrant descendants"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Montenegrin civil registry birth extracts confirming the parent\u2019s or emigrant ancestor\u2019s status',
+              'Montenegrin civil registry citizenship extracts confirming the parent\u2019s or emigrant ancestor\u2019s status'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every link',
+            items: [
+              'Apostilled foreign civil birth certificates tracing every link without gaps',
+              'Apostilled foreign civil marriage certificates tracing every link without gaps'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Official translations'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Criminal background clearances',
+              'Identity records'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'slovakia',
+        name: 'Slovakia',
+        guide: 'slovakia.html',
+        source: 'Slovakia guide, "Citizenship by descent up to the third generation"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Slovak archival birth extracts confirming the ancestor\u2019s birthplace within modern Slovakia',
+              'Evidence the ancestor actually held Czechoslovak citizenship \u2014 such as a historical Czechoslovak passport, census sheets (such as the 1930 or 1940 census), a domicile certificate (domovsk\u00fd list), or a citizenship confirmation'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Apostilled civil birth records for every generation connecting the applicant to the ancestor',
+              'Apostilled civil marriage records for every generation connecting the applicant to the ancestor'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Clean criminal clearances from countries of citizenship and long-term residence'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified Slovak translations'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'slovenia',
+        name: 'Slovenia',
+        guide: 'slovenia.html',
+        source: 'Slovenia guide, "Descent: parental origin, fourth-generation residence, and Article 13 ties"',
+        groups: [
+          {
+            title: 'Parent documents \u2014 origin (Articles 4 to 6)',
+            items: [
+              'Civil-register extracts proving the parent\u2019s Slovenian citizenship at birth',
+              'A legalized and translated full birth certificate',
+              'Registration or declaration paperwork filed at a Slovenian diplomatic mission or administrative unit (upravna enota)'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 Article 12 lineage chain',
+            items: [
+              'A complete civil-registry lineage chain to the emigrant ancestor'
+            ]
+          },
+          {
+            title: 'Applicant documents \u2014 Article 12',
+            items: [
+              'Proof of regulated foreigner status and one year of continuous Slovenian residence',
+              'A basic Slovene language certificate',
+              'Subsistence records',
+              'Police clearances'
+            ]
+          },
+          {
+            title: 'Article 13 national-grounds files',
+            items: [
+              'Second-generation lineage records',
+              'Verifiable five-year organizational activity records and cultural-tie evidence'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bulgaria',
+        name: 'Bulgaria',
+        guide: 'bulgaria.html',
+        source: 'Bulgaria guide, "Citizenship by descent and Bulgarian origin"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Official municipal, civil, archival, or historical documents verifying the ancestor\u2019s Bulgarian citizenship or Bulgarian ethnic origin'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Official civil birth certificates connecting every generation up to the third degree',
+              'Official civil marriage certificates connecting every generation up to the third degree',
+              'Official civil death certificates connecting every generation up to the third degree'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Clean criminal record clearances',
+              'Medical certification',
+              'Autobiographical details'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified Bulgarian translations'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ukraine',
+        name: 'Ukraine',
+        guide: 'ukraine.html',
+        source: 'Ukraine guide, "Citizenship by territorial origin and regulated dual status"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Archival or civil birth records substantiating the pre-August 24, 1991 territorial link',
+              'Archival or civil residence records substantiating the pre-August 24, 1991 territorial link'
+            ]
+          },
+          {
+            title: 'Linking documents',
+            items: [
+              'Unbroken lineage vital records connecting the applicant to the qualifying relative'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Ukrainian state language proficiency certificate at minimum B1 level (certificate series \u0423\u041c\u0406)',
+              'Examination certificate in the fundamentals of the Constitution of Ukraine',
+              'Examination certificate in the history of Ukraine',
+              'Declaration of recognition as a citizen of Ukraine, for citizens of approved partner states'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'luxembourg',
+        name: 'Luxembourg',
+        guide: 'luxembourg.html',
+        source: 'Luxembourg guide, "Law of 8 March 2017: Article 23 Case 1 option and Article 7"',
+        groups: [
+          {
+            title: 'Parent or grandparent documents',
+            items: [
+              'Evidence that the parent, adoptive parent, or grandparent is or was a Luxembourgish national'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Foreign criminal record certificates from the country of origin and countries of residence, for Ministry of Justice honourability vetting',
+              'The nationality declaration, signed in person before the civil registrar in Luxembourg (the City of Luxembourg registrar for applicants living abroad)'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'latvia',
+        name: 'Latvia',
+        guide: 'latvia.html',
+        source: 'Latvia guide, "Citizenship by descent and pre-1940 exile registration"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Archival records from the Latvian State Historical Archives confirming the ancestor\u2019s citizenship before June 17, 1940 \u2014 such as interwar passports, census sheets, or house-register entries',
+              'Historical documentation showing flight, deportation, or displacement during the occupation era \u2014 such as displaced-persons camp records or immigration files'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Legalized birth records for every generation',
+              'Legalized marriage records for every generation'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified Latvian translations'
+            ]
+          }
+        ]
       }
     ]
   };
