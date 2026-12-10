@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Second Citizenship Help</title>
+    <link>https://secondcitizenshiphelp.com/</link>
+    <description>Plain-English briefings on citizenship by descent, residency routes, and the filing deadlines that can close them, from Second Citizenship Help (secondcitizenshiphelp.com).</description>
+    <language>en-us</language>
+    <copyright>Copyright 2026 Second Citizenship Help</copyright>
+    <atom:link href="https://secondcitizenshiphelp.com/podcast-feed.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>Second Citizenship Help</itunes:author>
+    <itunes:owner>
+      <itunes:name>Second Citizenship Help</itunes:name>
+      <itunes:email>info@secondcitizenshiphelp.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Society &amp; Culture"/>
+    <itunes:image href="https://secondcitizenshiphelp.com/assets/img/podcast-cover.jpg"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+
+    <item>
+      <title>Italy's Minor Issue Reversal</title>
+      <description><![CDATA[Doom Claus and Jordan explain Italy's minor issue reversal: the old rule that broke descent lines when a parent naturalised during a child's minority, the Court of Cassation's Judgment 24045/2026 reversing it, Interior Ministry Circular 65050 directing offices to apply it, and how people denied solely on the old grounds can ask for their original application to be re-examined.]]></description>
+      <enclosure url="https://secondcitizenshiphelp.com/assets/audio/italys-minor-issue-reversal-2026-12-09.mp3" length="7809150" type="audio/mpeg"/>
+      <guid isPermaLink="false">sch-ep-italys-minor-issue-reversal-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 01:11:05 +0000</pubDate>
+      <itunes:duration>8:06</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+
+    <item>
+      <title>Canada's Bill C-3 and the Lost Canadians</title>
+      <description><![CDATA[Doom Claus and Jordan explain Canada's Bill C-3: how it ended the first-generation limit on citizenship by descent on December 15, 2025, who the Lost Canadians are, how proof of citizenship works through Form CIT 0001, and the 1,095-day substantial-connection test for later births abroad.]]></description>
+      <enclosure url="https://secondcitizenshiphelp.com/assets/audio/canada-bill-c-3-podcast.mp3" length="7277310" type="audio/mpeg"/>
+      <guid isPermaLink="false">sch-ep-canadas-bill-c-3-and-the-lost-canadians-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 20:58:31 +0000</pubDate>
+      <itunes:duration>7:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+
+    <item>
+      <title>Germany's Section 5 Declaration and the 2031 Deadline</title>
+      <description><![CDATA[Doom Claus and Jordan explain Germany's Section 5 declaration route: who it covers, how it differs from Article 116(2) and Section 15 restoration, the traps that delay claims, and the August 19, 2031 receipt deadline.]]></description>
+      <enclosure url="https://secondcitizenshiphelp.com/assets/audio/germany-section-5-podcast.mp3" length="6978942" type="audio/mpeg"/>
+      <guid isPermaLink="false">sch-ep-germanys-section-5-declaration-and-the-2031-deadline-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 20:39:15 +0000</pubDate>
+      <itunes:duration>7:14</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+
+    <item>
+      <title>Italian Citizenship After the 2025 Law Change</title>
+      <description><![CDATA[Doom Claus and Jordan explain what Italy's 2025 decree changed for citizenship by descent: the three Article 3-bis tests, the exclusivity and naturalization traps, the current position of the 1948 rule, and the reacquisition window that closes on December 31, 2027.]]></description>
+      <enclosure url="https://secondcitizenshiphelp.com/assets/audio/italian-citizenship-2025-podcast.mp3" length="7684350" type="audio/mpeg"/>
+      <guid isPermaLink="false">sch-ep-italian-citizenship-after-the-2025-law-change-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 20:23:46 +0000</pubDate>
+      <itunes:duration>7:59</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+
+    <item>
+      <title>Citizenship Deadlines That Can Close Your Route</title>
+      <description><![CDATA[A short briefing on the seven upcoming citizenship filing deadlines documented in the Second Citizenship Help country guides, from Romania in March 2027 to Germany in August 2031, and what happens if each date passes.]]></description>
+      <enclosure url="https://secondcitizenshiphelp.com/assets/audio/citizenship-deadlines-podcast.mp3" length="6733950" type="audio/mpeg"/>
+      <guid isPermaLink="false">sch-ep-citizenship-deadlines-that-can-close-your-route-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 20:15:00 +0000</pubDate>
+      <itunes:duration>6:59</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+
+  </channel>
+</rss>
