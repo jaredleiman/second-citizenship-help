@@ -734,6 +734,252 @@
             ]
           }
         ]
+      },
+      {
+        id: 'czechia',
+        name: 'Czechia',
+        guide: 'czechia.html',
+        source: 'Czechia guide, \"Citizenship by declaration and descent\"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Czech or historical Czechoslovak vital records',
+              'Archival citizenship and loss confirmations establishing how and when the parent or grandparent ceased to be a citizen prior to January 1, 2014'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Apostilled foreign birth and marriage certificates linking every generation'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified Czech translations'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Valid identity records'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cyprus',
+        name: 'Cyprus',
+        guide: 'cyprus.html',
+        source: 'Cyprus guide, \"Citizenship by descent and consular registration\"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Official Cypriot birth and citizenship records for the parent or qualifying ancestor'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Apostilled foreign civil birth and marriage certificates tracing uninterrupted parentage'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified translations where non-English or non-Greek records appear'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Parental identity copies',
+              'Valid identity documents'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'estonia',
+        name: 'Estonia',
+        guide: 'estonia.html',
+        source: 'Estonia guide, \"Citizenship by birth and pre-1940 legal continuity\"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'National Archives of Estonia records proving the ancestor\u2019s pre-June 16, 1940 Estonian citizenship \u2014 such as population lists, pre-war passports, or parish records'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Unbroken civil birth and marriage certificates connecting every generation'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified translations'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Identity documents'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'north-macedonia',
+        name: 'North Macedonia',
+        guide: 'north-macedonia.html',
+        source: 'North Macedonia guide, \"Citizenship by origin and Article 8 emigrant descendants\"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Domestic civil registry birth and citizenship extracts proving the parent\u2019s historical status and emigration from North Macedonia'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Apostilled foreign civil birth and marriage certificates linking the child directly to the emigrant'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified Macedonian translations'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Clean criminal record clearances',
+              'Identity documents'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'armenia',
+        name: 'Armenia',
+        guide: 'armenia.html',
+        source: 'Armenia guide, \"Simplified acquisition under Article 13(3)\"',
+        groups: [
+          {
+            title: 'Proof of Armenian ethnicity',
+            items: [
+              'A baptism certificate from a church body listed in Armenian government regulations \u2014 such as a recognized Armenian Apostolic, Armenian Evangelical, or Armenian Catholic church \u2014 explicitly stating the Armenian ethnicity of the applicant or their parent',
+              'Official civil status records \u2014 such as birth or marriage certificates of the applicant, a parent, a grandparent, or a sibling \u2014 expressly listing Armenian ethnicity or nationality',
+              'Official foreign-state documents confirming Armenian ethnicity'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Apostille or consular legalization for documents issued abroad, paired with notarized Armenian translations'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bosnia',
+        name: 'Bosnia and Herzegovina',
+        guide: 'bosnia.html',
+        source: 'Bosnia and Herzegovina guide, \"Citizenship by origin and diaspora registration\"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Municipal civil extracts confirming the BiH parent\u2019s registered citizenship and entity record'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Apostilled foreign birth certificates for the child',
+              'Marriage records where relevant'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified translations into an official language of BiH'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Valid identity records'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'albania',
+        name: 'Albania',
+        guide: 'albania.html',
+        source: 'Albania guide, \"Citizenship by birth and by Albanian origin (Article 6)\"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Official Albanian civil-status registry or archival records confirming the ancestor\u2019s Albanian citizenship or origin'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every link',
+            items: [
+              'Apostilled civil birth, marriage, and death certificates tracing every link down from the ancestor'
+            ]
+          },
+          {
+            title: 'Translations and legalization',
+            items: [
+              'Certified Albanian translations'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Criminal record clearances',
+              'Identity documents'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'malta',
+        name: 'Malta',
+        guide: 'malta.html',
+        source: 'Malta guide, \"Citizenship by descent and registration\"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'Public Registry Malta birth and marriage extracts confirming both consecutive Malta-born generations'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Apostilled foreign civil birth and marriage certificates connecting every intervening generation'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'Proof of any living parent\u2019s Maltese registration',
+              'Identity documentation'
+            ]
+          }
+        ]
       }
     ]
   };

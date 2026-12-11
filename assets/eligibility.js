@@ -31,6 +31,154 @@
   var DATA = {
     countries: [
       {
+        id: 'albania',
+        name: 'Albania',
+        guide: 'albania.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by origin (Article 6)',
+            source: 'Albania guide, "Citizenship by birth and by Albanian origin (Article 6)"',
+            summary: 'Citizenship by origin under Article 6 of Law No. 113/2020 for foreign nationals who prove direct lineal kinship up to the third degree (parent, grandparent, or great-grandparent) to an ancestor of Albanian citizenship or origin — no seven-year residence and no Albanian language testing.',
+            openWhy: 'Article 6 of Law No. 113/2020 "On Citizenship" grants citizenship by origin to foreign nationals who legally document direct ascending kinship up to and including the third degree (parent, grandparent, or great-grandparent) to an ancestor of Albanian citizenship or origin. Origin applicants are excused from the seven-year continuous residence requirement and from the Albanian language and constitutional-history examinations that apply to Article 8 naturalisation, and Albania permits dual citizenship.',
+            questions: [
+              {
+                id: 'direct-line-within-third-degree',
+                text: 'Is your Albanian ancestor in your direct line within the third degree — a parent, grandparent, or great-grandparent?',
+                failIf: 'no',
+                note: 'Article 6 caps citizenship by origin strictly at the third degree of direct ascending kinship: parent (first degree), grandparent (second degree), or great-grandparent (third degree). Fourth-generation descendants (great-great-grandparents) and collateral relatives such as aunts, uncles, or cousins do not qualify under Article 6.'
+              },
+              {
+                id: 'ancestor-status-proof',
+                text: 'Can official records substantiate that ancestor\u2019s Albanian citizenship or origin — such as Albanian civil-status registry or archival records?',
+                dependsIf: 'no',
+                note: 'Article 6 demands legally verifiable civil-registry or historical evidence establishing the ancestor\u2019s Albanian citizenship or origin. Family lore, surnames, or uncertified foreign records cannot substitute for official documentary proof of the ancestral link.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document every link with apostilled civil birth, marriage, and death certificates tracing the line down from the ancestor, with certified Albanian translations and clean criminal record clearances?',
+                dependsIf: 'no',
+                note: 'Documentary proof turns on apostilled civil birth, marriage, and death certificates tracing every link down from the ancestor, official Albanian civil-status registry or archival records confirming the ancestor\u2019s Albanian citizenship or origin, certified Albanian translations, criminal record clearances, and identity documents. Every file also undergoes character and national-security vetting confirming the applicant poses no threat to public order or national security.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'antigua-and-barbuda',
+        name: 'Antigua and Barbuda',
+        guide: 'antigua-and-barbuda.html',
+        routes: [
+          {
+            id: 'investment',
+            name: 'Citizenship by Investment Programme (CIP)',
+            source: 'Antigua and Barbuda guide, "Four Statutory CIP Pathways and the Mandatory 5-Day Physical Presence Rule"',
+            summary: 'Citizenship by investment under the Citizenship by Investment Act of 2013 and its August 2024 amendments, administered by the Citizenship by Investment Unit (CIU): NDF contribution of US$230,000, UWI Fund of US$260,000, approved real estate of US$300,000, or approved business investment of US$1,500,000 — with a mandatory five-day physical presence in the first five years.',
+            openWhy: 'Principal applicants aged 18 or older with clean criminal histories who clear CIU due diligence may apply, together with eligible dependents, under the four statutory routes of the Citizenship by Investment Act and Regulations, and Antigua and Barbuda permits dual and multiple citizenship without requiring renunciation of prior nationality. Every application must be submitted through a CIU-licensed agent — direct self-filing is not permitted — and headline minimums are never all-inclusive totals: mandatory government processing, due-diligence, interview-vetting, and licensed-agent fees apply on top. Caribbean CBI minimums and vetting rules remain subject to ongoing United States and European Union regulatory scrutiny and can tighten further.',
+            questions: [
+              {
+                id: 'inv-ndf',
+                text: 'Can you make the National Development Fund (NDF) contribution of at least US$230,000 (covering a single applicant or a family of up to four)?',
+                anyOf: 'investment',
+                note: 'The NDF requires a minimum non-refundable contribution of US$230,000 for a single applicant or a family of up to four, effective August 1, 2024 under the amended regulations that followed the March 2024 Caribbean MOA (US$200,000 regional floor).'
+              },
+              {
+                id: 'inv-uwi',
+                text: 'Can you make the University of the West Indies (UWI) Fund contribution of at least US$260,000 (for a family of six or more)?',
+                anyOf: 'investment',
+                note: 'The UWI Fund requires a minimum contribution of US$260,000 for larger families of six or more members and includes a one-year tuition-only UWI scholarship for one family member.'
+              },
+              {
+                id: 'inv-real-estate',
+                text: 'Can you purchase at least US$300,000 in government-approved real estate and hold it for at least five years?',
+                anyOf: 'investment',
+                note: 'Approved Real Estate requires purchasing at least US$300,000 in a government-approved project held for at least five years.'
+              },
+              {
+                id: 'inv-business',
+                text: 'Can you commit at least US$1,500,000 as a sole investor in an approved business investment (or participate in an approved joint business venture subject to its higher aggregate threshold)?',
+                anyOf: 'investment',
+                note: 'Approved Business Investment requires at least US$1,500,000 for a sole investor or participation in an approved joint business venture subject to a higher aggregate statutory threshold.'
+              },
+              {
+                id: 'agent-and-diligence',
+                text: 'Are you aged 18 or older with a clean criminal history, and able to file through a CIU-licensed agent with certified civil-status records, police clearances, verified source-of-funds and net-worth documentation, and mandatory interview compliance as directed by the CIU?',
+                dependsIf: 'no',
+                note: 'Direct self-filing is not permitted: every application must be submitted through a CIU-licensed agent, accompanied by certified civil-status records, police clearances from all relevant jurisdictions, verified source-of-funds and net-worth documentation, escrow or contribution commitments, and mandatory interview compliance. Budgeting only the headline contribution or property price is one of the guide\u2019s named traps.'
+              },
+              {
+                id: 'five-day-presence',
+                text: 'Will you spend at least five days physically present in Antigua and Barbuda during the first five calendar years after acquiring citizenship?',
+                dependsIf: 'no',
+                note: 'Although no residency is required before filing, initial CIP passports remain valid for five years, and renewing the initial five-year passport depends on satisfying the five-day stay. Failing to comply exposes the citizen to statutory deprivation (revocation) of citizenship by the Minister with zero refund of contributions or property investments.'
+              }
+            ],
+            anyGroups: {
+              investment: {
+                note: 'The CIP requires at least one of the four statutory options: an NDF contribution of US$230,000, a UWI Fund contribution of US$260,000, approved real estate of US$300,000 held five years, or an approved business investment of US$1,500,000 as a sole investor. Without one of those, the guide identifies no investment route.'
+              }
+            }
+          }
+        ]
+      },
+      {
+        id: 'argentina',
+        name: 'Argentina',
+        guide: 'argentina.html',
+        routes: [
+          {
+            id: 'option',
+            name: 'Citizenship by option for children of native Argentines (Article 1(2))',
+            source: 'Argentina guide, "Citizenship by option for children of native Argentines"',
+            summary: 'The option (opción a la nacionalidad) under Article 1, Section 2 of Citizenship Law No. 346: foreign-born children of a native Argentine parent may opt for Argentine nationality through a consulate abroad or RENAPER in Argentina, with no minimum residence in Argentina.',
+            openWhy: 'Article 1, Section 2 of Citizenship Law No. 346 grants foreign-born children of native Argentine parents the legal right to opt for Argentine nationality (opción a la nacionalidad argentina) — a civil right grounded in parentage rather than a discretionary naturalization grant, placing an approved applicant in the same legal standing as a native Argentine citizen. Applications can be initiated outside Argentina through the Argentine consulate covering the applicant\u2019s residence, or inside Argentina through RENAPER, without any minimum residence stay in Argentina, and Law 346 does not require the applicant to renounce a prior nationality.',
+            questions: [
+              {
+                id: 'parent-native',
+                text: 'Was at least one of your parents a native Argentine citizen (argentino nativo)?',
+                failIf: 'no',
+                note: 'The statutory hook is strictly parental and native: at least one parent must be a native Argentine citizen (argentino nativo). Having an Argentine grandparent alone does not directly trigger Article 1, Section 2 if the intervening parent never held native Argentine status.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with certified proof of your parent\u2019s native Argentine birth and identity (an Argentine birth certificate and DNI) and your own apostilled or legalized foreign birth record establishing filiation, with sworn Spanish translations where the records are not in Spanish?',
+                dependsIf: 'no',
+                note: 'Option files depend on certified proof of the parent\u2019s native Argentine birth and identity (an Argentine birth certificate and DNI), the applicant\u2019s apostilled or legalized foreign birth record establishing filiation, sworn Spanish translations by a public translator where foreign records are not in Spanish, and current identification documents for the parties.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'armenia',
+        name: 'Armenia',
+        guide: 'armenia.html',
+        routes: [
+          {
+            id: 'ethnic-descent',
+            name: 'Simplified citizenship for ethnic Armenians (Article 13(3))',
+            source: 'Armenia guide, "Simplified acquisition under Article 13(3)"',
+            summary: 'Simplified acquisition of Armenian citizenship under Article 13(3) of the Law on Citizenship for persons of Armenian ethnic origin, with exemption from the three-year residence period, the Armenian language exam, and the Constitution test — eligibility turns strictly on documentary proof of Armenian ethnicity.',
+            openWhy: 'Article 13(3) of Armenia\u2019s Law on Citizenship grants persons of Armenian ethnic origin simplified access to nationality: complete exemption from the three-year permanent residence mandate, waiver of the Armenian language proficiency exam, and waiver of the Constitution test. Citizenship is conferred by Presidential decree and completed on taking the citizenship oath, the state duty is 50,000 AMD, and Armenia fully permits dual citizenship. Since January 2026, intake runs through the unified electronic portal (mcs-citizenship.am) before originals are presented at an Armenian embassy or consulate abroad or in Armenia.',
+            questions: [
+              {
+                id: 'ethnicity-document',
+                text: 'Can you prove Armenian ethnicity with an official document — a civil status record (your own, a parent\u2019s, a grandparent\u2019s, or a sibling\u2019s birth or marriage certificate) that expressly lists Armenian ethnicity or nationality, an official foreign-state document confirming Armenian ethnicity, or a baptism certificate from a government-listed Armenian church that explicitly states the Armenian ethnicity of you or your parent?',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Armenian nationality law evaluates heritage strictly through documentary authority. Carrying a traditional Armenian surname, speaking fluent Armenian, or citing oral family history carries zero independent legal weight: an official civil record or a listed-church baptism document explicitly noting Armenian ethnicity is mandatory, duly apostilled or consular-legalized where issued abroad and paired with a notarized Armenian translation. Which documents exist in your family\u2019s case, and whether they carry the required ethnicity wording, is a fact a firm needs to check.'
+              },
+              {
+                id: 'portal-filing',
+                text: 'Are you able to initiate the filing electronically through the Migration and Citizenship Service portal (mcs-citizenship.am) and then present the original apostilled and translated records in person at an Armenian embassy or consulate, or in Armenia?',
+                dependsIf: 'no',
+                note: 'Effective January 2026 under Government Decree No. 97-N of January 22, 2026, every applicant must register, upload the required supporting files, and schedule submission digitally through mcs-citizenship.am prior to appearing with original apostilled and translated records at an Armenian embassy or consulate abroad or inside Armenia. Walk-in paper submissions without the portal step are not accepted.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'austria',
         name: 'Austria',
         guide: 'austria.html',
@@ -185,6 +333,89 @@
         ]
       },
       {
+        id: 'bolivia',
+        name: 'Bolivia',
+        guide: 'bolivia.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by birth through a Bolivian parent (Article 141)',
+            source: 'Bolivia guide, "Citizenship by Descent (Nacionalidad por Nacimiento)"',
+            summary: 'Bolivian nationality by birth under Article 141 of the 2009 Constitution for anyone born abroad to a Bolivian mother or father — no generational cap and no age deadline in the constitutional text, but transmission runs sequentially through each parent, and claimants over age 12 register through SERECI administrative verification rather than direct consular inscription.',
+            openWhy: 'Article 141(I) of Bolivia\u2019s 2009 Constitution makes any person born outside Bolivian territory to at least one Bolivian mother or Bolivian father Bolivian by birth (nacionalidad por nacimiento), with no generational cap and no age deadline, and Article 143(I) protects dual and multiple citizenship. Because nationality flows from a parent, multi-generation claims follow a sequential chain: the intervening parent\u2019s own Bolivian birth and nationality must be formally inscribed in SERECI before that parent transmits documented status to the next generation.',
+            questions: [
+              {
+                id: 'parent-bolivian',
+                text: 'Was at least one of your parents a Bolivian citizen?',
+                failIf: 'no',
+                note: 'Article 141 links birthright nationality to a Bolivian mother or father, not directly to a grandparent. Without a Bolivian parent, the guide identifies no descent route; foreign nationals without Bolivian parentage fall under the Article 142 residence naturalization rules instead.'
+              },
+              {
+                id: 'chain-registered',
+                text: 'If your Bolivian connection runs through a grandparent or earlier ancestor, has the intervening parent\u2019s own Bolivian birth and nationality been formally inscribed in SERECI?',
+                showIf: { q: 'parent-bolivian', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Grandchildren born abroad cannot leapfrog straight from a Bolivian grandparent\u2019s records; the intervening parent\u2019s own Bolivian birth and nationality must be formally inscribed in SERECI first before that parent transmits documented status to the next generation. Families attempting to register a grandchild using only a grandparent\u2019s certificates stall until that step is done.'
+              },
+              {
+                id: 'age-track',
+                text: 'Are you (or is the child being registered) age 12 or younger, so the direct consular birth inscription applies?',
+                showIf: { q: 'parent-bolivian', is: 'yes' },
+                note: 'Although Article 141 contains no age ceiling, consular practice restricts straightforward consular birth inscription to children up to age 12, with the child, the Bolivian parent or parents, and two adult non-relative witnesses present. Claimants aged 12 to 18 and adults aged 18 or older instead complete a stricter SERECI administrative verification confirming filiation and verifying that no prior Bolivian birth entry already exists — an adult claim remains possible, but on the verification track, not same-day consular registration.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with an original or legalized foreign civil-registry birth certificate, apostilled or legalized with an official Spanish translation where issued in another language, plus proof of your Bolivian parent\u2019s nationality (a Bolivian cédula de identidad, valid Bolivian passport, or SERECI birth certificate)?',
+                dependsIf: 'no',
+                note: 'Core evidence centers on the applicant\u2019s foreign civil-registry birth certificate, apostilled or legalized and accompanied by an official Spanish translation whenever issued in another language, proof of the Bolivian parent\u2019s nationality such as a cédula de identidad, valid Bolivian passport, or SERECI birth certificate, together with the hospital live-birth certificate (certificado de nacido vivo) and the parents\u2019 marriage certificate where applicable. Short-form, untranslated, or un-apostilled records halt consular intake.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bosnia',
+        name: 'Bosnia and Herzegovina',
+        guide: 'bosnia.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by origin (Article 6)',
+            source: 'Bosnia guide, "Citizenship by origin and diaspora registration"',
+            summary: 'Citizenship by origin under Article 6 of the Law on Citizenship of Bosnia and Herzegovina for children of BiH citizens born abroad — automatic where both parents were BiH citizens, but a child born abroad to only one BiH citizen parent must be registered before turning 23.',
+            openWhy: 'Under Article 6 of the Law on Citizenship of Bosnia and Herzegovina, a child born to two BiH citizen parents acquires BiH citizenship by descent regardless of birthplace, with no age bar on later entry into the citizens\u2019 register; a child born in BiH with at least one BiH citizen parent, or born abroad to one BiH citizen parent who would otherwise be stateless, likewise acquires citizenship by origin. A child born abroad to only one BiH citizen parent who holds another nationality acquires it only if registration is filed before age 23.',
+            questions: [
+              {
+                id: 'parent-bih',
+                text: 'Was at least one of your parents a citizen of Bosnia and Herzegovina when you were born?',
+                failIf: 'no',
+                note: 'Article 6 origin turns on a parent\u2019s BiH citizenship at the time of the birth. Beyond first-generation parental origin, Bosnia and Herzegovina does not maintain an unlimited multi-generation diaspora citizenship scheme without intervening parental registration; without a BiH parent, the guide identifies no descent route.'
+              },
+              {
+                id: 'both-parents-or-born-in-bih',
+                text: 'Were both of your parents citizens of Bosnia and Herzegovina when you were born, or were you born in Bosnia and Herzegovina?',
+                showIf: { q: 'parent-bih', is: 'yes' },
+                openIf: 'yes',
+                note: 'A child born to two BiH citizen parents acquires BiH citizenship by descent regardless of whether the birth happened inside Bosnia and Herzegovina or abroad, and subsequent entry into the citizens\u2019 register is not barred by the age-23 cutoff. A child born inside Bosnia and Herzegovina with at least one BiH citizen parent likewise acquires citizenship by origin.'
+              },
+              {
+                id: 'age-23-registration',
+                text: 'You were born abroad to only one BiH citizen parent: has an application to record your citizenship been submitted to the competent domestic authority or a diplomatic-consular mission before your 23rd birthday — or are you still under 23 and able to file before it?',
+                showIf: { q: 'both-parents-or-born-in-bih', is: 'no' },
+                failIf: 'no',
+                note: 'Under Article 6(1)(d), a child born abroad to only one BiH citizen parent who holds another nationality at birth acquires BiH citizenship by descent only if an application to record citizenship is submitted before the applicant reaches age 23. Failure to apply before turning 23 closes that statutory one-parent descent path permanently. (A child who would otherwise be stateless is treated differently under Article 6.)'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with municipal civil extracts confirming your BiH parent\u2019s registered citizenship and entity record (Federation of BiH, Republika Srpska, or Brčko District), an apostilled foreign birth certificate, and certified translations into an official language of BiH?',
+                dependsIf: 'no',
+                note: 'Because state-level BiH citizenship operates alongside entity citizenship, descent files depend on municipal civil extracts confirming the BiH parent\u2019s registered citizenship and entity record, apostilled foreign birth certificates for the child, marriage records where relevant, certified translations into an official language of BiH, and valid identity records. Unrecorded parental marriages, name discrepancies, or conflict-era gaps in municipal books halt applications until the underlying domestic civil records are verified or restored.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'brazil',
         name: 'Brazil',
         guide: 'brazil.html',
@@ -219,6 +450,41 @@
                 text: 'Can you provide clean criminal clearances from Brazil and from your country of origin?',
                 dependsIf: 'no',
                 note: 'Spousal naturalization records center on the CRNM card verifying indefinite residence, an up-to-date Brazilian marriage certificate or public deed of stable union, Brazilian and foreign criminal record clearances duly legalized or apostilled and sworn-translated into Portuguese, proof of Portuguese proficiency, and local residence records.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bulgaria',
+        name: 'Bulgaria',
+        guide: 'bulgaria.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent and Bulgarian origin (Article 15)',
+            source: 'Bulgaria guide, "Citizenship by descent and Bulgarian origin"',
+            summary: 'Facilitated naturalisation under Article 15 of the Bulgarian Citizenship Act for people of Bulgarian ethnic origin, people whose parent is or was a Bulgarian citizen, and people fully adopted by a Bulgarian citizen — with direct ascending kinship capped at the third degree and origin verified by the Ministry of Justice since the 2021 reform.',
+            openWhy: 'Article 15 of the Bulgarian Citizenship Act establishes a facilitated naturalisation route for individuals of Bulgarian ethnic origin, individuals whose parent is a Bulgarian citizen or died as a Bulgarian citizen, and individuals adopted by a Bulgarian citizen under full adoption. Article 15 applicants need no five years of permanent residence in Bulgaria, no proof of Bulgarian income or employment, and no formal language exam certificate, and they are explicitly exempt from renouncing their existing foreign nationality. Since the March 2021 amendments (State Gazette No. 21/2021), origin is verified directly by the Ministry of Justice in a single-stage procedure — the former SABA Certificate of Bulgarian Origin stage was abolished.',
+            questions: [
+              {
+                id: 'qualifying-link',
+                text: 'Do you fall into one of the Article 15 groups — a person of Bulgarian ethnic origin, a person whose parent is or was a Bulgarian citizen, or a person fully adopted by a Bulgarian citizen?',
+                failIf: 'no',
+                note: 'Article 15 covers three defined groups: individuals of Bulgarian ethnic origin, individuals whose parent is a Bulgarian citizen or died as a Bulgarian citizen, and individuals adopted by a Bulgarian citizen under full adoption. A child of a Bulgarian citizen also acquires Bulgarian citizenship directly by origin at birth. Outside these groups, the guide identifies only the Article 12 residence naturalisation track.'
+              },
+              {
+                id: 'within-third-degree',
+                text: 'For an ethnic-origin claim, is the Bulgarian ancestor in your direct ascending line within the third degree — a parent, grandparent, or great-grandparent?',
+                showIf: { q: 'qualifying-link', is: 'yes' },
+                failIf: 'no',
+                note: 'Under amended Article 15(2), ethnic-origin applicants must prove direct ascending kinship up to and including the third degree (a parent, grandparent, or great-grandparent) to at least one ancestor of Bulgarian origin. Collateral relatives such as aunts, uncles, or cousins do not qualify, nor do fourth-generation descendants.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with official civil birth, marriage, and death certificates connecting every generation up to the third degree, plus official municipal, civil, archival, or historical documents verifying the ancestor\u2019s Bulgarian citizenship or Bulgarian ethnic origin?',
+                dependsIf: 'no',
+                note: 'Under amended Article 15(2), family traditions or unsupported declarations of Bulgarian heritage carry no weight: the Ministry of Justice requires official public, municipal, ecclesiastical, or historical records establishing that a direct ascendant held Bulgarian citizenship or recorded Bulgarian origin. Files also include clean criminal record clearances, medical certification, autobiographical details, and certified Bulgarian translations, and Ministry of Justice and consular procedures involve an administrative interview conducted in Bulgarian.'
               }
             ]
           }
@@ -267,6 +533,110 @@
                 text: 'Can you obtain long-form civil records issued directly by the original vital statistics offices or government archives, rather than genealogy website printouts?',
                 dependsIf: 'no',
                 note: 'IRCC requires long-form civil birth, marriage, and name-change records issued directly by the original issuing authority. Commercial genealogy printouts lack official provenance, and lineages beyond grandparents require paper filing with structured lineage addendums because Form CIT 0001 only covers up to grandparents.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'chile',
+        name: 'Chile',
+        guide: 'chile.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by descent (Article 10 No. 2)',
+            source: 'Chile guide, "Citizenship by descent for children and grandchildren"',
+            summary: 'Chilean nationality under Article 10 No. 2 of the Constitution for people born abroad whose parent or grandparent acquired Chilean nationality by birth in Chile, by Carta de Nacionalización, or by special grace — documented by consular birth inscription, with sequential registration where the link is a grandparent.',
+            openWhy: 'Under Article 10 No. 2 of Chile\u2019s Constitution, individuals born outside Chile to a Chilean mother or father hold Chilean nationality provided at least one direct ascendant in the first or second degree (a parent or a grandparent) acquired Chilean nationality by birth within Chilean territory, by Carta de Nacionalización, or by special grace. The rule covers children and grandchildren of Chile-born or naturalized Chileans, documented via consular birth inscription (Inscripción Consular de Nacimiento) at a Chilean consulate abroad or directly before the Civil Registry inside Chile, with no age-18 cutoff on the inscription itself.',
+            questions: [
+              {
+                id: 'qualifying-ascendant',
+                text: 'Do you have a parent or grandparent who acquired Chilean nationality by birth in Chile, by Carta de Nacionalización, or by special legislative grace?',
+                failIf: 'no',
+                note: 'Article 10 No. 2 expressly anchors descent to a direct ascendant in the first or second degree (parent or grandparent) who became Chilean by birth in Chilean territory, naturalization letter, or special grace. Great-grandchildren whose parents and grandparents were all born abroad fall outside the constitutional descent clause and must use residency routes instead.'
+              },
+              {
+                id: 'chain-registered',
+                text: 'If your qualifying link is a grandparent, has the intervening parent\u2019s own birth been inscribed in Chilean civil records? (Answer Yes if your qualifying link is a parent.)',
+                showIf: { q: 'qualifying-ascendant', is: 'yes' },
+                dependsIf: 'no',
+                note: 'When an applicant\u2019s qualifying territorial link is a grandparent rather than a parent, the chain cannot skip a generation: the intervening parent must first have their own birth inscribed in Chilean civil records before the grandchild\u2019s inscription is processed. A grandchild claim filed while the intervening parent remains unregistered stalls until the parent\u2019s entry is established first.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with certified Chilean birth or naturalization records for the qualifying parent or grandparent, apostilled foreign birth certificates for each generation down to you, and certified Spanish translations where applicable?',
+                dependsIf: 'no',
+                note: 'Consular and civil-registry inscriptions turn on certified Chilean birth or naturalization records for the qualifying parent or grandparent, apostilled foreign birth certificates for each generation down to the applicant, certified Spanish translations where applicable, and valid identification documents for declarants and applicants.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'colombia',
+        name: 'Colombia',
+        guide: 'colombia.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by birth abroad (Article 96)',
+            source: 'Colombia guide, "Colombian nationality by birth abroad (Article 96)"',
+            summary: 'Colombian nationality by birth under Article 96 of the Constitution for children born abroad to a Colombian mother or father, documented by registering the birth at a Colombian consulate or establishing domicile in Colombia.',
+            openWhy: 'Article 96 of Colombia\u2019s Political Constitution establishes that children born outside Colombia to a Colombian father or mother acquire Colombian nationality by birth when they either subsequently establish domicile inside Colombian territory or register their birth at a Colombian consular office. Consular civil birth registration (Registro Civil de Nacimiento) formalizes citizenship directly at no consular fee for both minors and adults presenting in person, and Article 96 protects dual nationality: acquiring another nationality never causes loss of Colombian status.',
+            questions: [
+              {
+                id: 'parent-colombian',
+                text: 'Was at least one of your parents a Colombian citizen?',
+                failIf: 'no',
+                note: 'Article 96 ties birthright status abroad directly to a Colombian parent. Having a Colombian-born grandparent alone does not open the registration pathway unless the intervening parent first holds documented Colombian citizenship, and without a Colombian parent the guide identifies no descent route.'
+              },
+              {
+                id: 'chain-documented',
+                text: 'If your Colombian connection runs through a grandparent, does the intervening parent already hold documented Colombian citizenship (evidenced by an original Colombian cédula de ciudadanía)? (Answer Yes if your parent is directly the Colombian citizen.)',
+                showIf: { q: 'parent-colombian', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Where a grandparent was born in Colombia and the intervening foreign-born parent never documented Colombian citizenship, that parent must first register and obtain Colombian documentation before passing status to the next generation — a grandchild cannot bypass an undocumented parent.'
+              },
+              {
+                id: 'records',
+                text: 'Can you complete the registration step — registering your birth at a Colombian consulate or establishing domicile in Colombia — with your apostilled or legalized foreign civil birth certificate (with an official Spanish translation if issued in another language) and your Colombian parent\u2019s original cédula de ciudadanía?',
+                dependsIf: 'no',
+                note: 'Without one of the two legal acts — consular registration or domicile in Colombia — foreign birth to a Colombian parent does not produce documented Colombian nationality: skipping registration leaves the applicant without a Colombian civil record, cédula, or passport. Registration files turn on the applicant\u2019s apostilled or legalized foreign civil birth certificate with an official Spanish translation if issued in another language, the Colombian parent\u2019s original cédula de ciudadanía (and a valid foreign passport for any non-Colombian parent), valid identity documents for adult registrants, and the registrant\u2019s verified blood group and Rh factor.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'costa-rica',
+        name: 'Costa Rica',
+        guide: 'costa-rica.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Birthright registration before age 25 (Article 13(2))',
+            source: 'Costa Rica guide, "Citizenship by descent and the age-25 constitutional cutoff"',
+            summary: 'Costa Rican citizenship by birth under Article 13(2) of the Constitution for foreign-born children of a Costa Rican-by-birth parent — held only if the birth is registered with the TSE or a Costa Rican consulate before the child turns 25.',
+            openWhy: 'Under Article 13(2) of Costa Rica\u2019s Political Constitution, a child born outside Costa Rica to a Costa Rican-by-birth father or mother holds Costa Rican citizenship by birth solely if officially registered before age 25 — by the Costa Rican parent while the child is a minor, or personally by the adult child via Opción de Nacionalidad through the Civil Registry and TSE Sección de Opciones y Naturalizaciones or a Costa Rican consulate before the 25th birthday. Costa Rica permits dual and multiple citizenship in full; under Articles 16 and 17, Costa Rican nationality is irrenunciable and survives foreign naturalization.',
+            questions: [
+              {
+                id: 'parent-by-birth',
+                text: 'Was at least one of your parents Costa Rican by birth?',
+                failIf: 'no',
+                note: 'Article 13(2) birthright registration runs through a Costa Rican-by-birth father or mother. Without one, the guide identifies no descent route; the remaining path is residence-based naturalization under Article 14.'
+              },
+              {
+                id: 'registered-before-25',
+                text: 'Was your birth registered through the Tribunal Supremo de Elecciones (TSE) or a Costa Rican consulate before your 25th birthday — or are you still under 25 and able to complete registration before it?',
+                failIf: 'no',
+                note: 'The age-25 ceiling is absolute: turning 25 without completing registration permanently closes the birthright track. Unregistered individuals aged 25 or older have no retroactive descent option and must instead relocate and pursue residence-based naturalization under Article 14, requiring five years of official residence for Central Americans, Ibero-Americans, and Spaniards by birth, or seven years for US citizens and other nationalities.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with official proof of your parent\u2019s Costa Rican-by-birth nationality and your own apostilled and officially translated foreign birth certificate?',
+                dependsIf: 'no',
+                note: 'Timely filings prior to age 25 rely on official proof of the parent\u2019s Costa Rican-by-birth nationality, the applicant\u2019s apostilled and officially translated foreign birth certificate, current identification, and formal registration documents submitted to the TSE or a consular office.'
               }
             ]
           }
@@ -334,6 +704,193 @@
         ]
       },
       {
+        id: 'cyprus',
+        name: 'Cyprus',
+        guide: 'cyprus.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent and registration',
+            source: 'Cyprus guide, "Citizenship by descent and consular registration"',
+            summary: 'Registration as a citizen of the Republic of Cyprus under the Civil Registry Law for people born to a Cypriot citizen parent and adults of Cypriot origin descending from qualifying Cypriot ancestors — no investment and no years of residence on the island.',
+            openWhy: 'Under the Civil Registry Law administered by the Civil Registry Department of the Ministry of Interior, individuals born to a Cypriot citizen parent and adults of Cypriot origin descending from qualifying Cypriot ancestors may register as citizens of the Republic of Cyprus without investing capital or completing years of residence on the island, and Cyprus permits dual citizenship. Registration categories differ by the applicant\u2019s age, birthplace, historical date of birth, and how the Cypriot parent held or acquired citizenship, so each category applies its own statutory test. Cyprus has no citizenship-by-investment program: the Cyprus Investment Programme closed permanently on November 1, 2020, and the Regulation 6(2) investment route confers permanent residence only.',
+            questions: [
+              {
+                id: 'cypriot-parent-or-ancestor',
+                text: 'Were you born to a Cypriot citizen parent, or do you descend from a qualifying Cypriot ancestor?',
+                failIf: 'no',
+                note: 'Descent registration under the Civil Registry Law is for individuals born to a Cypriot citizen parent and adults of Cypriot origin descending from qualifying Cypriot ancestors. Without such a parent or ancestor, the guide identifies no descent route — and no investment route to citizenship exists, since the Cyprus Investment Programme was permanently abolished on November 1, 2020.'
+              },
+              {
+                id: 'ancestor-registry-entry',
+                text: 'Can your parent\u2019s or ancestor\u2019s exact Cypriot civil registry entry be confirmed, including how they held or acquired Cypriot citizenship (for example, born in Cyprus, by descent, or through historical British-subject status tied to Cyprus)?',
+                dependsIf: 'no',
+                note: 'Because each registration category applies its own statutory test, confirming the parent\u2019s or ancestor\u2019s exact Cypriot civil registry entry comes first. Misidentifying the registration category is a common failure: registration depends on the applicant\u2019s age, birthplace, and whether the Cypriot parent held citizenship at the applicant\u2019s birth or through earlier historical status, and incomplete Cypriot civil registry extracts or unrecorded foreign marriages prevent the Civil Registry Department from validating the lineage.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with official Cypriot birth and citizenship records for the parent or qualifying ancestor, apostilled foreign civil birth and marriage certificates tracing uninterrupted parentage, and certified translations where records are not in English or Greek?',
+                dependsIf: 'no',
+                note: 'Descent files turn on official Cypriot birth and citizenship records for the parent or qualifying ancestor, apostilled foreign civil birth and marriage certificates tracing uninterrupted parentage, parental identity copies, certified translations where non-English or non-Greek records appear, and valid identity documents.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'czechia',
+        name: 'Czechia',
+        guide: 'czechia.html',
+        routes: [
+          {
+            id: 'section-31',
+            name: 'Citizenship by declaration (Section 31(3))',
+            source: 'Czechia guide, "Citizenship by declaration and ordinary descent"',
+            summary: 'Acquisition of Czech citizenship by declaration under Section 31(3) of Act No. 186/2013 Coll. for children and grandchildren of former Czech or Czechoslovak citizens who lost nationality before January 1, 2014 — no residence in Czechia, no Czech language exam, and no renunciation.',
+            openWhy: 'Since the September 2019 amendment (Act No. 207/2019 Coll.), Section 31(3) of the Czech Citizenship Act lets an individual declare Czech citizenship if at least one parent or grandparent held Czech or Czechoslovak citizenship and lost it before January 1, 2014. Declarations under Section 31 impose no prior residency period in Czechia, no Czech language examination, and no obligation to give up existing foreign citizenship. Separately, children born to at least one Czech citizen acquire Czech citizenship directly at birth under Act No. 186/2013 Coll.',
+            questions: [
+              {
+                id: 'former-citizen-ancestor',
+                text: 'Did at least one of your parents or grandparents hold Czech or Czechoslovak citizenship and lose it before January 1, 2014?',
+                failIf: 'no',
+                note: 'Section 31(3) ties eligibility to the original pre-2014 former citizen: the parent or grandparent must have held Czech or Czechoslovak citizenship and lost it before January 1, 2014. Great-grandchildren remain excluded under current statute and cannot bypass the two-generation cap by having a living parent declare first, because eligibility does not cascade across adult generations.'
+              },
+              {
+                id: 'disqualifiers',
+                text: 'Does any Section 31 disqualifier apply: the ancestor lost Czechoslovak citizenship under the 1945 Beneš Decrees or the 1946 Czechoslovak-Soviet treaty covering Transcarpathian Ukraine; the ancestor became, or would have become, a citizen of the Slovak Socialist Republic on January 1, 1969; or you hold Slovak citizenship?',
+                failIf: 'yes',
+                note: 'Section 31 expressly bars declarations where the ancestor lost Czechoslovak citizenship under the 1945 Beneš Decrees (affecting persons of German or Hungarian nationality) or the 1946 treaty, where the ancestor\u2019s legal link fell to the Slovak Socialist Republic on January 1, 1969, or where the declarant holds Slovak citizenship. Families with ancestors born in present-day Slovakia must examine Slovakia\u2019s separate Citizenship Act instead.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with Czech or historical Czechoslovak vital records and archival citizenship and loss confirmations establishing how and when the parent or grandparent ceased to be a citizen prior to January 1, 2014, plus apostilled foreign birth and marriage certificates linking every generation?',
+                dependsIf: 'no',
+                note: 'Proving birth in Czech territory does not alone satisfy Section 31: authorities require documentary proof establishing both that the parent or grandparent held Czech or Czechoslovak citizenship and the exact date and statutory basis on which that citizenship was lost prior to January 1, 2014. Declaration dossiers turn on Czech or historical Czechoslovak vital records, archival citizenship and loss confirmations, apostilled foreign birth and marriage certificates linking every generation, certified Czech translations, and valid identity records.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'denmark',
+        name: 'Denmark',
+        guide: 'denmark.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent and age-22 retention (Sections 1 and 8)',
+            source: 'Denmark guide, "Descent: Section 1 parental transmission and Section 8 retention benchmarks"',
+            summary: 'Danish citizenship by descent under Section 1 of the Danish Nationality Act (Indfødsretsloven), passing automatically from a Danish parent at birth, subject to the pre-July 1, 2014 rules for unmarried Danish fathers abroad and to automatic loss at age 22 under Section 8 for born-abroad dual nationals without statutory ties to Denmark or another Nordic country.',
+            openWhy: 'Under Section 1 of Indfødsretsloven, every child born on or after July 1, 2014 receives Danish citizenship at birth if their father, mother, or co-mother holds Danish citizenship, irrespective of whether the parents are married or where the birth takes place, and Denmark has permitted full dual citizenship since September 1, 2015. Born-abroad dual nationals keep that citizenship past age 22 only by meeting a Section 8 benchmark or obtaining retention from the Ministry of Immigration and Integration before the 22nd birthday.',
+            questions: [
+              {
+                id: 'parent-danish',
+                text: 'Did at least one of your parents hold Danish citizenship when you were born?',
+                failIf: 'no',
+                note: 'Section 1 transmits Danish citizenship from a parent at birth; there is no direct grandparent route. Former Danish nationals who voluntarily acquired another citizenship before September 1, 2015 generally forfeited Danish nationality at the time of that foreign naturalization, so a parent who lost Danish status before your birth could not transmit it.'
+              },
+              {
+                id: 'pre-2014-father-bar',
+                text: 'Were you born outside Denmark before July 1, 2014 to an unmarried Danish father and a foreign mother?',
+                showIf: { q: 'parent-danish', is: 'yes' },
+                failIf: 'yes',
+                failOutcome: 'depends',
+                note: 'Gender-neutral automatic transmission from an unmarried Danish father abroad began on July 1, 2014. A child born outside Denmark before that date to an unmarried Danish father and a foreign mother did not acquire Danish nationality automatically at birth under the historical marital rules — whether any other basis applies to such a case is a fact a firm needs to check against the rules in force at the birth.'
+              },
+              {
+                id: 'retention-22',
+                text: 'Were you born outside Denmark, and do you also hold another citizenship? If so, did you keep Danish citizenship past age 22 — before your 22nd birthday, did you complete at least three months of continuous residence in Denmark registered in the CPR, accumulate at least twelve months of visits to Denmark, live at least seven years in another Nordic country (Norway, Sweden, Finland, or Iceland), or obtain a retention decision from the Ministry of Immigration and Integration (filing is recommended between ages 20 and 21)? Answer Yes if you were born in Denmark, hold only Danish citizenship, or are still under 22.',
+                showIf: { q: 'parent-danish', is: 'yes' },
+                openIf: 'yes',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Under Section 8, unless losing Danish citizenship would leave the individual stateless, nationality lapses automatically on turning 22 without one of the statutory benchmarks: three months of CPR-registered residence in Denmark, twelve months of cumulative visits, or seven years of residence in another Nordic country under Section 8 stk. 3 — residence in a non-Nordic EU state does not count as statutory equivalence. However, the Court of Justice of the European Union\u2019s September 5, 2023 ruling in Case C-689/21 requires an individualized EU-law proportionality assessment in qualifying age-22 cases, allowing eligible past refusals to seek reopening — so whether your case can be reopened or assessed proportionately is a fact a firm needs to check.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with CPR extracts, a citizenship certificate, or passport history proving your parent\u2019s Danish nationality on your birthdate, paired with your full birth certificate (and, for pre-July 1, 2014 paternal lines, your parents\u2019 marriage certificate)?',
+                dependsIf: 'no',
+                note: 'Birthright confirmation requires CPR extracts, citizenship certificates, or passport history proving the parent\u2019s Danish nationality on the applicant\u2019s birthdate, paired with a full birth certificate and (for pre-July 1, 2014 paternal lineages) the parents\u2019 marriage certificate. Retention filings rely on CPR registration history, travel and stay logs, Nordic domicile records, Danish language documentation, and evidence of EU family or professional links where Case C-689/21 proportionality is asserted.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'dominica',
+        name: 'Dominica',
+        guide: 'dominica.html',
+        routes: [
+          {
+            id: 'investment',
+            name: 'Citizenship by investment',
+            source: 'Dominica guide, "Dominica citizenship by investment pathways"',
+            summary: 'Direct citizenship by investment under Section 101 of the 1978 Constitution, Section 20 of the Citizenship Act, and the Citizenship by Investment Regulations 2024 (S.R.O. No. 8 of 2024): an Economic Diversification Fund contribution from US$200,000 or approved real estate from US$200,000 plus government fees — with an EU-negotiated programme conclusion scheduled for January 1, 2030.',
+            openWhy: 'Dominica\u2019s scheme grants direct nationality through either an Economic Diversification Fund contribution or approved real estate, with no physical stay mandated before or after approval, and dual and multiple nationality are permitted under Chapter VII of the Constitution and the Citizenship Act, so approved investors retain prior citizenships without renunciation. On November 29, 2026, Dominica formally announced an EU-negotiated structured conclusion taking effect on January 1, 2030; existing statutory minimums, mandatory interviews, and enhanced background checks remain fully applicable throughout the transition period.',
+            questions: [
+              {
+                id: 'inv-edf',
+                text: 'Can you make the non-refundable Economic Diversification Fund (EDF) contribution — US$200,000 for a lone applicant, or US$250,000 for a main applicant with up to three qualifying dependants (with US$25,000 per additional dependant under 18 or US$40,000 per additional dependant aged 18 or older)?',
+                anyOf: 'investment',
+                note: 'Minimum EDF contributions under S.R.O. No. 8 of 2024 stand at US$200,000 for a lone applicant and US$250,000 for a main applicant applying alongside up to three qualifying dependants; every additional qualifying dependant adds US$25,000 if aged under 18 or US$40,000 if aged 18 or older. Brochures citing pre-2024 pricing were superseded on June 28, 2024.'
+              },
+              {
+                id: 'inv-real-estate',
+                text: 'Can you purchase an approved unit or equity interest in a CBIU-designated real estate development for at least US$200,000, plus the mandatory government administration fees on approval (US$75,000 single, or US$100,000 for a main applicant plus up to three dependants, plus extra-dependant charges), and hold the property for at least three years (five years if reselling to a subsequent CBI applicant)?',
+                anyOf: 'investment',
+                note: 'The US$200,000 real estate figure is the minimum qualifying purchase price only; S.R.O. No. 8 of 2024 imposes separate mandatory government administration fees upon approval, and approved property must be held for at least three years from the grant of citizenship, extending to five years if the owner plans to resell the interest to a subsequent CBI applicant.'
+              },
+              {
+                id: 'agent-and-interview',
+                text: 'Are you able to lodge the dossier through a CBIU-licensed Authorised Agent (with the US$1,000 per-application processing fee), and can every applicant aged 16 or older in the file complete the mandatory interview?',
+                dependsIf: 'no',
+                note: 'Direct self-filing with the CBIU is prohibited; every dossier must be lodged through a CBIU-licensed Authorised Agent alongside a US$1,000 per-application processing fee and supporting due diligence records, and every applicant aged 16 or older must complete a mandatory interview. Foreign nationals already residing in Dominica receive no reduction on CBI capital floors or Authorised Agent mandates.'
+              }
+            ],
+            anyGroups: {
+              investment: {
+                note: 'Dominica\u2019s programme requires one of two qualifying capital channels: an Economic Diversification Fund contribution (from US$200,000) or an approved real estate purchase (from US$200,000 plus government administration fees). Without one of those, the guide identifies no investment route.'
+              }
+            }
+          }
+        ]
+      },
+      {
+        id: 'dominican-republic',
+        name: 'Dominican Republic',
+        guide: 'dominican-republic.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by origin and birth transcription (Article 18(4))',
+            source: 'Dominican Republic guide, "Nationality by origin and birth transcription (descent)"',
+            summary: 'Dominican nationality by origin under Article 18(4) of the Constitution for foreign-born children of a Dominican parent, converted into Dominican civil records, a cédula, and a passport through a MIREX consular birth declaration or a JCE transcription of the foreign birth record.',
+            openWhy: 'Under Article 18, numerals 1 and 4 of the Constitution, sons and daughters of a Dominican father or mother are Dominican nationals by origin regardless of whether they were born in Dominican territory or abroad, and regardless of acquiring another nationality from their country of birth; Article 20 expressly permits dual nationality. Foreign-born children of Dominican parents do not apply for residency: they record their birth through a Consular Birth Declaration at a Dominican consulate under MIREX, or by Transcription of Foreign Birth Record (Transcripción de Acta de Nacimiento Extranjera) filed with the Central Electoral Board (JCE), after which the JCE issues the transcribed Dominican birth extract used to obtain a cédula de identidad y electoral and a Dominican passport.',
+            questions: [
+              {
+                id: 'parent-dominican',
+                text: 'Was at least one of your parents a Dominican national?',
+                failIf: 'no',
+                note: 'The constitutional link runs through a Dominican parent: Article 18(4) ties foreign-born nationality by origin to having a Dominican father or mother. Having a Dominican-born grandparent does not open Article 18(4) directly when the parent in between never held documented Dominican nationality.'
+              },
+              {
+                id: 'chain-documented',
+                text: 'If your Dominican connection runs through a grandparent, has the intervening parent\u2019s own Dominican nationality been transcribed and documented in JCE records? (Answer Yes if your parent is directly the Dominican national.)',
+                showIf: { q: 'parent-dominican', is: 'yes' },
+                dependsIf: 'no',
+                note: 'An intervening foreign-born parent generally needs to transcribe and document their own Dominican nationality with the JCE before their child\u2019s birth can be recorded as a child of a Dominican citizen.'
+              },
+              {
+                id: 'records',
+                text: 'Can you complete the documentation step — a consular birth declaration or a JCE transcription — with an updated, original foreign birth certificate bearing an apostille (or consular and MIREX legalization for non-Hague jurisdictions), an official Spanish translation where the record is not in Spanish, and your Dominican parent\u2019s valid cédula or Dominican passport?',
+                dependsIf: 'no',
+                note: 'Constitutional status and official identity documentation are distinct: Article 18(4) status alone does not issue travel or identity documents. Without first completing a MIREX consular birth declaration or a JCE transcription of the apostilled foreign birth record, an applicant cannot obtain a Dominican cédula or passport. Files also turn on the Dominican parent\u2019s Dominican birth extract where needed, foreign identity proof for registrants over 15, and a witness holding a Dominican cédula when declaring through a consulate.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'ecuador',
         name: 'Ecuador',
         guide: 'ecuador.html',
@@ -368,6 +925,73 @@
                 text: 'Can you complete the Cancilleria\u2019s formal document vetting and personal interview, with a dossier of an updated Ecuadorian marriage certificate or registered union record, proof of your residence status and domicile, apostilled and translated foreign birth certificates, clean criminal clearances, and identity documents for both spouses?',
                 dependsIf: 'no',
                 note: 'Applicants complete formal document vetting and a personal interview conducted by the Cancilleria; once the administrative naturalization act issues, registration for an Ecuadorian cedula with the Civil Registry is mandatory. Dossiers depend on the updated marriage or union record showing two years elapsed, residence and domicile proof, apostilled and translated birth certificates, clean criminal clearances, and identity documents for both spouses.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'el-salvador',
+        name: 'El Salvador',
+        guide: 'el-salvador.html',
+        routes: [
+          {
+            id: 'investment',
+            name: 'Freedom Visa contribution naturalization (Article 156)',
+            source: 'El Salvador guide, "Adopting El Salvador Freedom Visa terms"',
+            summary: 'Accelerated naturalization by financial contribution through the Adopting El Salvador Freedom Visa, grounded in Article 156 of the Ley Especial de Migración y Extranjería as amended by Legislative Decree No. 918: a US$1,000,000 non-refundable contribution in Bitcoin (BTC) or Tether (USDT), capped at 1,000 grants per year — with no published implementing regulation, so operational specifics are confirmed case by case.',
+            openWhy: 'The Freedom Visa is a contribution-based naturalization mechanism administered through adoptingelsalvador.gob.sv under reformed Article 156: a US$1,000,000 non-refundable contribution in BTC or USDT covering the principal applicant, a spouse, and dependent children under 18, subject to a hard annual cap of 1,000 participants per year. Salvadoran law does not require Freedom Visa naturalization candidates to renounce existing citizenships. Two cautions from the guide frame the whole route: El Salvador has published no comprehensive implementing regulation (reglamento), so procedural mechanics, documentary lists, and vetting expectations are clarified strictly case by case; and naturalized citizens fall under Constitution Article 94\u2019s irrevocable loss rules.',
+            questions: [
+              {
+                id: 'contribution',
+                text: 'Can you make the US$1,000,000 non-refundable contribution in Bitcoin (BTC) or Tether (USDT)?',
+                failIf: 'no',
+                note: 'The statute and portal establish a US$1,000,000 non-refundable contribution covering the principal applicant, a spouse, and dependent children under 18, subject to a hard annual cap of 1,000 participants per year. Both the deposit and the primary contribution are denominated on the portal strictly in BTC or USDT, notwithstanding the January 29, 2025 Bitcoin Law reform (Legislative Decree No. 199).'
+              },
+              {
+                id: 'deposit-and-thin-rules',
+                text: 'Can you start with the non-refundable US$999 initial application and processing deposit in BTC or USDT (credited toward the US$1,000,000 if approved), accepting that no codified public rulebook, binding processing durations, or exhaustive fee tables exist and that vetting requirements are confirmed case by case during intake?',
+                dependsIf: 'no',
+                note: 'Filing opens with an online submission and a non-refundable US$999 deposit payable in BTC or USDT. Beyond the statutory amendment in Decree No. 918 and the brief summary on adoptingelsalvador.gob.sv, Salvadoran authorities have not published codified eligibility sub-rules, binding processing durations, or exhaustive secondary fee tables; any third-party claim of fixed processing weeks or unpublished exemptions lacks official regulatory backing.'
+              },
+              {
+                id: 'article-94-loss',
+                text: 'Can you avoid the Constitution Article 94 loss triggers for naturalized citizens — residing for more than two consecutive years in your country of origin, or staying outside El Salvador for more than five consecutive years without legal permission?',
+                dependsIf: 'no',
+                note: 'Naturalized Salvadorans do not share the permanent protection Article 91 affords Salvadorans by birth: under Article 94, naturalized citizenship is permanently and unrecoverably forfeited if the holder resides more than two consecutive years in their country of origin or remains absent from El Salvador for more than five consecutive years without legal permission, with no right to recover it.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'estonia',
+        name: 'Estonia',
+        guide: 'estonia.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by birth and pre-1940 legal continuity',
+            source: 'Estonia guide, "Citizenship by birth and pre-1940 legal continuity"',
+            summary: 'Confirmation of Estonian citizenship by birth through unbroken legal continuity from citizens of the Republic of Estonia before the Soviet occupation on June 16, 1940 — no fixed generational limit, established before the Police and Border Guard Board (PPA) rather than by naturalisation.',
+            openWhy: 'Estonian nationality law rests on the state-continuity doctrine linking the modern Republic of Estonia directly to the independent republic that existed before June 16, 1940: a child acquires Estonian citizenship at birth whenever at least one parent held Estonian citizenship at the moment of the child\u2019s birth, so pre-1940 citizens and their descendants form an unbroken chain of citizens by birth with no fixed numerical generation limit. Eligible descendants do not apply for naturalisation; they establish their preexisting birthright status before the Police and Border Guard Board (PPA) in order to obtain an Estonian passport or identity card.',
+            questions: [
+              {
+                id: 'pre-1940-chain',
+                text: 'Do you descend in an unbroken line from a citizen of the Republic of Estonia before June 16, 1940 — meaning each generation\u2019s parent held Estonian citizenship at the next child\u2019s birth?',
+                failIf: 'no',
+                note: 'The legal continuity route applies strictly to individuals who were citizens of the Republic of Estonia prior to June 16, 1940 and their unbroken descendants. Ancestors who moved into Estonia during the Soviet occupation without pre-1940 Estonian citizenship do not open the birthright descent path, and a break in the chain — a generation whose parent did not hold Estonian citizenship at their birth — breaks birthright transmission.'
+              },
+              {
+                id: 'dual-status',
+                text: 'Do you also hold another nationality?',
+                note: 'Dual citizenship requires careful legal precision in Estonia. The Citizenship Act states that an Estonian citizen may not hold another country\u2019s citizenship, but the Constitution provides that citizenship acquired by birth cannot be taken away — so a person who holds Estonian citizenship by birth alongside another nationality acquired at birth cannot be forcibly deprived of Estonian citizenship. Estonia does not, however, endorse voluntary acquisition of additional nationalities outside that by-birth safeguard, and naturalisation in Estonia strictly requires giving up prior nationality. Never assume dual status applies identically across every personal history.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the chain with National Archives of Estonia records proving your ancestor\u2019s pre-June 16, 1940 Estonian citizenship (such as population lists, pre-war passports, or parish records) and unbroken civil birth and marriage certificates connecting every generation?',
+                dependsIf: 'no',
+                note: 'Archival evidence centers on National Archives of Estonia records proving the ancestor\u2019s pre-June 16, 1940 Estonian citizenship (such as population lists, pre-war passports, or parish records), unbroken civil birth and marriage certificates connecting every generation, certified translations, and identity documents. Note that Estonia\u2019s e-Residency program provides digital business authentication only and confers neither physical residence rights nor any path to citizenship.'
               }
             ]
           }
@@ -687,6 +1311,113 @@
         ]
       },
       {
+        id: 'grenada',
+        name: 'Grenada',
+        guide: 'grenada.html',
+        routes: [
+          {
+            id: 'investment',
+            name: 'Citizenship by investment',
+            source: 'Grenada guide, "Grenada citizenship by investment categories"',
+            summary: 'Direct citizenship by investment under the Citizenship by Investment Act, 2013 and Section 99 of the 1973 Constitution, administered by the Investment Migration Agency (IMA Grenada): a National Transformation Fund contribution of US$235,000, or IMA-approved real estate from US$270,000 (shared) or US$350,000 (sole ownership) plus a US$50,000 government contribution and a five-year hold.',
+            openWhy: 'Grenada provides citizenship directly upon approval rather than an interim residence card, and Section 99 of the Grenada Constitution Order 1973 together with the Citizenship Act explicitly allows dual and multiple nationality, so successful candidates keep existing citizenships without renunciation and face no prior residency prerequisite. One limit the guide states plainly: under Section 5902 of the US AMIGOS Act (Pub. L. 117-263), an individual who acquired Grenadian nationality by financial investment and never previously held US E status must establish continuous domicile in Grenada for at least three years before qualifying for a US E-1 or E-2 treaty visa. IMA Grenada Circular No. 4 of 2026 (December 1, 2026) also reports the European Commission\u2019s proposed transition timetable (intake through January 31, 2029, file completion through December 31, 2029, proposed closure January 1, 2030), while bilateral discussions continue without a finalized wind-down agreement.',
+            questions: [
+              {
+                id: 'inv-ntf',
+                text: 'Can you make the one-time, non-refundable National Transformation Fund (NTF) contribution of US$235,000 (covering a single applicant or a household of up to four, with supplemental charges for extra dependants)?',
+                anyOf: 'investment',
+                note: 'The NTF route entails a one-time, non-refundable transfer of US$235,000 covering either a single applicant or a household of up to four people (main applicant plus up to three dependants), with supplemental charges for extra dependants, under the July 1, 2024 amendment regulations (S.R.O. No. 12 and No. 15 of 2024).'
+              },
+              {
+                id: 'inv-real-estate',
+                text: 'Can you invest in an IMA-approved tourism accommodation or real estate project — a shared or fractional co-investment unit from US$270,000, or a sole-ownership unit from US$350,000 — plus the separate mandatory government contribution of US$50,000 (for the principal investor and up to three dependants), and hold the asset for five years?',
+                anyOf: 'investment',
+                note: 'US$270,000 applies strictly to approved shared or fractional co-investment units, whereas sole ownership begins at US$350,000; both options require an additional US$50,000 government contribution for up to four applicants and a binding five-year holding period. Confusing the share tier, sole ownership, and the US$50,000 state fee is one of the guide\u2019s named pitfalls.'
+              },
+              {
+                id: 'agent-and-interview',
+                text: 'Are you able to file exclusively through an IMA-registered Authorised Local Agent, and can the main applicant, spouse, financial sponsors, and dependants aged 17 and older complete the mandatory online interviews?',
+                dependsIf: 'no',
+                note: 'IMA Grenada does not accept direct filings from private individuals; every submission passes through IMA-registered Authorised Local Agents. Under IMA Grenada Circular No. 9 of 2023, mandatory online interviews apply to main applicants, spouses, financial sponsors, and dependants aged 17 and older. Required records encompass identity and civil-status papers, dependency proofs, police clearance certificates, source-of-funds evidence, and escrow or purchase contracts for approved developments.'
+              }
+            ],
+            anyGroups: {
+              investment: {
+                note: 'Grenada\u2019s programme requires one of two statutory routes: a National Transformation Fund contribution of US$235,000, or an IMA-approved real estate investment (from US$270,000 shared or US$350,000 sole ownership, plus a US$50,000 government contribution and a five-year hold). Without one of those, the guide identifies no investment route.'
+              }
+            }
+          }
+        ]
+      },
+      {
+        id: 'guatemala',
+        name: 'Guatemala',
+        guide: 'guatemala.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Guatemalteco de origen registration (Article 144)',
+            source: 'Guatemala guide, "Guatemalteco de Origen Registration Through MINEX and RENAP"',
+            summary: 'Registration of Guatemalan nationality of origin under Article 144 of the Constitution for children born abroad to a Guatemalan father or mother, entered into RENAP in Guatemala or via diplomatic transmission through MINEX consulates — no age cutoff, though filings after 60 business days become extemporaneous registration.',
+            openWhy: 'Article 144 of Guatemala\u2019s Constitution designates children born abroad to a Guatemalan father or Guatemalan mother as guatemaltecos de origen who cannot be deprived of that nationality, and no constitutional age cutoff extinguishes the status. Births are entered into the Registro Nacional de las Personas (RENAP) either in Guatemala or via diplomatic transmission through Ministry of Foreign Affairs (MINEX) consulates, which assign a Código Único de Identificación (CUI). Dual citizenship is safeguarded for guatemaltecos de origen under Article 144 and Articles 3 and 5 of the Ley de Nacionalidad (Decree 1613, as amended by Decree 86-96).',
+            questions: [
+              {
+                id: 'parent-guatemalan',
+                text: 'Was at least one of your parents a Guatemalan citizen?',
+                failIf: 'no',
+                note: 'The constitutional grant operates strictly from parent to child under Article 144. A grandchild cannot register directly off a Guatemalan grandparent\u2019s civil entry; without a Guatemalan parent, the guide identifies no descent route.'
+              },
+              {
+                id: 'chain-inscribed',
+                text: 'If your Guatemalan connection runs through a grandparent, has the intervening parent already been inscribed with RENAP as a Guatemalan citizen? (Answer Yes if your parent is directly the Guatemalan citizen.)',
+                showIf: { q: 'parent-guatemalan', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Grandchildren born abroad must build an unbroken sequential registry chain: the intervening parent must first be inscribed with RENAP as a Guatemalan citizen so that a registered Guatemalan parent appears in official records. Submitting a grandchild\u2019s foreign birth certificate alongside a grandparent\u2019s RENAP record fails unless the intervening parent has already completed RENAP registration.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with a full long-form foreign birth certificate, apostilled or legalized with an official sworn Spanish translation where required, plus a recent RENAP birth certification and valid Guatemalan DPI or passport for your Guatemalan parent?',
+                dependsIf: 'no',
+                note: 'RENAP and MINEX require a recent RENAP birth certification and valid Guatemalan DPI or passport for the Guatemalan parent, plus a valid foreign passport (and birth certificate where requested) for the non-Guatemalan parent. Timing governs procedure even though it never revokes nationality: births submitted within 60 business days follow ordinary inscription, while later filings are extemporaneous (inscripción extemporánea), carrying a Q25.00 RENAP base late-registration fee and frequently requiring notarial protocolization (testimonio de protocolización) by a Guatemalan notary for adult claimants before RENAP enters the birth. Short-form abstracts lacking full parental details, missing apostilles, or spelling discrepancies routinely halt inscription until corrected.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'honduras',
+        name: 'Honduras',
+        guide: 'honduras.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Birthright descent (Article 23(2))',
+            source: 'Honduras guide, "Birthright Descent (Por Nacimiento) and the Age-21 RNP Cutoff"',
+            summary: 'Honduran nationality by birth under Article 23(2) of the 1982 Constitution for children born abroad to a father or mother who is Honduran by birth — consulates register applicants under 21, while adults 21 and older file directly before the RNP Secretaría General in Honduras.',
+            openWhy: 'Article 23(2) of the 1982 Constitution grants birthright nationality (hondureño por nacimiento) to children born abroad when at least one parent is Honduran by birth, and Interpretative Decree No. 13-2001 confirms that a parent who was themselves born abroad can transmit that status onward once they legally accredit their own jus sanguinis standing as Honduran by birth. Under Article 28, no Honduran by birth can be deprived of nationality, and birthright citizens retain Honduran citizenship even after acquiring foreign nationality.',
+            questions: [
+              {
+                id: 'parent-by-birth',
+                text: 'Was at least one of your parents Honduran by birth (por nacimiento) — including a parent born abroad who has legally accredited their own Honduran-by-birth status under Decree No. 13-2001?',
+                failIf: 'no',
+                note: 'Article 23(2) restricts overseas birthright transmission strictly to children of a Honduran father or mother por nacimiento. Children born abroad to a parent who obtained Honduran nationality solely through naturalization under Article 24 are barred from birthright descent and do not qualify for birthright registration.'
+              },
+              {
+                id: 'filing-jurisdiction',
+                text: 'Are you under age 21?',
+                note: 'Age determines where an application must be lodged, not whether the birthright exists. Honduran consulates abroad handle ordinary birth registration for applicants under age 21 and remit those entries to the central Registro Nacional de las Personas (RNP). Once an applicant turns 21, ordinary consular intake closes: claimants aged 21 and older must petition the Secretaría General of the RNP inside Honduras, appearing personally or acting through a licensed Honduran attorney authorized via power of attorney (carta poder).'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with an apostilled or legalized foreign birth certificate (with an official Spanish translation authenticated by the SRECI where submitted in Honduras) and a certified Honduran birth certificate (certificación de acta de nacimiento) proving your parent\u2019s por nacimiento status?',
+                dependsIf: 'no',
+                note: 'Supporting files require an apostilled or legalized foreign birth certificate, an official Spanish translation authenticated by the Secretaría de Relaciones Exteriores y Cooperación Internacional (SRECI) whenever submitted in Honduras, a certified Honduran birth certificate proving the parent\u2019s por nacimiento status, valid Honduran DNI or passport copies for the Honduran parent, a passport copy for the foreign parent, and a formal petition addressed to the RNP Commissioners (with carta poder if represented at 21 or older).'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'hungary',
         name: 'Hungary',
         guide: 'hungary.html',
@@ -723,6 +1454,57 @@
                 note: 'Both tracks rest on historical church or civil birth, marriage, and death records for each generation, archival registry extracts showing the ancestor\u2019s Hungarian status, official translations into Hungarian, and clean criminal record standing. Records for ancestors from pre-1920 Kingdom of Hungary territories are often stored in archives in present-day Slovakia, Romania, Serbia, Ukraine, or Croatia, and incomplete vital records or mismatched spellings stall verification of the ancestral link.'
               }
             ]
+          }
+        ]
+      },
+      {
+        id: 'india',
+        name: 'India',
+        guide: 'india.html',
+        routes: [
+          {
+            id: 'oci',
+            name: 'Overseas Citizen of India (OCI) registration — a status, not citizenship',
+            source: 'India guide, "Overseas Citizen of India (OCI) status under Section 7A"',
+            summary: 'Registration as an Overseas Citizen of India (OCI) cardholder under Section 7A of the Citizenship Act, 1955 — a lifelong multiple-entry visa status, not Indian citizenship. India strictly prohibits dual citizenship, and no citizenship-by-descent, marriage, residency, or investment track appears in the guide.',
+            openWhy: 'Despite its title, OCI is a lifelong multiple-entry visa status rather than Indian citizenship: under Section 7B, an OCI cardholder remains a foreign citizen rather than an Indian national, with broad parity with Non-Resident Indians (NRIs) in economic, financial, and educational fields, but no right to vote, no eligibility for Indian constitutional or government offices, and an express bar on purchasing agricultural land, plantation properties, or farmhouses in India. India strictly prohibits dual citizenship under Article 9 of the Constitution and Section 9 of the Citizenship Act, so acquiring foreign nationality terminates Indian citizenship. OCI registration is administered by the Ministry of Home Affairs (MHA) through Indian diplomatic missions and the official OCI Services portal.',
+            questions: [
+              {
+                id: 'cat-former-citizen',
+                text: 'Were you a citizen of India on or after January 26, 1950, eligible to become a citizen of India on January 26, 1950, or did you belong to a territory that became part of India after August 15, 1947?',
+                anyOf: 'category',
+                note: 'The first Section 7A category covers former Indian citizens and the 1950-baseline origin class. Former Indian citizens who naturalized abroad without formally surrendering their old Indian passport also face compliance delays before OCI approval.'
+              },
+              {
+                id: 'cat-descendant',
+                text: 'Are you a child, grandchild, or great-grandchild of a person in that 1950-baseline class — or a minor child whose parents are Indian citizens (or where one parent is an Indian citizen)?',
+                anyOf: 'category',
+                note: 'Section 7A covers lineal descendants up to great-grandchildren, plus qualifying minor children. OCI status never transfers automatically by birth: every eligible child, grandchild, or great-grandchild must submit an individual Section 7A application with complete generational proof.'
+              },
+              {
+                id: 'cat-spouse',
+                text: 'Are you the foreign-origin spouse of an Indian citizen or of an OCI cardholder, whose marriage has been legally registered and has subsisted continuously for at least two years immediately before the application?',
+                anyOf: 'category',
+                note: 'Section 7A(1)(d) mandates that a foreign spouse\u2019s marriage be legally registered and have subsisted continuously for at least two full years prior to filing; recent marriages do not qualify, and dissolution triggers cancellation risk under Section 7D.'
+              },
+              {
+                id: 'pakistan-bangladesh-exclusion',
+                text: 'Are you, or have you ever been, a citizen of Pakistan or Bangladesh?',
+                failIf: 'yes',
+                note: 'Section 7A contains a strict statutory exclusion: no person who is or has ever been a citizen of Pakistan or Bangladesh (nor categories excluded by statute through those countries) is eligible for OCI registration.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with a current foreign passport and the category evidence — a prior Indian passport with a surrender or renunciation certificate (for former citizens), civil birth records linking each generation cleanly back to the qualifying Indian ancestor (for descendants), or a legally registered marriage certificate proving at least two continuous years of subsisting marriage (for spouses)?',
+                dependsIf: 'no',
+                note: 'OCI applications rest on current foreign passports, documentary evidence of former Indian citizenship, civil birth records linking each generation for descendant claims, registered marriage certificates for spouse filings, and legacy PIO booklets where converting an old PIO card — legacy PIO booklets issued prior to the January 2015 merger are no longer valid for international travel and must be replaced with an OCI card.'
+              }
+            ],
+            anyGroups: {
+              category: {
+                note: 'Section 7A registration requires fitting at least one category: a former Indian citizen or 1950-baseline origin; a child, grandchild, or great-grandchild of such a person (or a qualifying minor child of Indian citizens); or a foreign-origin spouse of an Indian citizen or OCI cardholder with a registered marriage subsisting continuously for at least two years. Without one of those, the guide identifies no OCI route — and no Indian citizenship route at all.'
+              }
+            }
           }
         ]
       },
@@ -967,6 +1749,199 @@
         ]
       },
       {
+        id: 'kosovo',
+        name: 'Kosovo',
+        guide: 'kosovo.html',
+        routes: [
+          {
+            id: 'article-6',
+            name: 'Registration by parentage (Article 6)',
+            source: 'Kosovo guide, "Descent: Article 6 birth registration and Article 15 diaspora naturalization"',
+            summary: 'Birth registration under Article 6 of Law No. 10/L-023 for children born to at least one Kosovo citizen parent — standard registration applies under age 18 (extended to 23 only where the child would otherwise be stateless), with written consent of both parents where one parent is a foreign national.',
+            openWhy: 'Article 6 of Law No. 10/L-023 on Citizenship of the Republic of Kosovo (published May 6, 2026) covers children born to at least one Kosovo citizen parent, as well as children entitled to register where a parent held permanent resident status acquired by origin. Filings can be lodged through Kosovo diplomatic or consular missions abroad or directly with the Ministry of Internal Affairs and Civil Registration Agency in Kosovo, and Article 4 permits full multiple citizenship.',
+            questions: [
+              {
+                id: 'parent-kosovar',
+                text: 'Was at least one of your parents a citizen of Kosovo (or held permanent resident status in Kosovo acquired by origin) when you were born?',
+                failIf: 'no',
+                note: 'Parental acquisition under Article 6 covers children born to at least one Kosovo citizen parent (Article 6(1)) and children entitled to register where a parent held permanent resident status acquired by origin (Article 6(2)). Without such a parent, the guide\u2019s remaining descent ground is Article 15 diaspora naturalization or Article 31 — not Article 6 registration.'
+              },
+              {
+                id: 'under-18',
+                text: 'Are you under age 18 — or under 23 and would otherwise remain stateless?',
+                showIf: { q: 'parent-kosovar', is: 'yes' },
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Standard Article 6 registration applies while the person is still a child under age 18, with an extension to age 23 exclusively when the person would otherwise remain stateless. Birth-abroad registration under Article 6 closes at that ceiling; adults and descendants who were not registered by parentage during childhood may instead qualify for diaspora naturalization under Article 15 — a firm needs to check which ground fits.'
+              },
+              {
+                id: 'consents',
+                text: 'Where one parent is a foreign national, can both parents consent in writing — and, if you are aged 14 to 18, can you also give your own personal written consent?',
+                showIf: { q: 'parent-kosovar', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Where a child is born outside Kosovo to one Kosovar parent and one foreign parent, Article 6(3) enforces strict consent safeguards: both parents must consent in writing, and any child aged 14 to 18 must also provide personal written consent. A unilateral filing by one parent stalls. Article 6 registrations also require proof of the parent\u2019s Kosovo citizenship or origin-based permanent residence at the child\u2019s birth and the apostilled or legalized foreign birth certificate with translation.'
+              }
+            ]
+          },
+          {
+            id: 'article-15',
+            name: 'Diaspora naturalization (Article 15)',
+            source: 'Kosovo guide, "Descent: Article 6 birth registration and Article 15 diaspora naturalization"',
+            summary: 'Diaspora naturalization under Article 15 of Law No. 10/L-023 for Kosovo-born emigrants and their direct descendants living lawfully abroad, exempt from the standard Article 10 in-country permanent residence requirements — but requiring documented ongoing family or economic relations with Kosovo.',
+            openWhy: 'Article 15 of Law No. 10/L-023, read with the statutory definition of diaspora in Article 1(1.9), lets a person who maintains lawful domicile or residence outside Kosovo — and who proves either personal birth in Kosovo or direct descent from a person born in Kosovo, combined with ongoing family or economic relations with Kosovo — naturalize without the standard Article 10 in-country permanent residence requirements. Article 4 permits full multiple citizenship. Note the practical limit the guide flags: Kosovo is not diplomatically recognized by Serbia, Russia, China, and several additional states, including five European Union member states, and non-recognizing countries do not accept a Kosovo passport for border entry.',
+            questions: [
+              {
+                id: 'born-or-descendant',
+                text: 'Were you born in Kosovo, or are you a direct descendant of a person born in Kosovo?',
+                failIf: 'no',
+                note: 'The Article 1(1.9) diaspora definition requires proof of either personal birth in Kosovo or direct descent from a person born in Kosovo. Without one of those, the guide identifies no diaspora route.'
+              },
+              {
+                id: 'lawful-abroad-and-ties',
+                text: 'Do you maintain lawful domicile or residence outside Kosovo, and can you document ongoing family or economic relations with Kosovo?',
+                failIf: 'no',
+                note: 'Article 1(1.9) and Article 15 require more than an ancestor\u2019s Kosovo birth certificate: diaspora applicants must substantiate lawful domicile abroad together with verifiable ongoing family or economic ties with Kosovo, alongside clean background clearances. Applying without documenting active family or economic relations is one of the guide\u2019s named failure modes.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with civil-registry proof of birth in Kosovo for you or your direct ancestor, an unbroken lineage chain, evidence of your lawful residence abroad, and clean criminal background clearances?',
+                dependsIf: 'no',
+                note: 'Article 15 diaspora petitions require civil-registry proof of birth in Kosovo for the applicant or direct ancestor, an unbroken lineage chain, evidence of lawful residence abroad, documentary proof of active family or economic links with Kosovo, and clean criminal background clearances.'
+              }
+            ]
+          },
+          {
+            id: 'article-31',
+            name: 'Former SFRY permanent residents and descendants (Article 31)',
+            source: 'Kosovo guide, "Descent: Article 6 birth registration and Article 15 diaspora naturalization"',
+            summary: 'The dedicated statutory ground under Article 31 of Law No. 10/L-023 for individuals who held permanent residence in Kosovo as former SFRY citizens on January 1, 1998, along with their direct descendants.',
+            openWhy: 'Law No. 10/L-023 preserves a dedicated statutory ground under Article 31 for individuals who held permanent residence in Kosovo as former Socialist Federal Republic of Yugoslavia (SFRY) citizens on January 1, 1998, along with their direct descendants. Applicants can file through Kosovo diplomatic or consular missions abroad or directly with the Ministry of Internal Affairs and Civil Registration Agency in Kosovo, and Article 4 permits full multiple citizenship.',
+            questions: [
+              {
+                id: 'sfrj-1998-resident',
+                text: 'Did you — or your direct ancestor — hold permanent residence in Kosovo as a citizen of the former SFRY on January 1, 1998?',
+                failIf: 'no',
+                note: 'Article 31 is a dedicated ground for individuals who held permanent residence in Kosovo as former SFRY citizens on January 1, 1998 and their direct descendants. Without that 1998 permanent-residence anchor, the guide\u2019s descent grounds are Article 6 registration and Article 15 diaspora naturalization instead.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the 1998 permanent residence and, for a descendant claim, the unbroken direct line from that resident, with verifiable civil records?',
+                dependsIf: 'no',
+                note: 'Across all of the guide\u2019s descent categories, documentary preparation centers on verifiable civil records proving the qualifying status and each generational link; which historical records survive for a 1998 residence claim is a fact a firm needs to check.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'kyrgyzstan',
+        name: 'Kyrgyzstan',
+        guide: 'kyrgyzstan.html',
+        routes: [
+          {
+            id: 'parental',
+            name: 'Parental citizenship and simplified naturalization (Articles 12 and 14(1))',
+            source: 'Kyrgyzstan guide, "Descent: kairylman ethnic repatriation and parental nationality"',
+            summary: 'Kyrgyz citizenship at birth under Article 12 of Law No. 70 for a child born to Kyrgyz citizen parents or a sole Kyrgyz citizen parent, regardless of birthplace — and simplified naturalization under Article 14(1) for adult foreign nationals with at least one Kyrgyz citizen parent, with the residence period reduced to one year.',
+            openWhy: 'Under Article 12 of Law No. 70 of May 21, 2007, a child born to Kyrgyz citizen parents or a sole Kyrgyz citizen parent acquires Kyrgyz citizenship at birth regardless of birthplace or another nationality, except when the child holds citizenship of a state bordering Kyrgyzstan. Adult foreign nationals aged 18 or older who have at least one Kyrgyz citizen parent qualify for simplified naturalization under Article 14(1), which lowers the residence period to one year.',
+            questions: [
+              {
+                id: 'parent-kyrgyz',
+                text: 'Do you have at least one parent who is a Kyrgyz citizen?',
+                failIf: 'no',
+                note: 'Direct parental descent is governed by Articles 12 and 14(1) of Law No. 70 and runs through a Kyrgyz citizen parent. Without one, the guide\u2019s remaining descent track is ethnic-Kyrgyz repatriation under Article 14(2), which turns on documented ethnic Kyrgyz origin rather than a citizen parent.'
+              },
+              {
+                id: 'border-state-bar',
+                text: 'Do you hold citizenship of a state bordering Kyrgyzstan — Kazakhstan, Uzbekistan, Tajikistan, or China?',
+                failIf: 'yes',
+                note: 'Under Articles 22(2)(1) and 26(2) of Law No. 70, dual citizenship with bordering states (Kazakhstan, Uzbekistan, Tajikistan, and China) is prohibited and triggers automatic loss of Kyrgyz nationality, and Article 12\u2019s at-birth acquisition does not apply when the child holds citizenship of a bordering state. Non-border citizens may hold dual nationality in practice, though Article 6(1) treats dual nationals solely as Kyrgyz citizens inside Kyrgyzstan.'
+              },
+              {
+                id: 'adult-one-year-residence',
+                text: 'If you are an adult (18 or older) relying on Article 14(1) rather than citizenship at birth under Article 12, can you complete the reduced one-year residence period in Kyrgyzstan with residence registration?',
+                dependsIf: 'no',
+                note: 'Article 14(1) simplified naturalization for adult children of Kyrgyz citizens lowers the residence period to one year and requires proof of the parent\u2019s Kyrgyz citizenship, birth and identity records, and residence registration.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with proof of your parent\u2019s Kyrgyz citizenship and your own birth and identity records?',
+                dependsIf: 'no',
+                note: 'Article 14(1) requires proof of the parent\u2019s Kyrgyz citizenship, birth and identity records, and residence registration.'
+              }
+            ]
+          },
+          {
+            id: 'kairylman',
+            name: 'Ethnic-Kyrgyz repatriation (kairylman, Article 14(2))',
+            source: 'Kyrgyzstan guide, "Descent: kairylman ethnic repatriation and parental nationality"',
+            summary: 'Simplified admission to citizenship under Article 14(2) of Law No. 70 for foreign citizens and stateless persons of documented ethnic Kyrgyz origin, via temporary kairylman returnee status under Law No. 175 — zero prior residence requirement and exemption from state and consular fees, with strict documentary proof of ethnicity and border-state dual-citizenship bars.',
+            openWhy: 'For foreign citizens and stateless persons of ethnic Kyrgyz origin, Law No. 175 of November 26, 2007 establishes temporary kairylman returnee status (evidenced by an udostoverenie kairylmana, or kairylman certificate), which provides legal identity, social guarantees, and grounds for residence registration in Kyrgyzstan. Holding documented ethnic Kyrgyz status then opens simplified admission to citizenship under Article 14(2) of Law No. 70 with zero prior residence requirement and full exemption from state and consular fees. No fixed numerical generation ceiling appears in the statute, provided the documentary civil chain confirms ethnic Kyrgyz origin.',
+            questions: [
+              {
+                id: 'ethnicity-documented',
+                text: 'Can you prove ethnic Kyrgyz origin with civil-registry records — your own, your parents\u2019, or close relatives\u2019 birth, marriage, or civil extracts — that explicitly record ethnic Kyrgyz nationality?',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Proof of ethnic Kyrgyz nationality is strictly documentary under Presidential Decree No. 174 and related regulations: carrying a Kyrgyz surname or speaking Kyrgyz is insufficient on its own, and a family name or spoken Kyrgyz cannot substitute for civil-registry records stating ethnicity. Which records exist in your family\u2019s case is a fact a firm needs to check.'
+              },
+              {
+                id: 'kairylman-certificate',
+                text: 'Can you obtain the temporary kairylman certificate under Law No. 175 (issued independently from age 18; children under 18 are inscribed in a parent\u2019s certificate) as your identity document and ground for residence registration in Kyrgyzstan?',
+                dependsIf: 'no',
+                note: 'Ethnic Kyrgyz resettling to Kyrgyzstan need the temporary kairylman certificate as their primary identity document and legal ground for residence registration; attempting to bypass kairylman status when filing domestically stalls administrative processing.'
+              },
+              {
+                id: 'border-state-bar',
+                text: 'Do you hold citizenship of a state bordering Kyrgyzstan — Kazakhstan, Uzbekistan, Tajikistan, or China?',
+                failIf: 'yes',
+                note: 'Citizens of the four bordering states are barred from dual citizenship under Article 22(2) and lose Kyrgyz nationality under Article 26(2) if they acquire border-state nationality. Non-border applicants face a different wrinkle instead: Article 14(2) stipulates that ethnic Kyrgyz are admitted without prior formal exit from foreign citizenship on the basis of a written application indicating renunciation of the other state\u2019s citizenship. Although that Kyrgyz written-application wording does not by itself terminate US citizenship under US law, applicants should understand both that statutory text and Article 6(1), under which Kyrgyz authorities recognize only Kyrgyz citizenship within the country.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the filing with the civil-registry ethnicity records, a valid foreign passport with notarized translation, the kairylman certificate, and notarized written consent for any minor aged 14 to 18 included in the filing?',
+                dependsIf: 'no',
+                note: 'Applicants submit civil-registry records explicitly recording ethnic Kyrgyz nationality, a valid foreign passport with notarized translation, the kairylman certificate, and notarized written consent for any minor aged 14 to 18 included in the citizenship filing.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'latvia',
+        name: 'Latvia',
+        guide: 'latvia.html',
+        routes: [
+          {
+            id: 'exile-descent',
+            name: 'Exile-descendant registration (pre-1940 citizens)',
+            source: 'Latvia guide, "Citizenship by descent and pre-1940 exile registration"',
+            summary: 'Registration as a Latvian exile or descendant of a Latvian exile under the Citizenship Law, for lineages tied to citizens of the Republic of Latvia on June 17, 1940 who fled, were deported, or could not return between June 17, 1940 and May 4, 1990 — no residence in Latvia, no language or constitutional exams, and unrestricted dual citizenship for this category.',
+            openWhy: 'Under the Latvian Citizenship Law administered by the Office of Citizenship and Migration Affairs (PMLP), descendants of qualifying exiles may register Latvian citizenship without residing in Latvia and without taking the Latvian language or constitutional examinations. Uniquely within Latvian law, applicants who prove exile-descendant status are allowed to keep dual citizenship with any country, even if that country is not on Latvia\u2019s general permitted list (EU, EFTA, and NATO member states plus Australia, Brazil, and New Zealand).',
+            questions: [
+              {
+                id: 'citizen-1940',
+                text: 'Did your ancestor hold citizenship of the independent Republic of Latvia on June 17, 1940?',
+                failIf: 'no',
+                note: 'Exile registration turns on proving the ancestor held citizenship of the Republic of Latvia on June 17, 1940, the date of Soviet occupation. Families whose ancestors emigrated in the late 1800s or early 1900s before the Republic of Latvia existed do not satisfy the exile test.'
+              },
+              {
+                id: 'flight-deportation',
+                text: 'Did that ancestor flee the Soviet or German occupation regimes, get deported, or become unable to return to Latvia between June 17, 1940 and May 4, 1990?',
+                failIf: 'no',
+                note: 'The exile provision requires both elements: citizenship on June 17, 1940 and departure or deportation due to occupation between June 17, 1940 and May 4, 1990. Ancestors who left voluntarily after independence was restored in 1990 do not satisfy the exile test.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with Latvian State Historical Archives records confirming pre-June 17, 1940 citizenship (such as interwar passports, census sheets, or house-register entries), historical documentation showing flight, deportation, or displacement during the occupation era, and legalized birth and marriage records for every generation with certified Latvian translations?',
+                dependsIf: 'no',
+                note: 'PMLP requires archival records from the Latvian State Historical Archives confirming pre-June 17, 1940 citizenship, historical documentation showing flight, deportation, or displacement during the occupation era (such as displaced-persons camp records or immigration files), legalized birth and marriage records for every generation, and certified Latvian translations. A distinct registration avenue exists for ethnic Latvians and Livs whose ancestors lived in Latvia in 1881 or later, but that route carries its own language and dual-citizenship conditions and does not confer the unrestricted dual-citizenship exception attached to occupation-era exile lineages.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'lithuania',
         name: 'Lithuania',
         guide: 'lithuania.html',
@@ -1064,6 +2039,47 @@
         ]
       },
       {
+        id: 'malta',
+        name: 'Malta',
+        guide: 'malta.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent and registration (Article 5(3))',
+            source: 'Malta guide, "Citizenship by descent and registration"',
+            summary: 'Maltese citizenship by descent under the Maltese Citizenship Act (Chapter 188): direct descent for children born abroad to a parent born in Malta, and registration under Article 5(3) for later generations who prove two consecutive Malta-born generations, with living intervening parents required to register by August 1, 2028 to keep the chain alive.',
+            openWhy: 'Under the Maltese Citizenship Act (Chapter 188), administered by Aġenzija Komunità Malta, children born outside Malta to a parent born in Malta qualify for Maltese citizenship under direct descent rules, and second and subsequent generations born abroad may register under Article 5(3) on a two-generation Maltese-birth foundation — no residency in Malta and no Maltese language exam are required, and Malta permits dual citizenship. Malta has no investment citizenship route: on April 29, 2025, the Court of Justice of the European Union struck down Malta\u2019s investor-citizenship scheme in Case C-181/23, and no successor investor or merit-citizenship route is offered.',
+            questions: [
+              {
+                id: 'parent-born-in-malta',
+                text: 'Were you born outside Malta to a parent who was born in Malta?',
+                note: 'Children born outside Malta to a parent born in Malta qualify for Maltese citizenship under direct descent rules. Later generations born abroad rely on Article 5(3) registration instead.'
+              },
+              {
+                id: 'two-generation-foundation',
+                text: 'Do you descend in the direct line from an ascendant born in Malta whose own parent was also born in Malta (for example, a grandparent born in Malta whose father or mother was also born in Malta)?',
+                showIf: { q: 'parent-born-in-malta', is: 'no' },
+                failIf: 'no',
+                note: 'Article 5(3) requires a strict two-generation Maltese-birth foundation: an ascendant born in Malta of a parent who was also born in Malta. Showing only a single Malta-born grandparent whose own parents were born outside Malta fails the statutory test.'
+              },
+              {
+                id: 'living-parent-registration',
+                text: 'Where a parent in your direct line is living, has that parent registered as a Maltese citizen — or will they do so before August 1, 2028 — to keep the descent chain alive for you?',
+                showIf: { q: 'two-generation-foundation', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Intervening parental status is strictly policed: where a relevant parent in the direct line is alive, that parent must themselves register as a Maltese citizen to keep the descent chain alive for their children, and following Act XXI of 2025, August 1, 2028 serves as a hard deadline for living parents in the line to preserve continuity for younger generations. Failure of a living relevant parent to acquire Maltese citizenship before that deadline breaks the descent link for descendants.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with Public Registry Malta birth and marriage extracts confirming the Malta-born generations, apostilled foreign civil birth and marriage certificates connecting every intervening generation, and proof of any living parent\u2019s Maltese registration?',
+                dependsIf: 'no',
+                note: 'Documentary files turn on Public Registry Malta birth and marriage extracts confirming both consecutive Malta-born generations, apostilled foreign civil birth and marriage certificates connecting every intervening generation, proof of any living parent\u2019s Maltese registration, and identity documentation.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'mexico',
         name: 'Mexico',
         guide: 'mexico.html',
@@ -1134,6 +2150,150 @@
                 text: 'Can you produce the dossier records: valid INM resident cards, an apostilled and officially translated foreign birth certificate, and full passport copies?',
                 dependsIf: 'no',
                 note: 'Spousal naturalization dossiers rest on valid INM resident cards verifying the two-year stay, an apostilled and officially translated foreign birth certificate, full passport copies, the marriage documentation, sworn statements confirming marital cohabitation, and examination clearances.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'moldova',
+        name: 'Moldova',
+        guide: 'moldova.html',
+        routes: [
+          {
+            id: 'recognition',
+            name: 'Citizenship by recognition (Article 10, Law No. 253/2025)',
+            source: 'Moldova guide, "Citizenship by recognition and historical territorial lineage"',
+            summary: 'Recognition (recunoaștere) of Moldovan citizenship under Article 10 of Law No. 253/2025 for adults with a parent, grandparent, or great-grandparent born on the territory of the Republic of Moldova, or with pre-June 28, 1940 roots in Bessarabia, Northern Bukovina, the Hertsa region, or the Moldavian ASSR — now requiring Romanian language and Constitution evaluations and strictly in-person filing.',
+            openWhy: 'Article 10 of Law No. 253/2025 (in force December 24, 2025) structures recognition for adults aged 18 or older across three ancestral grounds: a parent, grandparent, or great-grandparent born on the territory of the Republic of Moldova (capped at the great-grandparent generation); birth and domicile, or descent from a person born and domiciled, before June 28, 1940 in Bessarabia, Northern Bukovina, the Hertsa region, or the Moldavian ASSR, with no fixed generational ceiling; and deportation or forced flight as a refugee from Moldovan territory beginning June 28, 1940, including descendants. No prior residency in Moldova is required, and Moldova permits dual and multiple nationality. Moldova\u2019s former Citizenship by Investment program was permanently repealed in 2020 and has no replacement under the 2025 statute.',
+            questions: [
+              {
+                id: 'adult',
+                text: 'Are you aged 18 or older?',
+                failIf: 'no',
+                note: 'Article 10 structures recognition (recunoaștere) for adults aged 18 or older lacking proof of Moldovan citizenship. The recognition grounds below are adult grounds; the guide states no parallel recognition track for minors.'
+              },
+              {
+                id: 'ground-modern',
+                text: 'Do you have at least one parent, grandparent, or great-grandparent born on the territory of the Republic of Moldova?',
+                anyOf: 'ground',
+                note: 'The modern territorial track covers foreign-born adults with at least one parent, grandparent, or great-grandparent born on the territory of the Republic of Moldova, capped strictly at the great-grandparent generation.'
+              },
+              {
+                id: 'ground-historical',
+                text: 'Were you born and domiciled, or do you descend from an ancestor born and domiciled, before June 28, 1940 in Bessarabia, Northern Bukovina, the Hertsa region, or the Moldavian ASSR?',
+                anyOf: 'ground',
+                note: 'This historical provision reaches deeper across regional borders and is formulated without a fixed generational ceiling: it covers people born and domiciled before June 28, 1940 in Bessarabia, Northern Bukovina, the Hertsa region, or the Moldavian ASSR, and their descendants.'
+              },
+              {
+                id: 'ground-deportee',
+                text: 'Were you, or was your ancestor, deported or forced to flee as a refugee from Moldovan territory beginning June 28, 1940?',
+                anyOf: 'ground',
+                note: 'A parallel clause encompasses individuals deported or forced to flee as refugees from Moldovan territory beginning June 28, 1940, along with their descendants.'
+              },
+              {
+                id: 'language-constitution',
+                text: 'Can you pass the official evaluations proving knowledge of the Romanian language and the provisions of the Constitution of the Republic of Moldova?',
+                dependsIf: 'no',
+                note: 'Articles 10 and 15 of Law No. 253/2025 ended Moldova\u2019s former exam-free recognition framework: adult recognition petitioners must now prove knowledge of the Romanian language and the Constitution. Statutory waivers are tightly restricted to severe or accentuated disabilities impeding learning, state-interest grants, and narrow statelessness-prevention cases.'
+              },
+              {
+                id: 'in-person',
+                text: 'Can you lodge the application personally — at a Public Services Agency (ASP) multifunctional center in Moldova or at a Moldovan embassy or consulate abroad — rather than through a lawyer or power of attorney?',
+                dependsIf: 'no',
+                note: 'Personal appearance is non-negotiable under Law No. 253/2025: ASP multifunctional centers inside Moldova and Moldovan embassies or consulates abroad reject all power-of-attorney or third-party agent filings. Hiring a proxy to file by power of attorney is one of the guide\u2019s named failure modes.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with unbroken civil status records (including fresh Romanian-language duplicates issued by Moldovan civil registries where Soviet-era certificates need authentication), detailed criminal background clearances from Moldova and every country of your citizenship or residence, and identity documents for every citizenship you currently hold?',
+                dependsIf: 'no',
+                note: 'Qualifying files rely on unbroken civil status records — frequently requiring fresh Romanian-language duplicates issued by Moldovan civil registries to authenticate Soviet-era certificates — detailed criminal background clearances from Moldova and every country of citizenship or residence for persons over age 14, and official language and Constitution certificates. Law No. 253/2025 obligates claimants to disclose and present identity documents for every citizenship currently held. Statutory examination lasts up to one year, extendable by up to six months.'
+              }
+            ],
+            anyGroups: {
+              ground: {
+                note: 'Article 10 recognition requires at least one of the three ancestral grounds: a parent, grandparent, or great-grandparent born on the territory of the Republic of Moldova; birth and domicile (or descent from a person born and domiciled) before June 28, 1940 in Bessarabia, Northern Bukovina, the Hertsa region, or the Moldavian ASSR; or deportation or forced flight as a refugee from Moldovan territory beginning June 28, 1940, including descendants. Without one of those grounds, the guide identifies no recognition route.'
+              }
+            }
+          }
+        ]
+      },
+      {
+        id: 'montenegro',
+        name: 'Montenegro',
+        guide: 'montenegro.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by origin and emigrant descendants',
+            source: 'Montenegro guide, "Citizenship by origin and emigrant descendants"',
+            summary: 'Citizenship by origin under the Montenegrin Citizenship Act for children of a Montenegrin parent, and facilitated admission for Montenegrin emigrants and their close descendants within defined statutory degrees of kinship — subject to Montenegro\u2019s strict dual-citizenship restrictions. Montenegro\u2019s economic citizenship scheme closed permanently on December 31, 2022.',
+            openWhy: 'Under the Montenegrin Citizenship Act, children born to at least one Montenegrin parent acquire citizenship by origin (ius sanguinis), subject to statutory civil registration requirements when born outside Montenegro. For diaspora families beyond immediate parental birth registration, the Act contains facilitated naturalisation provisions addressing Montenegrin emigrants and their close descendants within defined statutory degrees of kinship — facilitated admission rather than an automatic birthright entitlement, requiring documented ancestral ties to Montenegro and clean criminal standing.',
+            questions: [
+              {
+                id: 'parent-montenegrin',
+                text: 'Was at least one of your parents a Montenegrin citizen?',
+                note: 'Children born to at least one Montenegrin parent acquire citizenship by origin, subject to statutory civil registration requirements when born outside Montenegro. Where a child acquires dual citizenship automatically at birth through mixed-nationality parents, that by-birth status does not trigger automatic loss under Montenegrin law.'
+              },
+              {
+                id: 'emigrant-ancestor',
+                text: 'Do you have a Montenegrin emigrant ancestor, and are you within the defined statutory degrees of kinship for the Act\u2019s facilitated admission of emigrants\u2019 descendants?',
+                showIf: { q: 'parent-montenegrin', is: 'no' },
+                failIf: 'no',
+                note: 'Montenegro treats emigrant-descendant claims as facilitated naturalisation subject to kinship limits, documentary verification in Montenegrin municipal books, and dual-nationality scrutiny rather than an unlimited automatic descent confirmation. Without a Montenegrin parent or a qualifying emigrant line, the guide identifies no descent route — and no investment route exists, since the economic citizenship program closed permanently on December 31, 2022.'
+              },
+              {
+                id: 'dual-position',
+                text: 'Do you hold another citizenship that you intend to keep?',
+                note: 'Montenegro generally prohibits dual citizenship outside narrow exceptions or ratified bilateral treaties: under Article 8, ordinary naturalisation applicants must formally renounce their prior foreign citizenship, and under Article 24, an adult Montenegrin citizen who voluntarily acquires another nationality risks losing Montenegrin citizenship by operation of law absent an applicable bilateral agreement or statutory exception. Dual-citizenship analysis must be done carefully before filing.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with Montenegrin civil registry birth and citizenship extracts confirming your parent\u2019s or emigrant ancestor\u2019s status, apostilled foreign civil birth and marriage certificates tracing every link without gaps, official translations, and criminal background clearances?',
+                dependsIf: 'no',
+                note: 'Descent dossiers center on Montenegrin civil registry birth and citizenship extracts confirming the parent\u2019s or emigrant ancestor\u2019s status, apostilled foreign civil birth and marriage certificates tracing every link without gaps, official translations, criminal background clearances, and identity records.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'morocco',
+        name: 'Morocco',
+        guide: 'morocco.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by origin through filiation (Article 6)',
+            source: 'Morocco guide, "Nationality by Origin Through Filiation (Code Article 6)"',
+            summary: 'Moroccan nationality by origin under Article 6 of the Nationality Code for any child born in Morocco or abroad to a Moroccan father or Moroccan mother — with maternal equality retroactive under Law 62-06, though maternal-line claimants born before April 2, 2007 generally need a formal Certificat de nationalité marocaine before consular birth transcription.',
+            openWhy: 'Article 6 of the Moroccan Nationality Code (Dahir n° 1-58-250, reformed by Law n° 62-06 effective April 2, 2007) grants Moroccan nationality by origin (nationalité d\u2019origine par filiation) to any child of a Moroccan father or a Moroccan mother, irrespective of place of birth, and Law 62-06 equalized maternal and paternal transmission with retroactive force for children born before its entry into force. Morocco permits dual citizenship: under Article 19(1°), acquiring a foreign nationality voluntarily abroad does not trigger automatic loss of Moroccan citizenship. Morocco offers no citizenship-by-investment program.',
+            questions: [
+              {
+                id: 'parent-moroccan',
+                text: 'Was at least one of your parents a Moroccan national?',
+                failIf: 'no',
+                note: 'Transmission attaches at the parent generation: Article 6 confers nationality on the child of a Moroccan father or mother. A grandchild born abroad cannot assert a standalone claim directly from a Moroccan grandparent\u2019s archives unless the intervening parent is or was Moroccan and the parental lineage is legally documented through civil records.'
+              },
+              {
+                id: 'chain-documented',
+                text: 'If your Moroccan connection runs through a grandparent, is the intervening parent\u2019s Moroccan nationality legally proved and documented in civil records? (Answer Yes if your parent is directly the Moroccan national.)',
+                showIf: { q: 'parent-moroccan', is: 'yes' },
+                dependsIf: 'no',
+                note: 'Grandchildren cannot bypass an undocumented generation: the intervening parent\u2019s Moroccan nationality must be legally proved and documented first.'
+              },
+              {
+                id: 'pre-2007-maternal',
+                text: 'Is your claim through a Moroccan mother, and were you born before April 2, 2007?',
+                showIf: { q: 'parent-moroccan', is: 'yes' },
+                dependsIf: 'yes',
+                note: 'Although Law n° 62-06 operates retroactively, applicants born before April 2, 2007 claiming through a Moroccan mother generally cannot complete direct consular birth transcription right away: they typically must first secure a formal Certificat de nationalité marocaine through a Moroccan consulate or a Moroccan Court of First Instance before civil-status transcription proceeds. Children born after April 2, 2007 to a Moroccan parent can ordinarily initiate birth transcription directly through a Moroccan consulate.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with a full-copy foreign birth certificate (apostilled or legalized and rendered into Arabic by a sworn translator where required), a full-copy Moroccan birth certificate and Moroccan national identity card (CNIE) of your Moroccan parent, and your parents\u2019 marriage certificate or formal legal filiation documentation?',
+                dependsIf: 'no',
+                note: 'Documentary files center on the applicant\u2019s full-copy foreign birth certificate, the Moroccan parent\u2019s full-copy Moroccan birth certificate and CNIE, and the parents\u2019 marriage certificate (acte de mariage) or formal legal filiation documentation. Consular transcription and court nationality certificates depend closely on legally recognized filiation records, alongside apostilled, sworn Arabic translations of foreign civil extracts; omitting recognized marriage or legal filiation proof is one of the guide\u2019s named failure modes.'
               }
             ]
           }
@@ -1247,6 +2407,74 @@
         ]
       },
       {
+        id: 'nicaragua',
+        name: 'Nicaragua',
+        guide: 'nicaragua.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by descent (Article 16(2)) — read the Ley No. 1268 warning first',
+            source: 'Nicaragua guide, "Citizenship by descent under Ley No. 1268 constraints"',
+            summary: 'Nicaraguan nationality by descent (ius sanguinis) under Article 16(2) of the Constitution for children of a Nicaraguan father or mother — but since January 16, 2026, Ley No. 1268 provides that Nicaraguan nationality is lost upon acquiring another citizenship, and enforcement and retroactivity for dual nationals remain unsettled, making any descent filing legally sensitive.',
+            openWhy: 'Nicaragua\u2019s Constitution historically recognizes nationality by descent (ius sanguinis, under Article 16(2)) for children of a Nicaraguan father or mother, and parental lineage continues to define Nicaraguan birthright descent rather than multi-generational ancestry. The controlling warning: effective January 16, 2026, Ley No. 1268 (La Gaceta No. 9) amended Article 25 to read \u201cLa nacionalidad nicaragüense se perderá al momento de adquirir otra nacionalidad\u201d — Nicaraguan nationality is lost upon acquiring another nationality — and amended Article 23 so naturalization in Nicaragua requires renouncing prior nationality, except for Central Americans by origin residing in Nicaragua. Nobody should file or formalize Nicaraguan nationality without prior specialized legal counsel assessing how Ley No. 1268 applies to their circumstances.',
+            questions: [
+              {
+                id: 'parent-nicaraguan',
+                text: 'Was at least one of your parents a Nicaraguan national?',
+                failIf: 'no',
+                note: 'In statutory text, parental lineage defines Nicaraguan birthright descent under Article 16(2) rather than multi-generational ancestry: the guide states no grandparent route. Without a Nicaraguan parent, the guide identifies no descent route.'
+              },
+              {
+                id: 'other-citizenship',
+                text: 'Do you hold US citizenship or any other foreign citizenship alongside the Nicaraguan nationality you would assert or register?',
+                dependsIf: 'yes',
+                note: 'Since January 16, 2026, Constitution Article 25 provides that Nicaraguan nationality is lost upon acquiring another citizenship. Although legislative leaders stated the amendment was not intended to operate retroactively, actual enforcement and retroactivity for US-born dual nationals and existing dual citizens remain strictly unsettled; per U.S. Embassy in Nicaragua guidance, Nicaragua lacks authority to revoke US citizenship, yet can strip or decline to recognize Nicaraguan nationality. Asserting or registering Nicaraguan nationality as a dual national carries unresolved legal exposure.'
+              },
+              {
+                id: 'legal-counsel',
+                text: 'Have you obtained independent specialized legal advice on how Ley No. 1268 applies to your circumstances before filing or formalizing any Nicaraguan nationality registration?',
+                dependsIf: 'no',
+                note: 'The guide\u2019s controlling warning is that nobody should file or formalize Nicaraguan nationality without prior specialized legal counsel assessing how Ley No. 1268 applies to their circumstances. Separately, pre-2026 guides promising dual-citizenship naturalization in Nicaragua are legally obsolete: reformed Article 23 requires renouncing prior nationality on naturalization, with Central Americans by origin residing in Nicaragua as the sole exception.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'north-macedonia',
+        name: 'North Macedonia',
+        guide: 'north-macedonia.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by origin and Article 8 emigrant descendants',
+            source: 'North Macedonia guide, "Citizenship by origin and Article 8 emigrant descendants"',
+            summary: 'North Macedonian citizenship by origin from a citizen parent under the Law on Citizenship, and facilitated naturalisation under Article 8 for emigrants from North Macedonia and their first-degree descendants (the emigrant\u2019s own children) — exempt from the residence period, the Macedonian language test, and releasing foreign nationality.',
+            openWhy: 'Under the Law on Citizenship of the Republic of North Macedonia, a child acquires citizenship by origin when both parents are North Macedonian citizens at birth, or under defined statutory rules when one parent is a citizen and the child is born in North Macedonia or timely registered from abroad before statutory age limits expire. Separately, Article 8 establishes a facilitated naturalisation track for an emigrant from North Macedonia together with their direct descendants strictly up to the first degree: Article 8 applicants are excused from the multi-year continuous residence period inside North Macedonia, from the Macedonian language examination, and from giving up their existing foreign citizenship.',
+            questions: [
+              {
+                id: 'parent-citizen',
+                text: 'Was at least one of your parents a citizen of North Macedonia when you were born?',
+                note: 'A child acquires North Macedonian citizenship by origin when both parents are North Macedonian citizens at birth, or under defined statutory rules when one parent is a citizen and the child is born in North Macedonia or timely registered from abroad before statutory age limits expire. Historical border shifts across the Ottoman, Kingdom of Yugoslavia, and SFRY eras mean a birth record from territory inside modern North Macedonia does not automatically prove North Macedonian republican citizenship; official citizenship registry entries or archival emigration records are essential.'
+              },
+              {
+                id: 'emigrant-child',
+                text: 'Are you an emigrant from North Macedonia, or the child (first-degree descendant) of an emigrant from North Macedonia?',
+                showIf: { q: 'parent-citizen', is: 'no' },
+                failIf: 'no',
+                note: 'Article 8 limits facilitated emigrant-descendant naturalisation strictly to the first degree (children of an emigrant). Grandchildren and great-grandchildren cannot invoke Article 8 directly unless an intervening citizenship line was legally maintained and documented; a grandchild whose parent never held or registered North Macedonian citizenship faces a break in eligibility. Outside origin and Article 8, the guide identifies only standard residence naturalisation.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with domestic civil registry birth and citizenship extracts proving the parent\u2019s or emigrant\u2019s historical status and emigration from North Macedonia, apostilled foreign civil birth and marriage certificates linking you directly to the parent or emigrant, certified Macedonian translations, and clean criminal record clearances?',
+                dependsIf: 'no',
+                note: 'Evidentiary files submitted through the Ministry of Internal Affairs or consulates turn on domestic civil registry birth and citizenship extracts proving the parent\u2019s historical status and emigration from North Macedonia, apostilled foreign civil birth and marriage certificates linking the child directly to the emigrant, certified Macedonian translations, clean criminal record clearances, and identity documents.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'norway',
         name: 'Norway',
         guide: 'norway.html',
@@ -1321,6 +2549,139 @@
                 showIf: { q: 'parent-held-at-birth', is: 'yes' },
                 dependsIf: 'no',
                 note: 'Norwegian verification records rely on National Population Register entries or historical Norwegian passport records establishing the parent\u2019s status at birth, the applicant\u2019s full birth certificate, and the parents\u2019 marriage certificate for any pre-September 1, 2006 paternal claim. Retention petitions center on travel logs, residence records, and family documentation.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'panama',
+        name: 'Panama',
+        guide: 'panama.html',
+        routes: [
+          {
+            id: 'residency',
+            name: 'Residency tracks (Qualified Investor, Friendly Nations, Pensionado, Reforestation)',
+            source: 'Panama guide, "Panama statutory residency programs"',
+            summary: 'Panamanian residency only — Panama sells residency, never a direct passport, and maintains no citizenship-by-investment scheme. Four statutory tracks under Decree-Law No. 3 of 2008: Qualified Investor permanent residence (overhauled by Executive Decree No. 17 of September 8, 2026), Friendly Nations, Pensionado, and Reforestation Investor.',
+            openWhy: 'Foreign nationals relocating to Panama select among statutory residence visas administered by the Servicio Nacional de Migración and MICI under Decree-Law No. 3 of 2008. Holding Panamanian residency does not alter prior nationality: residence-based naturalization sits strictly outside these visas, under Title II, Article 10 of the Constitution, and only after five consecutive years of permanent residence (or three years with a Panamanian spouse or child), subject to Spanish language and civics, history, and geography exams plus an express constitutional declaration renouncing prior nationality under Article 10(1).',
+            questions: [
+              {
+                id: 'track-qualified-investor',
+                text: 'Can you make a Qualified Investor allocation with foreign-sourced capital and hold it for five years (with annual MICI compliance certifications): US$300,000 in new, first-sale real estate bought directly from a developer; US$500,000 in resale real estate; US$500,000 in a five-year fixed-term deposit at a state-owned bank (or US$750,000 at a licensed private bank); or US$500,000 in Panama Stock Exchange securities via a licensed brokerage?',
+                anyOf: 'track',
+                note: 'The Qualified Investor Permanent Residence permit (Inversionista Calificado), governed by Executive Decree No. 17 of September 8, 2026, grants immediate permanent residence without a provisional phase using foreign-sourced capital, with a five-year holding mandate backed by annual MICI compliance certifications.'
+              },
+              {
+                id: 'track-friendly-nations',
+                text: 'Are you a national of one of the 51 designated Friendly Nations countries, and can you prove economic or professional ties through US$200,000 in Panamanian real estate, a US$200,000 three-year fixed-term deposit in a general-license bank, or a registered Panamanian employment contract paired with a work permit?',
+                anyOf: 'track',
+                note: 'The Friendly Nations Visa (Países Amigos, Executive Decree No. 416 of 2012 as amended, with the roster expanded to 51 countries by Decree No. 16 of 2026, adding Ecuador effective September 1, 2026) issues a two-year provisional permit first before conversion to permanent residence — it no longer awards instant permanent residency.'
+              },
+              {
+                id: 'track-pensionado',
+                text: 'Are you a retiree with a guaranteed lifetime pension of at least US$1,000 per month (B/.1,000.00) from a foreign government, international body, or private pension provider?',
+                anyOf: 'track',
+                note: 'The Pensionado program (Jubilado y Pensionado, Law 9 of 1987 and Migration Article 200) confers direct permanent residence on retirees demonstrating a guaranteed lifetime pension of at least US$1,000 per month from a foreign government, international body, or private pension provider.'
+              },
+              {
+                id: 'track-reforestation',
+                text: 'Can you invest in Ministry of Environment (MiAMBIENTE)-certified forestry plantations — B/.100,000 (US$100,000) for two-year provisional residence leading to permanent status, or B/.350,000 (US$350,000) for immediate permanent residence (plus B/.2,000 per dependant evidenced by a local bank reference)?',
+                anyOf: 'track',
+                note: 'The Reforestation Investor category (Inversionista Forestal, Executive Decree No. 199 of May 7, 2021) requires investment in MiAMBIENTE-certified forestry plantations at the stated tiers.'
+              },
+              {
+                id: 'qi-property-tier',
+                text: 'If you are using real estate for the Qualified Investor permit: is it either new, first-sale property bought directly from a developer (US$300,000 floor) or resale / secondary-market property of US$500,000 or more? (Answer Yes if you are using the bank-deposit or securities tier instead.)',
+                showIf: { q: 'track-qualified-investor', is: 'yes' },
+                failIf: 'no',
+                note: 'Under Executive Decree No. 17 of September 8, 2026, the US$300,000 real estate floor applies strictly to new, first-sale units bought directly from a developer. Buyers acquiring secondary-market or resale real estate must meet the US$500,000 minimum. Purchasing US$300,000 resale property for Qualified Investor status is one of the guide\u2019s named mistakes.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the filing with police clearance certificates, medical certificates, apostilled civil-status papers, and the track-specific proofs (MICI certifications, title deeds, bank CD receipts, certified pension letters, MiAMBIENTE certificates, or registered labor contracts)?',
+                dependsIf: 'no',
+                note: 'Standard filing documentation across Panamanian residence permits includes police clearance certificates, medical certificates, apostilled civil-status papers, and track-specific proofs. Treating Panamanian residency as citizenship is a named mistake: no Panamanian visa confers direct citizenship.'
+              }
+            ],
+            anyGroups: {
+              track: {
+                note: 'Panamanian residency requires qualifying under at least one statutory track: Qualified Investor, Friendly Nations, Pensionado, or Reforestation Investor. Without one of those, the guide identifies no residency route — and no track confers citizenship.'
+              }
+            }
+          }
+        ]
+      },
+      {
+        id: 'paraguay',
+        name: 'Paraguay',
+        guide: 'paraguay.html',
+        routes: [
+          {
+            id: 'descent-option',
+            name: 'Nationality by option for children of Paraguayans (Article 146(3))',
+            source: 'Paraguay guide, "Citizenship by Descent: Option of Nationality Requires Permanent Residence"',
+            summary: 'Natural Paraguayan nationality by option under Article 146(3) of the Constitution for children born abroad to a Paraguayan mother or father — available only after establishing permanent residence (radicación permanente) in Paraguay and declaring before a Paraguayan court; consulates abroad cannot complete the claim.',
+            openWhy: 'Constitution Article 146(3), implemented by Ley N° 582/95 and Ley N° 7052/2023, grants natural Paraguayan nationality to children born abroad to a Paraguayan mother or father strictly on condition that they establish permanent residence (radicación permanente) in Paraguay, after which adults aged 18 or older formalize natural nationality by judicial declaration before a Civil and Commercial Court of First Instance. Under Article 147 and Ley N° 7052, natural Paraguayans cannot be deprived of nationality and retain it after acquiring another citizenship; only express voluntary renunciation before the Supreme Court ends it.',
+            questions: [
+              {
+                id: 'parent-paraguayan',
+                text: 'Was at least one of your parents a Paraguayan citizen?',
+                failIf: 'no',
+                note: 'Article 146(3) runs from a Paraguayan mother or father to their foreign-born children. Without a Paraguayan parent, the guide identifies no descent route; other foreign residents follow the Ley N° 6984/2022 residency track or SUACE investor residency, neither of which is immediate citizenship.'
+              },
+              {
+                id: 'permanent-residence',
+                text: 'Have you established permanent residence (radicación permanente) in Paraguay?',
+                failIf: 'no',
+                note: 'Paraguay breaks from consular descent models: permanent residence inside Paraguay is mandatory before the option can be completed, and consulates abroad cannot complete this claim. Under Ley N° 6984/2022, general applicants first hold Temporary Residency (up to two years) before transitioning to Permanent Residency; SUACE investor residency (USD 70,000 minimum plus five direct formal jobs) bypasses the temporary stage for direct permanent residency, but it grants residency only, not immediate citizenship.'
+              },
+              {
+                id: 'judicial-declaration',
+                text: 'Are you aged 18 or older and able to formalize the nationality by judicial declaration before a Civil and Commercial Court of First Instance in Paraguay — or, if a declaration was filed for you as a minor by a legal representative, able to ratify it in court at 18?',
+                dependsIf: 'no',
+                note: 'Once permanently resident in Paraguay, adults aged 18 or older formalize natural nationality by judicial declaration before a Civil and Commercial Court of First Instance; declarations filed by a legal representative for minors under 18 remain valid until age 18 and must then be ratified in court.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with an apostilled or legalized foreign birth certificate translated into Spanish by a CSJ-registered Paraguayan public translator, your Paraguayan parent\u2019s Paraguayan birth certificate and ID, and proof of your permanent residence?',
+                dependsIf: 'no',
+                note: 'Required filings include an apostilled or legalized foreign birth certificate translated into Spanish by a CSJ-registered Paraguayan public translator, the Paraguayan parent\u2019s Paraguayan birth certificate and ID, and proof of permanent residence.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'peru',
+        name: 'Peru',
+        guide: 'peru.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by birth abroad (Article 52)',
+            source: 'Peru guide, "Peruvian nationality by birth abroad (registration)"',
+            summary: 'Peruvian nationality by birth under Article 52 of the Constitution, as amended by Law No. 30738 in March 2018, for people born abroad to a Peruvian mother or father by birth — registered at a Peruvian consulate or RENIEC at any age, within the third-generation lineage ceiling, with no residence in Peru required first.',
+            openWhy: 'Under amended Article 52 of the Constitution and Nationality Law No. 26574, individuals born outside Peru to a Peruvian mother or father by birth acquire Peruvian nationality by birth upon inscribing the foreign birth in the designated civil register. Since Law No. 30738 (March 14, 2018) deleted the former minor-age clause, adult children may register even after reaching age 18, and consular birth inscription imposes no minimum residence stay inside Peru; registration and the first certified copy are issued without fee through the Peruvian consulate holding jurisdiction.',
+            questions: [
+              {
+                id: 'parent-by-birth',
+                text: 'Was at least one of your parents Peruvian by birth?',
+                failIf: 'no',
+                note: 'The qualifying parent must be Peruvian by birth: children of naturalized Peruvian parents and minors adopted abroad follow distinct statutory tracks rather than ordinary parental birth inscription. Without a Peruvian-by-birth parent, the guide identifies no birthright registration route.'
+              },
+              {
+                id: 'third-generation',
+                text: 'Does your lineage stay within the third generation from a Peru-born citizen — that is, are you a child or grandchild in line from a Peru-born ancestor?',
+                showIf: { q: 'parent-by-birth', is: 'yes' },
+                failIf: 'no',
+                note: 'Peruvian consular guidance applies a third-generation lineage ceiling from a Peru-born citizen, and adult registration affidavits confirm that the lineage does not exceed the third generation. Claims beyond that boundary fall outside birthright consular inscription.'
+              },
+              {
+                id: 'records',
+                text: 'Can you complete the inscription — at a Peruvian consulate abroad, or through RENIEC if you now reside in Peru — with an original foreign birth certificate bearing an apostille or consular legalization (with Spanish translation where issued in another language) and proof of your parent\u2019s birthright nationality, such as a valid Peruvian DNI or Peruvian birth extract?',
+                dependsIf: 'no',
+                note: 'Parentage alone does not document Peruvian nationality: Article 52 ties nationality by birth abroad to being inscribed in the corresponding civil register, and an unregistered person cannot receive a Peruvian DNI or passport until consular or RENIEC birth inscription is completed. Registration dossiers also turn on a sworn declaration that the birth was not already inscribed elsewhere and, for adult applicants, a lineage affidavit confirming third-generation compliance.'
               }
             ]
           }
@@ -1598,6 +2959,184 @@
         ]
       },
       {
+        id: 'slovenia',
+        name: 'Slovenia',
+        guide: 'slovenia.html',
+        routes: [
+          {
+            id: 'origin',
+            name: 'Citizenship by origin (Articles 4 to 6 ZDRS)',
+            source: 'Slovenia guide, "Descent: parental origin, fourth-generation residence, and Article 13 ties"',
+            summary: 'Slovenian citizenship by origin under Articles 4 to 6 of the Citizenship Act (ZDRS) at the parent generation: automatic where both parents are Slovenian or the child is born in Slovenia, otherwise by parental registration before age 18 or the individual\u2019s own declaration between ages 18 and 36.',
+            openWhy: 'Citizenship by origin under Articles 4 to 6 ZDRS applies strictly at the parent generation. A child acquires Slovenian citizenship automatically at birth under Article 4 if both parents are Slovenian citizens, or if one parent is Slovenian and the child is born in Slovenia. When a child is born outside Slovenia to one Slovenian parent and one foreign parent, citizenship is acquired through parental registration before the child turns 18 under Article 5, or through the individual\u2019s own formal declaration between ages 18 and 36 under Article 6, provided citizenship was not previously terminated. Origin applicants are exempt from renouncing prior foreign nationality.',
+            questions: [
+              {
+                id: 'parent-slovenian',
+                text: 'Was at least one of your parents a Slovenian citizen when you were born?',
+                failIf: 'no',
+                note: 'Citizenship by origin under Articles 4 to 6 applies strictly at the parent generation. More distant descendants are addressed instead by Article 12 facilitated expatriate naturalization (up to the fourth generation, with one year of residence in Slovenia) and Article 13 national-grounds naturalization (up to the second generation).'
+              },
+              {
+                id: 'automatic-origin',
+                text: 'Were both of your parents Slovenian citizens at your birth, or were you born in Slovenia?',
+                showIf: { q: 'parent-slovenian', is: 'yes' },
+                openIf: 'yes',
+                note: 'A child acquires Slovenian citizenship automatically at birth under Article 4 if both parents are Slovenian citizens, or if one parent is Slovenian and the child is born in Slovenia. The registration and declaration windows below matter only for a child born outside Slovenia to one Slovenian parent and one foreign parent.'
+              },
+              {
+                id: 'declaration-window',
+                text: 'Were you registered by your Slovenian parent before you turned 18 — or are you now between ages 18 and 36 and able to file your own declaration (with your Slovenian citizenship never previously terminated)?',
+                showIf: { q: 'automatic-origin', is: 'no' },
+                failIf: 'no',
+                note: 'A person born abroad to one Slovenian citizen parent must be registered by a parent before age 18 under Article 5 or submit their own declaration between ages 18 and 36 under Article 6. Once the 36th birthday passes without a filing, the origin-by-declaration window closes permanently — though Article 12 or Article 13 may still apply.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with civil-register extracts proving your parent\u2019s Slovenian citizenship at your birth and a legalized and translated full birth certificate?',
+                dependsIf: 'no',
+                note: 'Origin filings under Articles 4 to 6 depend on civil-register extracts proving the parent\u2019s Slovenian citizenship at birth, a legalized and translated full birth certificate, and registration or declaration paperwork filed at a Slovenian diplomatic mission or administrative unit (upravna enota).'
+              }
+            ]
+          },
+          {
+            id: 'article-12',
+            name: 'Facilitated expatriate naturalization (Article 12)',
+            source: 'Slovenia guide, "Descent: parental origin, fourth-generation residence, and Article 13 ties"',
+            summary: 'Facilitated naturalization under Article 12 ZDRS for descendants of Slovenian emigrants up to the fourth direct generation, reducing the standard ten-year residence floor to at least one year of continuous actual residence in Slovenia with regulated foreigner status — it cannot be completed from abroad.',
+            openWhy: 'Distant descendants up to the fourth direct generation (children, grandchildren, great-grandchildren, and great-great-grandchildren of Slovenian emigrants, known as izseljenci) may apply for facilitated naturalization under Article 12 ZDRS, which reduces the standard ten-year residence floor to at least one year of continuous actual residence in Slovenia with regulated foreigner status immediately prior to applying. Article 12 is a discretionary grant rather than an automatic entitlement, and applicants are exempt from renouncing prior foreign nationality.',
+            questions: [
+              {
+                id: 'within-fourth-generation',
+                text: 'Are you a direct-line descendant of a Slovenian emigrant within the fourth generation — a child, grandchild, great-grandchild, or great-great-grandchild?',
+                failIf: 'no',
+                note: 'Article 12 extends to the fourth direct generation of Slovenian emigrants and no further. Collateral relatives and fifth-generation descendants fall outside it.'
+              },
+              {
+                id: 'one-year-residence',
+                text: 'Have you completed — or will you complete — at least one year of continuous actual residence in Slovenia with regulated foreigner status immediately prior to applying?',
+                failIf: 'no',
+                note: 'Article 12 requires establishing regulated foreigner status and completing at least one year of continuous actual residence in Slovenia: great-grandchildren and great-great-grandchildren cannot complete an Article 12 application solely through a consulate.'
+              },
+              {
+                id: 'article-10-standards',
+                text: 'Can you meet the designated Article 10 standards Article 12 still applies — basic Slovene language proficiency, documented means of subsistence, and a clean criminal record?',
+                dependsIf: 'no',
+                note: 'Article 12 applicants must still satisfy designated Article 10 standards, including basic Slovene language proficiency, documented means of subsistence, and a clean criminal record, documented with a basic Slovene certificate, subsistence records, and police clearances.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with a complete civil-registry lineage chain to the emigrant ancestor and proof of your regulated foreigner status and one year of continuous Slovenian residence?',
+                dependsIf: 'no',
+                note: 'Article 12 files require a complete civil-registry lineage chain to the emigrant ancestor, proof of regulated foreigner status and one year of continuous Slovenian residence, a basic Slovene certificate, subsistence records, and police clearances.'
+              }
+            ]
+          },
+          {
+            id: 'article-13',
+            name: 'Extraordinary naturalization on national grounds (Article 13)',
+            source: 'Slovenia guide, "Descent: parental origin, fourth-generation residence, and Article 13 ties"',
+            summary: 'Discretionary extraordinary naturalization under Article 13 ZDRS for emigrants and direct-line descendants up to the second generation, and members of the autochthonous Slovene national minority abroad — capable of waiving residence in Slovenia, but requiring at least five years of active involvement in Slovenian organizations abroad and a government national-interest determination.',
+            openWhy: 'For emigrants and direct-line descendants up to the second generation (children and grandchildren), or members of the autochthonous Slovene national minority abroad, Article 13 ZDRS and Article 3 of Decree URED4413 create an extraordinary naturalization pathway on national grounds that can waive physical residence in Slovenia, income, and tax obligations. Approval depends on a national-interest determination by the Government of Slovenia following an opinion from the Government Office for Slovenes Abroad, and Article 13 applicants are exempt from renouncing prior foreign nationality.',
+            questions: [
+              {
+                id: 'within-second-generation',
+                text: 'Are you an emigrant, a direct-line descendant of a Slovenian emigrant within the second generation (child or grandchild), or a member of the autochthonous Slovene national minority abroad?',
+                failIf: 'no',
+                note: 'Article 13 extraordinary naturalization on national grounds is capped at the second direct generation under Decree URED4413 Article 3. More distant descendants are addressed by Article 12 instead, which reaches the fourth generation but requires a year of residence in Slovenia.'
+              },
+              {
+                id: 'five-years-active-ties',
+                text: 'Can you document multi-year active personal ties with Slovenia, including at least five years of active involvement in Slovenian associations, language schools, or expatriate and minority organizations abroad?',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Filing under Article 13 on family ancestry alone fails: Decree URED4413 Article 3 demands at least five years of documented active participation in Slovenian expatriate associations, schools, or minority organizations abroad, plus a discretionary national-interest finding by the Government of Slovenia following an opinion from the Government Office for Slovenes Abroad. Mere proof of a Slovenian grandparent does not satisfy the statutory criteria, and because the grant is discretionary, whether the national-interest determination would be made in your case is a fact a firm needs to assess.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with second-generation lineage records together with verifiable five-year organizational activity records and cultural-tie evidence?',
+                dependsIf: 'no',
+                note: 'Article 13 files combine second-generation lineage records with verifiable five-year organizational activity records and cultural-tie evidence.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'south-africa',
+        name: 'South Africa',
+        guide: 'south-africa.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by birth abroad (Section 2(1)(b))',
+            source: 'South Africa guide, "Citizenship by Birth Abroad Through a South African Parent (Section 2(1)(b))"',
+            summary: 'South African citizenship by birth under Section 2(1)(b) of the Citizenship Act 88 of 1995 for a person born abroad whose mother or father held South African citizenship at the birth, effective once the birth is formally registered with the Department of Home Affairs — there is no grandparent route.',
+            openWhy: 'Under Section 2(1)(b) of the Citizenship Act 88 of 1995 (as amended by Act 17 of 2010 effective January 1, 2013, and applied retrospectively to pre-2013 births in Chisuse [2020] ZACC 20), a person born outside South Africa whose mother or father held South African citizenship at the birth is a South African citizen by birth once formally registered under the Births and Deaths Registration Act. Following Democratic Alliance v Minister of Home Affairs [2025] ZACC 8 (May 6, 2025), parents who automatically lost citizenship under Section 6(1)(a) by naturalizing abroad on or after October 6, 1995 without prior permission are deemed never to have lost it. Dual citizenship is protected under Constitution Section 20 without prior retention permission.',
+            questions: [
+              {
+                id: 'parent-citizen-at-birth',
+                text: 'Did at least one of your parents hold South African citizenship at the time of your birth (counting a parent who is deemed never to have lost it under the May 2025 Constitutional Court ruling)?',
+                failIf: 'no',
+                note: 'Section 2(1)(b) requires at least one parent to have held South African citizenship when the applicant was born. South Africa has no grandparent descent route, so a South African grandparent whose own child was not a citizen at your birth transmits nothing under this section.'
+              },
+              {
+                id: 'parent-loss-not-reversed',
+                text: 'Did that parent lose South African citizenship by formal voluntary renunciation (Section 7), by deprivation (Section 8), or before October 6, 1995 under the 1949 Act?',
+                showIf: { q: 'parent-citizen-at-birth', is: 'yes' },
+                failIf: 'yes',
+                note: 'The May 6, 2025 judgment in Democratic Alliance [2025] ZACC 8 voided only automatic Section 6(1)(a) losses back to October 6, 1995. Formal Section 7 renunciation, Section 8 deprivation, and losses prior to October 6, 1995 under the 1949 Act remain unreversed and still sever parental transmission.'
+              },
+              {
+                id: 'registration-records',
+                text: 'Can you complete the formal registration — Form DHA-24 (or BI-24) and Determination of Citizenship Status Form BI-529 at the Department of Home Affairs or a South African mission — with an unabridged foreign birth certificate and proof of your parent\u2019s South African status at your birth (ID, passport, vault birth certificate, or reinstatement confirmation)?',
+                dependsIf: 'no',
+                note: 'Overseas births do not enter the Department of Home Affairs\u2019 Population Register automatically: even with a qualifying South African parent, a foreign-born child cannot obtain an ID number or passport until formal birth registration (DHA-24 / BI-24 and BI-529) completes. Parents previously affected by automatic post-October 6, 1995 loss under Section 6(1)(a) are deemed never to have lost citizenship, though DHA reinstatement confirmation through the My Home Affairs Online Citizenship Reinstatement Portal may be needed to update Population Register records.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'south-korea',
+        name: 'South Korea',
+        guide: 'south-korea.html',
+        routes: [
+          {
+            id: 'restoration',
+            name: 'Nationality restoration (Article 9)',
+            source: 'South Korea guide, "Limited descent: nationality restoration and F-4 status"',
+            summary: 'Nationality Restoration (Gukjeok Hoebok) under Article 9 of the Nationality Act, strictly for people who previously held South Korean nationality and lost it — with a dual-nationality exception for former nationals aged 65 or older who restore with permanent residence intent and sign the Foreign Nationality Non-Exercise Vow. The Overseas Korean (F-4) visa is a residence permit, never citizenship.',
+            openWhy: 'Nationality Restoration under Article 9 of the Nationality Act is available strictly to individuals who previously held South Korean nationality and lost it, commonly after naturalizing in another country. Under Article 10, former Korean citizens aged 65 or older at the time of filing who enter South Korea with intent to reside permanently may restore Korean citizenship while keeping their foreign citizenship, provided they first update their family records through a Report of Loss of Korean Nationality, establish domestic residence (typically entering on an Overseas Korean F-4 visa and obtaining a Domestic Residence Card), obtain Ministry of Justice approval, and sign a Foreign Nationality Non-Exercise Vow within one year of approval pledging not to exercise foreign nationality inside South Korea.',
+            questions: [
+              {
+                id: 'personally-held',
+                text: 'Did you personally hold South Korean nationality in the past and lose it (for example, by naturalizing in another country)?',
+                failIf: 'no',
+                note: 'Nationality Restoration applies strictly to individuals who previously held Korean citizenship themselves. A foreign national who merely has Korean ancestry but never held Korean nationality cannot use Nationality Restoration — descendants who never held Korean nationality cannot claim restoration solely through a Korean-born grandparent or parent, and typically look instead to the Overseas Korean (F-4) residence framework, which is a residence permit rather than citizenship.'
+              },
+              {
+                id: 'age-65-dual-exception',
+                text: 'Are you aged 65 or older, entering South Korea intending to reside permanently, and able to sign the Foreign Nationality Non-Exercise Vow within one year of approval — the exception that lets a restoring former national keep their foreign citizenship?',
+                dependsIf: 'no',
+                note: 'South Korea generally restricts dual nationality outside narrow statutory exceptions: under Articles 9 and 10, general naturalization or restoration requires renouncing foreign nationality unless a specific exception applies, such as former nationals aged 65 or older restoring with permanent residence intent. Former nationals under 65 generally face renunciation rules unless fitting a narrow statutory exception — which exception, if any, fits is a fact a firm needs to check. Missing the one-year Non-Exercise Vow deadline is one of the guide\u2019s named failure modes for those who do restore under the exception.'
+              },
+              {
+                id: 'restoration-steps',
+                text: 'Can you complete the restoration steps: update your family records through a Report of Loss of Korean Nationality (if your foreign naturalization was never registered), establish domestic residence in Korea (typically entering on an Overseas Korean F-4 visa and obtaining a Domestic Residence Card), and obtain Ministry of Justice approval?',
+                dependsIf: 'no',
+                note: 'Under Article 10, restoring former nationals first update their family records through a Report of Loss of Korean Nationality, establish domestic residence, and obtain Ministry of Justice approval. Acquiring a foreign citizenship automatically terminates Korean nationality under the Act, requiring the administrative Report of Loss to update family registries.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with Korean Family Relations Certificates, Basic Certificates, or archival Family Registry extracts (Jejok-deungbon), your Report of Loss of Korean Nationality, apostilled foreign naturalization certificates and criminal background clearances, and a valid foreign passport?',
+                dependsIf: 'no',
+                note: 'Key record categories across restoration files include Korean Family Relations Certificates, Basic Certificates, or archival Family Registry extracts (Jejok-deungbon), Reports of Loss of Korean Nationality, apostilled foreign naturalization certificates and criminal background clearances, and valid foreign passports.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'spain',
         name: 'Spain',
         guide: 'spain.html',
@@ -1751,6 +3290,96 @@
         ]
       },
       {
+        id: 'st-kitts-and-nevis',
+        name: 'St. Kitts and Nevis',
+        guide: 'st-kitts-and-nevis.html',
+        routes: [
+          {
+            id: 'investment',
+            name: 'Citizenship by investment',
+            source: 'St. Kitts and Nevis guide, "St. Kitts and Nevis direct citizenship options"',
+            summary: 'Direct citizenship by investment under the Saint Christopher and Nevis Citizenship Act and S.R.O. Nos. 20 and 43 of 2024, administered by the statutory Citizenship by Investment Unit: a Sustainable Island State Contribution or Public Benefit Option contribution of US$250,000, or approved real estate from US$325,000 (developer/condominium) or US$600,000 (single-family home) with a seven-year hold — new intake closes January 31, 2029 and the programme terminates January 1, 2030.',
+            openWhy: 'St. Kitts and Nevis awards direct nationality upon approval rather than staged residency, and Section 93 of the 1983 Constitution explicitly protects dual citizenship, so applicants are neither forced to give up existing nationalities nor compelled to surrender foreign passports; no physical residency requirement is currently enforced. In late November 2026 the Federation announced an EU-agreed structured closure: new dossiers will be received through January 31, 2029, processing of lodged files will conclude by December 31, 2029, and the programme will terminate permanently on January 1, 2030 — existing citizens are unaffected, and official policy bars fee discounts or reduced pricing during the transition.',
+            questions: [
+              {
+                id: 'inv-sisc',
+                text: 'Can you make the Sustainable Island State Contribution (SISC) of US$250,000 (covering a lone applicant or a family of up to four, with tiered additions for extra dependants)?',
+                anyOf: 'investment',
+                note: 'The SISC replaced the retired Sustainable Growth Fund (SGF) and requires a US$250,000 non-refundable payment to the Federal Consolidated Fund covering a lone applicant or a family of up to four, with tiered additions for extra dependants. Citing the retired SGF or pre-2024 family pricing is one of the guide\u2019s named errors.'
+              },
+              {
+                id: 'inv-pbo',
+                text: 'Can you make the Public Benefit Option (PBO) contribution of at least US$250,000 toward a government-designated Public Benefit Project?',
+                anyOf: 'investment',
+                note: 'The Public Benefit Option requires a minimum US$250,000 non-refundable contribution toward a government-designated Public Benefit Project in local infrastructure, housing, or domestic industry.'
+              },
+              {
+                id: 'inv-real-estate',
+                text: 'Can you purchase approved real estate at the applicable floor — US$325,000 for Developer\u2019s Real Estate or an approved private condominium unit, or US$600,000 for a single-family private home — and maintain ownership for seven full years?',
+                anyOf: 'investment',
+                note: 'Both property tiers carry a mandatory seven-year holding requirement before resale, under S.R.O. No. 43 of 2024.'
+              },
+              {
+                id: 'agent-interview-biometrics',
+                text: 'Are you able to lodge the dossier solely via a CIU-licensed local Authorised Agent, and can the main applicant and qualifying dependants aged 16 or older complete the mandatory interviews and biometric enrollment?',
+                dependsIf: 'no',
+                note: 'All dossiers must be lodged solely via a CIU-licensed local Authorised Agent; private self-submission is unavailable. The statutory CIU enforces enhanced due diligence, mandatory interviews for the main applicant and qualifying dependants aged 16 or older, and mandatory biometric enrollment. Supporting documentation encompasses identity and civil-status papers (with qualifying parents eligible from age 55 under the 2024 amendments), police clearance certificates, and verified source-of-funds proofs.'
+              }
+            ],
+            anyGroups: {
+              investment: {
+                note: 'The programme requires at least one of three investment tracks under S.R.O. Nos. 20 and 43 of 2024: a Sustainable Island State Contribution of US$250,000, a Public Benefit Option contribution of US$250,000, or approved real estate from US$325,000 (developer/condominium) or US$600,000 (single-family home) with a seven-year hold. Without one of those, the guide identifies no investment route.'
+              }
+            }
+          }
+        ]
+      },
+      {
+        id: 'sweden',
+        name: 'Sweden',
+        guide: 'sweden.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent and age-22 retention (Sections 2 and 14)',
+            source: 'Sweden guide, "Descent: Section 2 parentage, ages 18 to 22 retention, and EU regaining"',
+            summary: 'Swedish citizenship by descent under Section 2 of the Citizenship Act (Lag (2001:82)), passing at birth from a Swedish parent — unconditionally for births on or after April 1, 2015 — subject to automatic loss at age 22 under Section 14 for born-abroad citizens who never resided in Sweden or established affinity, with a narrow EU-law regaining pathway added June 6, 2026.',
+            openWhy: 'Under Section 2 of Lag (2001:82), since April 1, 2015 any child with at least one Swedish citizen parent receives Swedish citizenship automatically at birth irrespective of country of birth or parental marriage, and Sweden has permitted dual and multiple citizenship since July 1, 2001. Born-abroad citizens keep that citizenship past age 22 by residing in Sweden, establishing affinity (samhörighet), living seven years in another Nordic country, or filing the fee-free retention application between ages 18 and 22.',
+            questions: [
+              {
+                id: 'parent-swedish',
+                text: 'Did at least one of your parents hold Swedish citizenship when you were born?',
+                failIf: 'no',
+                note: 'Section 2 transmits Swedish citizenship from a parent at birth; the guide identifies no direct grandparent route. What matters is the parent\u2019s own status at the birth, including whether the parent\u2019s own position survived the Section 14 age-22 rule.'
+              },
+              {
+                id: 'pre-2015-father-bar',
+                text: 'Were you born outside Sweden before April 1, 2015 to an unmarried Swedish father and a foreign mother?',
+                showIf: { q: 'parent-swedish', is: 'yes' },
+                failIf: 'yes',
+                failOutcome: 'depends',
+                note: 'Prior to April 1, 2015, a Swedish mother transmitted citizenship automatically, whereas a child born outside Sweden to an unmarried Swedish father and a foreign mother did not acquire Swedish nationality at birth automatically. Gender-neutral automatic transmission from an unmarried Swedish father abroad took effect on April 1, 2015 under Section 2 — whether any other basis applies to a pre-2015 case is a fact a firm needs to check against the rules in force at the birth.'
+              },
+              {
+                id: 'retention-22',
+                text: 'Were you born outside Sweden, and have you never resided in Sweden or spent time there demonstrating affinity (samhörighet — lengthy stays or regular shorter visits)? If so, did you keep Swedish citizenship past age 22 — living in Sweden before 22, residing at least seven years in Denmark, Finland, Iceland, or Norway, or filing the fee-free retention application (Ansökan om att få behålla svenskt medborgarskap) strictly between ages 18 and 22? Answer Yes if you were born in Sweden, have lived in Sweden or established affinity, hold only Swedish citizenship and would be stateless on loss, or are still under 22.',
+                showIf: { q: 'parent-swedish', is: 'yes' },
+                openIf: 'yes',
+                failIf: 'no',
+                failOutcome: 'depends',
+                note: 'Under Section 14, a person born outside Sweden who has never resided in Sweden and never spent time there under circumstances demonstrating affinity loses Swedish citizenship automatically on reaching age 22, unless forfeiture would cause statelessness or the individual lived at least seven years in Denmark, Finland, Iceland, or Norway. Brief, irregular trips rarely satisfy samhörighet on their own, and Migrationsverket does not accept retention applications before the 18th birthday or after the 22nd. However, the June 6, 2026 reform opened a narrow regaining channel for people who lost citizenship at 22 where forfeiture produced disproportionate consequences under EU law for them or family members in Sweden or another EU member state — Migrationsverket evaluates strictly circumstances existing up to the 22nd birthday, so whether that channel fits is a fact a firm needs to check.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with Swedish Population Register (Skatteverket) records or prior passport documentation proving your parent\u2019s Swedish citizenship at your birth, and your full birth certificate (plus your parents\u2019 marriage certificate for a pre-April 1, 2015 paternal line)?',
+                dependsIf: 'no',
+                note: 'Verifying a Swedish descent or retention file depends on Swedish Population Register (Skatteverket) records or prior passport documentation proving the parent\u2019s Swedish citizenship at birth, the applicant\u2019s full birth certificate, and the parents\u2019 marriage certificate when evaluating a pre-April 1, 2015 paternal birth. Retention applicants submit certified passport or identity copies and citizenship proof with no application fee; post-22 regaining applicants must assemble dated pre-22 records evidencing disproportionate EU-law impact.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'switzerland',
         name: 'Switzerland',
         guide: 'switzerland.html',
@@ -1809,6 +3438,200 @@
                 note: 'Article 21(2) turns on provable close ties to Switzerland alongside the six years of marital union; supporting dossiers combine marriage and marital-union declarations, close-ties records, language credentials, and compliance extracts.'
               }
             ]
+          }
+        ]
+      },
+      {
+        id: 'trinidad-and-tobago',
+        name: 'Trinidad and Tobago',
+        guide: 'trinidad-and-tobago.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent (Section 17(3), as amended 2025)',
+            source: 'Trinidad and Tobago guide, "Constitutional citizenship by descent (Section 17(3))"',
+            summary: 'Citizenship by descent under Section 17(3) of the Constitution and Section 5 of the Citizenship Act (Chap. 1:50), as expanded by the Constitution (Amendment) Act, 2025 (Act No. 6 of 2025, in force October 10, 2025): a person born abroad on or after August 1, 1976 qualifies when either a parent or a grandparent held Trinidad and Tobago citizenship at the time of their birth — including citizenship by descent. There is no route for great-grandchildren.',
+            openWhy: 'Under Section 17(3) of the Constitution as amended by Act No. 6 of 2025, any person born outside Trinidad and Tobago on or after August 1, 1976 may acquire citizenship by descent if at least one parent or grandparent was a citizen of Trinidad and Tobago on the applicant\u2019s date of birth; because the 2025 Act deleted the former \u201cotherwise than by descent\u201d bar, a qualifying parent or grandparent who themselves held citizenship by descent can now pass status onward within the permitted generational scope. Formal recognition takes the form of a certificate of citizenship granted by the Minister under amended Section 5 of Chap. 1:50, no residence inside Trinidad and Tobago is required, and dual citizenship is protected for citizens by birth or by descent under Act No. 8 of 1988.',
+            questions: [
+              {
+                id: 'parent-or-grandparent-citizen',
+                text: 'Did at least one of your parents or grandparents hold Trinidad and Tobago citizenship on the date you were born (including citizenship they themselves held by descent)?',
+                failIf: 'no',
+                note: 'Section 17(3) tests the ancestor\u2019s status at the moment of the applicant\u2019s birth: if the ancestor had renounced nationality or had not yet acquired citizenship prior to that birth date, eligibility fails. The amended text is deliberately confined to parents and grandparents — great-grandchildren have no constitutional or statutory descent route under Act No. 6 of 2025.'
+              },
+              {
+                id: 'born-after-1976',
+                text: 'Were you born outside Trinidad and Tobago on or after August 1, 1976?',
+                failIf: 'no',
+                note: 'Section 17(3) applies to foreign births on or after August 1, 1976, the commencement date of the Republican Constitution of Trinidad and Tobago. Births before that date fall outside the descent provision the guide states.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with unbroken civil vital records linking every generation — official birth certificates and marriage or name-change records connecting you to the transmitting parent or grandparent — plus documentary proof that the ancestor held Trinidad and Tobago citizenship on the date you were born?',
+                dependsIf: 'no',
+                note: 'Supporting documentation centers on unbroken civil vital records linking every generation, coupled with documentary proof that the ancestor held Trinidad and Tobago citizenship on the date the applicant was born. Prescribed filings may be submitted by a responsible parent, guardian, or grandparent on behalf of a minor, or directly by the applicant upon attaining full legal age; overseas claimants lodge files through Trinidad and Tobago embassies or consulates abroad, while applicants on the islands apply through the Immigration Division and Ministry of National Security.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'tunisia',
+        name: 'Tunisia',
+        guide: 'tunisia.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Nationality by origin through filiation (Article 6)',
+            source: 'Tunisia guide, "Parent-Generation Filiation (Article 6) and Ordinary Residency Context"',
+            summary: 'Tunisian nationality by origin under Article 6 (Nouveau) of the Nationality Code, as amended by Law n° 2010-55, for any child born in Tunisia or overseas to a Tunisian father or a Tunisian mother — descent operates strictly at the parent generation, documented through consular birth transcription.',
+            openWhy: 'Article 6 (Nouveau) of the Tunisian Nationality Code, amended by Law n° 2010-55 on December 1, 2010, confers Tunisian nationality by origin (nationalité d\u2019origine par filiation) equally through a Tunisian father or a Tunisian mother, whether the child is born inside Tunisia or abroad. Under Article 30 (Nouveau, Law n° 75-79), there is no prior-authorization rule and no automatic loss of Tunisian nationality when a Tunisian naturalizes abroad; loss can occur only by Presidential decree. Tunisia offers neither a golden visa nor a citizenship-by-investment track.',
+            questions: [
+              {
+                id: 'parent-tunisian',
+                text: 'Was at least one of your parents a Tunisian national?',
+                failIf: 'no',
+                note: 'Eligibility stops at the parent tier: Article 6 covers the child of a Tunisian father or Tunisian mother, and Tunisian law provides no standalone grandparent route. Without a Tunisian parent, the guide identifies no descent route.'
+              },
+              {
+                id: 'chain-documented',
+                text: 'If your Tunisian connection runs through a grandparent, has the intervening parent\u2019s Tunisian citizenship first been documented and transcribed? (Answer Yes if your parent is directly the Tunisian national.)',
+                showIf: { q: 'parent-tunisian', is: 'yes' },
+                dependsIf: 'no',
+                note: 'A grandchild born overseas cannot claim off a Tunisian grandparent\u2019s file unless the intervening parent\u2019s Tunisian citizenship is first documented and transcribed.'
+              },
+              {
+                id: 'records',
+                text: 'Can you complete consular birth transcription (transcription d\u2019acte de naissance) with a full foreign birth certificate (apostilled or legalized and translated where required), a Tunisian birth extract together with the Tunisian national identity card (CIN) or passport of your Tunisian parent, and your parents\u2019 marriage certificate or recognized civil-status filiation records?',
+                dependsIf: 'no',
+                note: 'Consular birth transcription relies on the applicant\u2019s full foreign birth certificate, the Tunisian parent\u2019s Tunisian birth extract and CIN or passport, and the parents\u2019 marriage certificate or recognized civil-status filiation records. One caution from the guide: under Article 32, a Tunisian citizen employed in a foreign state\u2019s public service or military loses Tunisian nationality by decree if they remain in that post more than one month after an official Tunisian government injunction ordering resignation.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'turkey',
+        name: 'Turkey',
+        guide: 'turkey.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Citizenship by descent (Article 7)',
+            source: 'Turkey guide, "Citizenship by Descent Through Filiation (Law 5901 Article 7)"',
+            summary: 'Turkish citizenship by descent under Article 7 of Turkish Citizenship Law No. 5901: a child born in Turkey or abroad to a Turkish mother or father is automatically Turkish at birth, with an added legal-paternity (soy bağı) step for a child born out of wedlock to a Turkish father and a foreign mother.',
+            openWhy: 'Under Article 7(1) of Law No. 5901, a child born in Turkey or abroad within wedlock to a Turkish mother or father is automatically Turkish at birth, as is a child born out of wedlock to a Turkish mother and foreign father under Article 7(2). Dual citizenship is fully permitted under Articles 3 and 44, provided Turkish citizens report any new nationality with documentary proof to the NVI or a Turkish consulate.',
+            questions: [
+              {
+                id: 'parent-turkish',
+                text: 'Was at least one of your parents a Turkish citizen when you were born?',
+                failIf: 'no',
+                note: 'Article 7 transmits Turkish citizenship from a Turkish mother or father at birth. Without a Turkish parent, the guide\u2019s remaining route is the exceptional citizenship-by-investment program under Article 12(1)(b), not descent.'
+              },
+              {
+                id: 'paternity-established',
+                text: 'If your claim runs through a Turkish father and you were born out of wedlock, has legal paternity (soy bağı) been established via recognition (tanıma), subsequent marriage of your parents, or court judgment? (Answer Yes if your claim runs through a Turkish mother, or you were born within wedlock.)',
+                showIf: { q: 'parent-turkish', is: 'yes' },
+                failIf: 'no',
+                note: 'Under Article 7(3), a child born outside marriage to a Turkish father and foreign mother acquires Turkish citizenship only after legal paternity (soy bağı) is established via recognition (tanıma), subsequent marriage, or court judgment. Assuming out-of-wedlock paternal descent happens automatically is one of the guide\u2019s named failure modes.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with an apostilled, Turkish-translated foreign birth certificate, your Turkish parent\u2019s T.C. Kimlik Kartı or nüfus kaydı (civil registry record), and marriage or paternity records?',
+                dependsIf: 'no',
+                note: 'Registration through the NVI or a Turkish consulate requires an apostilled, Turkish-translated foreign birth certificate, the Turkish parent\u2019s T.C. Kimlik Kartı / nüfus kaydı, and marriage or paternity records.'
+              }
+            ]
+          },
+          {
+            id: 'investment',
+            name: 'Exceptional citizenship by investment (Article 12(1)(b))',
+            source: 'Turkey guide, "Exceptional Citizenship by Investment (Article 12(1)(b) & Regulation Article 20)"',
+            summary: 'Exceptional citizenship by investment under Article 12(1)(b) of Law No. 5901 and Article 20 of the Implementing Regulation: US$400,000 in eligible real estate, US$500,000 in fixed capital, deposits, bonds, fund shares, or private pension funds, or creating 50 jobs — always subject to a discretionary Presidential decision.',
+            openWhy: 'Foreign investors who clear national-security and public-order vetting may apply for exceptional citizenship under Article 12(1)(b) of Law No. 5901, covering a spouse and minor children under 18, on the strength of a qualifying investment certified by a Certificate of Conformity (Uygunluk Belgesi) from the supervising ministry or regulator, together with a short-term investor residence permit under Law 6458 Article 31(1)(j). Final approval is always a discretionary Presidential decision, never automatic, and the thresholds sit in executive regulation and can change by Presidential Decision.',
+            questions: [
+              {
+                id: 'inv-real-estate',
+                text: 'Have you invested at least US$400,000 (or equivalent foreign currency) in eligible Turkish real estate, with a three-year no-sale annotation?',
+                anyOf: 'investment',
+                note: 'Qualifying real estate requires at least US$400,000 attested by the Ministry of Environment, Urbanization and Climate Change, an official valuation report, a bank foreign-currency purchase receipt (Döviz Alım Belgesi), and a three-year no-sale annotation on the deed (or a notarized promise-to-sell contract with US$400,000 paid upfront).'
+              },
+              {
+                id: 'inv-500k',
+                text: 'Have you invested at least US$500,000 in one of the financial or capital routes — fixed capital, a bank deposit held three years in Turkish banks, Turkish government bonds held three years, REIT or venture capital fund shares held three years, or Private Pension System (BES) funds held three years?',
+                anyOf: 'investment',
+                note: 'Five pathways share a US$500,000 minimum: fixed capital (Ministry of Industry and Technology); a bank deposit held three years in Turkish banks (BDDK); Turkish government bonds held three years (Ministry of Treasury and Finance); REIT or venture capital fund shares held three years (SPK); and Private Pension System (BES) funds held three years in SEDDK-designated funds.'
+              },
+              {
+                id: 'inv-jobs',
+                text: 'Have you created at least 50 jobs in Turkey?',
+                anyOf: 'investment',
+                note: 'Creating at least 50 jobs (Ministry of Labor and Social Security) also qualifies under Regulation Article 20.'
+              },
+              {
+                id: 'property-type',
+                text: 'If your route is real estate: does the property hold condominium ownership (kat mülkiyeti), construction servitude (kat irtifakı), or zoned land with an existing standing building — rather than raw land (boş arsa/arazi) or agricultural land (tarla)?',
+                showIf: { q: 'inv-real-estate', is: 'yes' },
+                failIf: 'no',
+                note: 'Presidential Decision No. 7938 (effective December 12, 2023) restricted qualifying real estate to condominium ownership (kat mülkiyeti), construction servitude (kat irtifakı), or zoned land with a standing building, excluding raw and agricultural land. Buying excluded land, or breaching the three-year annotation, is one of the guide\u2019s named failure modes.'
+              },
+              {
+                id: 'conformity-and-discretion',
+                text: 'Can you obtain the Certificate of Conformity (Uygunluk Belgesi) from the supervising ministry or regulator and a short-term investor residence permit under Law 6458 Article 31(1)(j), with apostilled civil-status and vetting records for Presidential adjudication?',
+                dependsIf: 'no',
+                note: 'Filings require a Certificate of Conformity (Uygunluk Belgesi), a short-term investor residence permit (Law 6458 Article 31(1)(j)), and apostilled civil-status and vetting records, with no statutory processing deadline. Treating a US$400,000 or US$500,000 investment as a guaranteed grant fails: under Article 12(1)(b), exceptional citizenship is granted strictly by discretionary Presidential decision after security vetting, and executive minimums can change without parliamentary legislation.'
+              }
+            ],
+            anyGroups: {
+              investment: {
+                note: 'Exceptional citizenship by investment under Regulation Article 20 requires at least one qualifying investment: US$400,000 in eligible real estate with a three-year no-sale annotation; US$500,000 in fixed capital, a three-year bank deposit, three-year government bonds, three-year REIT or venture capital fund shares, or three-year BES private pension funds; or creating at least 50 jobs. Without one of those, the guide identifies no investment route.'
+              }
+            }
+          }
+        ]
+      },
+      {
+        id: 'uae',
+        name: 'United Arab Emirates',
+        guide: 'uae.html',
+        routes: [
+          {
+            id: 'golden-visa',
+            name: 'Golden Visa and long-term residency (residency only — no citizenship route)',
+            source: 'UAE guide, "UAE Golden Visa and long-term residency categories"',
+            summary: 'Residency only: the United Arab Emirates does not offer a citizenship route for foreign nationals in practice, regardless of years of residence. The flagship category is the 10-year renewable, self-sponsored Golden Visa — including real-estate investment valued at 2 million AED or more — alongside employment, company-formation, property-linked, and retirement residence visas.',
+            openWhy: 'Long-term residence permits, including the 10-year Golden Visa, confer renewable rights to live, work, and study in the UAE without conferring Emirati citizenship or an Emirati passport, regardless of how many years a foreign national resides in the Emirates. The Golden Visa allows qualifying foreign nationals to live, work, and study without needing a local employer or Emirati sponsor; holders may sponsor spouses, children of all ages, and dependent parents, and retain an extended-absence privilege allowing stays outside the UAE beyond the six-month ceiling that ordinarily cancels standard residence visas. Any intermediary pitching a Golden Visa or real-estate purchase as a stepping stone to an Emirati passport misstates UAE law.',
+            questions: [
+              {
+                id: 'gv-real-estate',
+                text: 'Do you own UAE property with a total valuation of at least 2 million AED — completed property, qualifying off-plan units from approved developers, or mortgaged properties meeting official equity rules (individual or combined portfolio, with spousal joint ownership subject to valuation and share rules)?',
+                anyOf: 'category',
+                note: 'Under official UAE government portal (u.ae) and Dubai Land Department criteria, Golden Visa real-estate investors qualify by owning property meeting the 2 million AED valuation threshold under the stated conditions.'
+              },
+              {
+                id: 'gv-other-categories',
+                text: 'Do you fit another Golden Visa category — public or fund investor, company founder or entrepreneur, or specialized talent or skilled professional holding a qualifying employment contract and academic degree (with exact financial and salary floors set by federal and emirate directives and verified through ICP, GDRFA, or DLD schedules before filing)?',
+                anyOf: 'category',
+                note: 'Separate Golden Visa categories cover public and fund investors, company founders and entrepreneurs, and specialized talents or skilled professionals. Because financial floors for the public-fund, salary, and retirement tracks are set by federal and emirate directives and adjusted periodically, exact non-real-estate thresholds are verified directly through ICP, GDRFA, or DLD schedules prior to filing — the guide states no fixed figures for them.'
+              },
+              {
+                id: 'maintain-basis',
+                text: 'Can you maintain the underlying qualifying basis — property, company, or employment contract — for as long as you hold the residence permit?',
+                dependsIf: 'no',
+                note: 'UAE residency remains conditional on maintaining the qualifying basis at renewal and during validity: selling qualifying 2 million AED property without replacing it, dissolving a sponsoring company, or ending an employment contract without transitioning to a new visa class causes residence status to lapse or face renewal refusal.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the filing with a valid passport, official property title deeds or developer/bank equity letters (for property-linked permits), attested university degrees and employment contracts or commercial trade licenses, attested marriage and birth certificates for family sponsorship, a UAE medical fitness clearance, Emirates ID biometric enrollment, and qualifying health insurance coverage?',
+                dependsIf: 'no',
+                note: 'UAE residence files turn on valid passports, official property title deeds or developer/bank equity letters, attested university degrees and employment contracts or commercial trade licenses, attested marriage and birth certificates for family sponsorship, UAE medical fitness clearances, Emirates ID biometric enrollment, and qualifying health insurance coverage.'
+              }
+            ],
+            anyGroups: {
+              category: {
+                note: 'The Golden Visa requires fitting at least one category: real-estate investment valued at 2 million AED or more, or another category such as public or fund investor, company founder or entrepreneur, or specialized talent or skilled professional. Without one of those, the guide identifies only the standard employment, company-formation, property-linked, and retirement residence visas — all residency only, never citizenship.'
+              }
+            }
           }
         ]
       },
@@ -1895,6 +3718,40 @@
         ]
       },
       {
+        id: 'uruguay',
+        name: 'Uruguay',
+        guide: 'uruguay.html',
+        routes: [
+          {
+            id: 'descent',
+            name: 'Natural nationality by descent (Laws 16.021 and 19.362)',
+            source: 'Uruguay guide, "Children and grandchildren under Laws 16.021 and 19.362"',
+            summary: 'Irrevocable natural nationality under Law No. 16.021 and Law No. 19.362 for children and grandchildren born abroad to natural-born Uruguayans, documented by inscribing the foreign birth in Uruguay\u2019s Civil Registry (Libro de Extranjeros) — no move to Uruguay required for a cédula and passport, though voting requires avecinamiento.',
+            openWhy: 'Interpreting Article 74 of the Constitution, Law No. 16.021 recognized foreign-born children of natural-born Uruguayans as natural nationals, and Law No. 19.362 (December 31, 2015) extended the same status to grandchildren of natural-born Uruguayans. Once the foreign birth is formally inscribed in Uruguay\u2019s Civil Registry (Libro de Extranjeros), the descendant may request a Uruguayan cédula de identidad and first-time passport from the DNIC or a consular post without residing in Uruguay, and under Article 81 natural nationality is constitutionally irrevocable and never lost by naturalizing in another country.',
+            questions: [
+              {
+                id: 'parent-or-grandparent-natural-born',
+                text: 'Was at least one of your parents or grandparents a natural-born Uruguayan?',
+                failIf: 'no',
+                note: 'Generational reach halts at the grandchild level: great-grandchildren do not acquire automatic descent status under Law No. 19.362, and the ancestor must be a natural-born Uruguayan — legal citizens under Article 75 hold ciudadanía legal rather than natural nationality and do not transmit it under these laws.'
+              },
+              {
+                id: 'inscription',
+                text: 'Has your foreign birth been formally inscribed in Uruguay\u2019s Civil Registry (Libro de Extranjeros), either inside Uruguay or through a Uruguayan consulate?',
+                dependsIf: 'no',
+                note: 'Inscribing the foreign birth in the Libro de Extranjeros is a mandatory precondition before the DNIC or a consulate will issue a cédula or passport. Holding a consular passport satisfies nationality recognition without automatically granting suffrage: voting and Civic Register enrollment (Credencial Cívica) require a Certificado de Avecinamiento from the Corte Electoral proving at least two statutory domicile ties in Uruguay.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document the claim with your Uruguayan parent\u2019s or grandparent\u2019s Uruguayan birth certificate, apostilled and Spanish-translated foreign birth records across the family line, and a recent Civil Registry inscription testimonio (issued within 30 days for document issuance)?',
+                dependsIf: 'no',
+                note: 'Essential documentation includes the Uruguayan parent\u2019s or grandparent\u2019s Uruguayan birth certificate, apostilled and Spanish-translated foreign birth records across the family line, a recent Civil Registry inscription testimonio (issued within 30 days for document issuance), valid identification, and for adult applicants over 18 abroad, an apostilled and translated police background check such as an FBI check in the United States. The standard consular passport fee is USD $72.'
+              }
+            ]
+          }
+        ]
+      },
+      {
         id: 'venezuela',
         name: 'Venezuela',
         guide: 'venezuela.html',
@@ -1975,6 +3832,61 @@
             ]
           }
         ]
+      },
+      {
+        id: 'vietnam',
+        name: 'Vietnam',
+        guide: 'vietnam.html',
+        routes: [
+          {
+            id: 'facilitated',
+            name: 'Facilitated naturalization and restoration (Articles 19 and 23, Law No. 79/2025/QH15)',
+            source: 'Vietnam guide, "Parent and grandparent lineage routes under Law No. 79/2025/QH15"',
+            summary: 'Facilitated naturalization under amended Article 19 and restoration under amended Article 23 of the Law on Nationality, as reformed by Law No. 79/2025/QH15 (effective July 1, 2025), for overseas Vietnamese and applicants with a biological parent or grandparent who is or was a Vietnamese citizen — waiving the five-year residence, Vietnamese language, and financial-means tests, but never guaranteeing retention of a foreign passport.',
+            openWhy: 'Amended Articles 19 (facilitated naturalization) and 23 (restoration) open nationality filings to overseas Vietnamese and applicants who document a biological parent or paternal or maternal grandparent (as well as a spouse or child) who currently holds or previously held Vietnamese citizenship. Qualifying descendants bypass standard five-year permanent residency, Vietnamese language proficiency, and financial self-sufficiency rules, and may lodge files either at Vietnamese embassies or consulates abroad or at provincial Departments of Justice inside Vietnam.',
+            questions: [
+              {
+                id: 'parent-or-grandparent-citizen',
+                text: 'Do you have a biological parent, or a paternal or maternal grandparent, who currently holds or previously held Vietnamese citizenship?',
+                failIf: 'no',
+                note: 'The facilitated Articles 19 and 23 routes run through a biological parent or grandparent who is or was a Vietnamese citizen (the amended articles also reach a spouse or child of a Vietnamese citizen). Without such a link, the guide identifies only residency-only pathways — DT1-DT4 investor visas and Temporary Residence Cards confer residency, never nationality, and Vietnam operates no citizenship-by-investment program.'
+              },
+              {
+                id: 'dual-retention',
+                text: 'If you intend to keep an existing foreign nationality alongside Vietnamese nationality, does your other state permit dual nationality?',
+                dependsIf: 'no',
+                note: 'Vietnam maintains a baseline single-nationality framework, and keeping a foreign passport is never automatic: retaining existing foreign nationality requires satisfying three cumulative legal tests — the applicant\u2019s other state must permit dual nationality, the applicant must not use foreign nationality to harm Vietnam\u2019s national security, interests, or legal rights, and the President of Vietnam must grant explicit discretionary approval. Within Vietnam, authorities recognize Vietnamese nationality exclusively. Assuming dual nationality is guaranteed under Law No. 79/2025/QH15 is one of the guide\u2019s named failure modes.'
+              },
+              {
+                id: 'records',
+                text: 'Can you document that your parent or grandparent is or was a Vietnamese citizen, and lodge the file at a Vietnamese embassy or consulate abroad or a provincial Department of Justice inside Vietnam?',
+                dependsIf: 'no',
+                note: 'Qualifying descendants may lodge files either at Vietnamese embassies or consulates abroad or at provincial Departments of Justice inside Vietnam. The claim turns on documenting the parent\u2019s or grandparent\u2019s Vietnamese citizenship, past or present; which records establish that status in your family\u2019s case is a fact a firm needs to check.'
+              }
+            ]
+          },
+          {
+            id: 'birth-registration',
+            name: 'Nationality for a child of a mixed-nationality couple (Article 16(2))',
+            source: 'Vietnam guide, "Parent and grandparent lineage routes under Law No. 79/2025/QH15"',
+            summary: 'Vietnamese nationality for a child born abroad to one Vietnamese parent and one foreign parent under amended Article 16(2): it requires documented parental agreement choosing Vietnamese citizenship at birth registration — the automatic fallback where parents disagree applies only to children born inside Vietnam.',
+            openWhy: 'Amended Article 16(2) governs children of mixed-nationality couples (one Vietnamese parent and one foreign parent): when the child is born abroad, Vietnamese nationality follows where the parents formally agree to choose Vietnamese citizenship at birth registration.',
+            questions: [
+              {
+                id: 'one-vietnamese-parent',
+                text: 'Was the child born abroad to one parent who is a Vietnamese citizen and one foreign parent?',
+                failIf: 'no',
+                note: 'Article 16(2) addresses mixed-nationality couples — one Vietnamese parent and one foreign parent. Children with a Vietnamese parent or grandparent in other configurations are addressed by the facilitated naturalization and restoration routes under Articles 19 and 23 instead.'
+              },
+              {
+                id: 'parental-agreement',
+                text: 'Did both parents formally agree to choose Vietnamese citizenship for the child at birth registration?',
+                failIf: 'no',
+                note: 'Under amended Article 16(2), a child born outside Vietnam to one Vietnamese parent and one foreign parent requires recorded parental agreement selecting Vietnamese nationality at birth registration. The automatic statutory fallback granting Vietnamese nationality when parents disagree applies only to children born inside Vietnamese territory; omitting the parental nationality election for a mixed-couple child born abroad is one of the guide\u2019s named failure modes.'
+              }
+            ]
+          }
+        ]
       }
     ]
   };
@@ -1984,9 +3896,13 @@
   /* The inquiry form's route values (assets/form.js COUNTRY_ROUTES).
    * Every checker flow maps to "Descent" except the reacquisition
    * flows (Philippine RA 9225, Sri Lanka Section 19(2), Venezuela
-   * Article 36), whose form route value is "Reacquisition", and
-   * the marriage flows, whose form route value is "Marriage" (every
-   * country with a marriage flow offers "Marriage" on its own form). */
+   * Article 36), whose form route value is "Reacquisition", the
+   * marriage flows, whose form route value is "Marriage" (every
+   * country with a marriage flow offers "Marriage" on its own form),
+   * the citizenship-by-investment flows, whose form route value is
+   * "Investment", the Panama and UAE residency flows, whose form
+   * route value is "Residency", and the India OCI flow, whose form
+   * route value is "OCI Status". */
   var FORM_ROUTES = {
     'philippines/ra-9225': 'Reacquisition',
     'sri-lanka/section-19': 'Reacquisition',
@@ -2005,7 +3921,16 @@
     'israel/marriage': 'Marriage',
     'jamaica/marriage': 'Marriage',
     'serbia/marriage': 'Marriage',
-    'switzerland/marriage': 'Marriage'
+    'switzerland/marriage': 'Marriage',
+    'turkey/investment': 'Investment',
+    'antigua-and-barbuda/investment': 'Investment',
+    'dominica/investment': 'Investment',
+    'grenada/investment': 'Investment',
+    'st-kitts-and-nevis/investment': 'Investment',
+    'el-salvador/investment': 'Investment',
+    'panama/residency': 'Residency',
+    'uae/golden-visa': 'Residency',
+    'india/oci': 'OCI Status'
   };
 
   function formRouteFor(countryId, routeId) {
@@ -2310,6 +4235,286 @@
       'integration': 'Integration proven: B1 spoken / A2 written language, public order, self-sufficiency',
       'union-six-years': 'Married and in marital union for 6+ years (abroad track)',
       'close-ties': 'Can prove close ties to Switzerland'
+    },
+    'albania/descent': {
+      'direct-line-within-third-degree': 'Albanian ancestor within the third degree (parent, grandparent, great-grandparent)',
+      'ancestor-status-proof': 'Official records prove the ancestor\u2019s Albanian citizenship or origin',
+      'records': 'Can document every link with apostilled records and Albanian translations'
+    },
+    'antigua-and-barbuda/investment': {
+      'inv-ndf': 'Can contribute US$230,000 to the National Development Fund',
+      'inv-uwi': 'Can contribute US$260,000 to the UWI Fund (family of 6+)',
+      'inv-real-estate': 'Can buy US$300,000 in approved real estate and hold it 5 years',
+      'inv-business': 'Can invest US$1,500,000 in an approved business (sole investor)',
+      'agent-and-diligence': 'Adult with clean record, filing through a CIU-licensed agent',
+      'five-day-presence': 'Will spend 5 days in Antigua and Barbuda within the first 5 years'
+    },
+    'argentina/option': {
+      'parent-native': 'Parent was a native Argentine citizen (argentino nativo)',
+      'records': 'Can prove the parent\u2019s native birth/DNI and filiation with apostilled records'
+    },
+    'armenia/ethnic-descent': {
+      'ethnicity-document': 'Has an official record or listed-church baptism certificate stating Armenian ethnicity',
+      'portal-filing': 'Can file via mcs-citizenship.am and present originals in person'
+    },
+    'bolivia/descent': {
+      'parent-bolivian': 'Parent was a Bolivian citizen',
+      'chain-registered': 'Intervening parent\u2019s Bolivian status inscribed in SERECI first',
+      'age-track': 'Applicant is age 12 or younger (direct consular inscription)',
+      'records': 'Can document with apostilled, Spanish-translated birth records and parent\u2019s Bolivian ID'
+    },
+    'bosnia/descent': {
+      'parent-bih': 'Parent was a BiH citizen at your birth',
+      'both-parents-or-born-in-bih': 'Both parents were BiH citizens, or you were born in BiH',
+      'age-23-registration': 'One-parent birth abroad: registration filed (or fileable) before age 23',
+      'records': 'Can document with municipal/entity registry extracts and apostilled records'
+    },
+    'bulgaria/descent': {
+      'qualifying-link': 'Fits an Article 15 group (Bulgarian origin, Bulgarian parent, or full adoption)',
+      'within-third-degree': 'Bulgarian ancestor within the third degree in the direct line',
+      'records': 'Can prove the line with official civil/archival records'
+    },
+    'chile/descent': {
+      'qualifying-ascendant': 'Parent or grandparent became Chilean by birth in Chile, naturalization letter, or grace',
+      'chain-registered': 'Intervening parent\u2019s birth inscribed in Chilean records first',
+      'records': 'Can document with Chilean records and apostilled generation-by-generation certificates'
+    },
+    'colombia/descent': {
+      'parent-colombian': 'Parent was a Colombian citizen',
+      'chain-documented': 'Intervening parent holds documented Colombian citizenship (cédula)',
+      'records': 'Can complete consular registration or domicile with apostilled records'
+    },
+    'costa-rica/descent': {
+      'parent-by-birth': 'Parent was Costa Rican by birth',
+      'registered-before-25': 'Birth registered with TSE/consulate before age 25 (or still under 25)',
+      'records': 'Can document with proof of parent\u2019s status and apostilled birth certificate'
+    },
+    'cyprus/descent': {
+      'cypriot-parent-or-ancestor': 'Born to a Cypriot parent or descends from a qualifying Cypriot ancestor',
+      'ancestor-registry-entry': 'Parent\u2019s/ancestor\u2019s exact Cypriot civil registry entry can be confirmed',
+      'records': 'Can document with Cypriot records and apostilled certificates'
+    },
+    'czechia/section-31': {
+      'former-citizen-ancestor': 'Parent or grandparent held Czech/Czechoslovak citizenship and lost it before Jan 1, 2014',
+      'disqualifiers': 'A Section 31 disqualifier applies (Beneš Decrees, 1946 treaty, Slovak line, Slovak citizenship)',
+      'records': 'Can prove citizenship and its pre-2014 loss with archival records'
+    },
+    'denmark/descent': {
+      'parent-danish': 'Parent held Danish citizenship at your birth',
+      'pre-2014-father-bar': 'Born abroad before Jul 1, 2014 to an unmarried Danish father and foreign mother',
+      'retention-22': 'Kept Danish citizenship past 22 (Section 8 benchmark or retention decision)',
+      'records': 'Can document with CPR extracts/citizenship proof and a full birth certificate'
+    },
+    'dominica/investment': {
+      'inv-edf': 'Can contribute to the EDF (US$200,000 single / US$250,000 family of 4)',
+      'inv-real-estate': 'Can buy US$200,000 approved real estate plus government fees, 3-year hold',
+      'agent-and-interview': 'Filing via CBIU Authorised Agent; applicants 16+ complete the interview'
+    },
+    'dominican-republic/descent': {
+      'parent-dominican': 'Parent was a Dominican national',
+      'chain-documented': 'Intervening parent\u2019s Dominican nationality documented in JCE records',
+      'records': 'Can complete consular declaration or JCE transcription with apostilled records'
+    },
+    'el-salvador/investment': {
+      'contribution': 'Can make the US$1,000,000 contribution in BTC or USDT',
+      'deposit-and-thin-rules': 'Can pay the US$999 deposit and accept case-by-case (unregulated) process',
+      'article-94-loss': 'Can avoid the Article 94 loss triggers for naturalized citizens'
+    },
+    'estonia/descent': {
+      'pre-1940-chain': 'Unbroken line from a pre-June 16, 1940 Estonian citizen',
+      'dual-status': 'Also holds another nationality',
+      'records': 'Can document with National Archives records and unbroken certificates'
+    },
+    'grenada/investment': {
+      'inv-ntf': 'Can contribute US$235,000 to the National Transformation Fund',
+      'inv-real-estate': 'Can invest in approved real estate (US$270,000 shared / US$350,000 sole) plus US$50,000 fee',
+      'agent-and-interview': 'Filing via IMA Authorised Local Agent; interviews for applicants 17+'
+    },
+    'guatemala/descent': {
+      'parent-guatemalan': 'Parent was a Guatemalan citizen',
+      'chain-inscribed': 'Intervening parent inscribed with RENAP first',
+      'records': 'Can document with long-form apostilled birth certificate and parent\u2019s RENAP certification/DPI'
+    },
+    'honduras/descent': {
+      'parent-by-birth': 'Parent was Honduran by birth (por nacimiento), incl. accredited Decree 13-2001 status',
+      'filing-jurisdiction': 'Applicant is under age 21 (consular filing)',
+      'records': 'Can document with apostilled records and parent\u2019s certified Honduran birth certificate'
+    },
+    'india/oci': {
+      'cat-former-citizen': 'Former Indian citizen or 1950-baseline origin',
+      'cat-descendant': 'Child/grandchild/great-grandchild of the 1950-baseline class, or qualifying minor',
+      'cat-spouse': 'Foreign spouse of an Indian citizen/OCI holder, registered marriage of 2+ years',
+      'pakistan-bangladesh-exclusion': 'Is or has ever been a citizen of Pakistan or Bangladesh',
+      'records': 'Can document the category with passport, surrender certificate, lineage, or marriage records'
+    },
+    'kosovo/article-6': {
+      'parent-kosovar': 'Parent was a Kosovo citizen (or held origin-based permanent residence) at your birth',
+      'under-18': 'Under 18 (or under 23 and otherwise stateless)',
+      'consents': 'Both parents\u2019 written consent (plus child\u2019s consent at 14-18) obtainable'
+    },
+    'kosovo/article-15': {
+      'born-or-descendant': 'Born in Kosovo or a direct descendant of a person born in Kosovo',
+      'lawful-abroad-and-ties': 'Lawfully resident abroad with documented ongoing family/economic ties to Kosovo',
+      'records': 'Can document lineage, lawful residence abroad, and clean criminal record'
+    },
+    'kosovo/article-31': {
+      'sfrj-1998-resident': 'You or your direct ancestor held SFRY permanent residence in Kosovo on Jan 1, 1998',
+      'records': 'Can document the 1998 residence and the direct line with civil records'
+    },
+    'kyrgyzstan/parental': {
+      'parent-kyrgyz': 'Parent is a Kyrgyz citizen',
+      'border-state-bar': 'Holds citizenship of a bordering state (Kazakhstan, Uzbekistan, Tajikistan, China)',
+      'adult-one-year-residence': 'Adult on Article 14(1): can complete the one-year residence period',
+      'records': 'Can prove the parent\u2019s Kyrgyz citizenship with birth/identity records'
+    },
+    'kyrgyzstan/kairylman': {
+      'ethnicity-documented': 'Civil-registry records explicitly state ethnic Kyrgyz nationality',
+      'kairylman-certificate': 'Can obtain the kairylman certificate under Law No. 175',
+      'border-state-bar': 'Holds citizenship of a bordering state (Kazakhstan, Uzbekistan, Tajikistan, China)',
+      'records': 'Can document with ethnicity records, translated passport, and kairylman certificate'
+    },
+    'latvia/exile-descent': {
+      'citizen-1940': 'Ancestor held Latvian citizenship on June 17, 1940',
+      'flight-deportation': 'Ancestor fled, was deported, or could not return, 1940-1990',
+      'records': 'Can document with State Historical Archives records and legalized generation records'
+    },
+    'malta/descent': {
+      'parent-born-in-malta': 'Parent was born in Malta',
+      'two-generation-foundation': 'Direct-line ascendant born in Malta whose own parent was also born in Malta',
+      'living-parent-registration': 'Living intervening parent registered (or will register by Aug 1, 2028)',
+      'records': 'Can document with Public Registry extracts and apostilled certificates'
+    },
+    'moldova/recognition': {
+      'adult': 'Applicant is aged 18 or older',
+      'ground-modern': 'Parent, grandparent, or great-grandparent born in the Republic of Moldova',
+      'ground-historical': 'Pre-June 28, 1940 birth/domicile line in Bessarabia, N. Bukovina, Hertsa, or Moldavian ASSR',
+      'ground-deportee': 'Deported or refugee from Moldovan territory from June 28, 1940 (or descendant)',
+      'language-constitution': 'Can pass the Romanian language and Constitution evaluations',
+      'in-person': 'Can file in person at ASP or a Moldovan consulate (no power of attorney)',
+      'records': 'Can document with unbroken civil records and criminal clearances'
+    },
+    'montenegro/descent': {
+      'parent-montenegrin': 'Parent was a Montenegrin citizen',
+      'emigrant-ancestor': 'Montenegrin emigrant ancestor within the Act\u2019s kinship degrees',
+      'dual-position': 'Holds another citizenship they intend to keep',
+      'records': 'Can document with Montenegrin registry extracts and apostilled certificates'
+    },
+    'morocco/descent': {
+      'parent-moroccan': 'Parent was a Moroccan national',
+      'chain-documented': 'Intervening parent\u2019s Moroccan nationality documented in civil records',
+      'pre-2007-maternal': 'Claim through a Moroccan mother and born before April 2, 2007',
+      'records': 'Can document with full-copy certificates, parent\u2019s CNIE, and filiation proof'
+    },
+    'nicaragua/descent': {
+      'parent-nicaraguan': 'Parent was a Nicaraguan national',
+      'other-citizenship': 'Also holds US or another foreign citizenship',
+      'legal-counsel': 'Has obtained specialized legal advice on Ley No. 1268 before filing'
+    },
+    'north-macedonia/descent': {
+      'parent-citizen': 'Parent was a North Macedonian citizen at your birth',
+      'emigrant-child': 'Emigrant from North Macedonia, or the emigrant\u2019s child (first degree)',
+      'records': 'Can document with registry extracts and apostilled certificates'
+    },
+    'panama/residency': {
+      'track-qualified-investor': 'Can make a Qualified Investor allocation and hold it 5 years',
+      'track-friendly-nations': 'Friendly Nations national with US$200,000 property, deposit, or employment ties',
+      'track-pensionado': 'Retiree with a guaranteed lifetime pension of US$1,000+/month',
+      'track-reforestation': 'Can invest B/.100,000 (provisional) or B/.350,000 (immediate PR) in certified forestry',
+      'qi-property-tier': 'Qualified Investor real estate meets the correct tier (US$300,000 new / US$500,000 resale)',
+      'records': 'Can document with police/medical certificates and track-specific proofs'
+    },
+    'paraguay/descent-option': {
+      'parent-paraguayan': 'Parent was a Paraguayan citizen',
+      'permanent-residence': 'Has established permanent residence (radicación permanente) in Paraguay',
+      'judicial-declaration': 'Adult able to declare before a Paraguayan court (or ratify at 18)',
+      'records': 'Can document with apostilled, CSJ-translated birth certificate and parent\u2019s records'
+    },
+    'peru/descent': {
+      'parent-by-birth': 'Parent was Peruvian by birth',
+      'third-generation': 'Lineage within the third generation from a Peru-born citizen',
+      'records': 'Can complete consular/RENIEC inscription with apostilled records and parent\u2019s DNI'
+    },
+    'slovenia/origin': {
+      'parent-slovenian': 'Parent was a Slovenian citizen at your birth',
+      'automatic-origin': 'Both parents Slovenian, or you were born in Slovenia',
+      'declaration-window': 'Registered before 18, or can declare between ages 18 and 36',
+      'records': 'Can document with civil-register extracts and a legalized birth certificate'
+    },
+    'slovenia/article-12': {
+      'within-fourth-generation': 'Direct descendant of a Slovenian emigrant within the fourth generation',
+      'one-year-residence': 'Can complete one year of continuous residence in Slovenia with regulated status',
+      'article-10-standards': 'Can meet basic Slovene, subsistence, and clean-record standards',
+      'records': 'Can document the full lineage chain and the residence year'
+    },
+    'slovenia/article-13': {
+      'within-second-generation': 'Emigrant, descendant within the second generation, or autochthonous minority member',
+      'five-years-active-ties': 'Can document 5 years of active involvement in Slovenian organizations abroad',
+      'records': 'Can document lineage plus 5-year organizational activity records'
+    },
+    'south-africa/descent': {
+      'parent-citizen-at-birth': 'Parent held South African citizenship at your birth (incl. ZACC 8 deemed-never-lost)',
+      'parent-loss-not-reversed': 'Parent lost citizenship by Section 7 renunciation, Section 8 deprivation, or pre-Oct 6, 1995',
+      'registration-records': 'Can complete DHA-24/BI-24 and BI-529 registration with status proof'
+    },
+    'south-korea/restoration': {
+      'personally-held': 'Personally held Korean nationality in the past and lost it',
+      'age-65-dual-exception': 'Aged 65+, restoring with permanent residence intent, can sign the Non-Exercise Vow',
+      'restoration-steps': 'Can complete Report of Loss, domestic residence, and MOJ approval steps',
+      'records': 'Can document with family registry extracts, loss report, and apostilled clearances'
+    },
+    'st-kitts-and-nevis/investment': {
+      'inv-sisc': 'Can contribute US$250,000 to the Sustainable Island State Contribution',
+      'inv-pbo': 'Can contribute US$250,000 to a Public Benefit Project',
+      'inv-real-estate': 'Can buy approved real estate (US$325,000 condo/developer or US$600,000 home), 7-year hold',
+      'agent-interview-biometrics': 'Filing via CIU Authorised Agent; interviews (16+) and biometrics completed'
+    },
+    'sweden/descent': {
+      'parent-swedish': 'Parent held Swedish citizenship at your birth',
+      'pre-2015-father-bar': 'Born abroad before Apr 1, 2015 to an unmarried Swedish father and foreign mother',
+      'retention-22': 'Kept Swedish citizenship past 22 (residence, affinity, Nordic years, or retention filing)',
+      'records': 'Can document with Population Register/passport proof and a full birth certificate'
+    },
+    'trinidad-and-tobago/descent': {
+      'parent-or-grandparent-citizen': 'Parent or grandparent held T&T citizenship on your birth date',
+      'born-after-1976': 'Born outside Trinidad and Tobago on or after Aug 1, 1976',
+      'records': 'Can document the unbroken line and the ancestor\u2019s status at your birth'
+    },
+    'tunisia/descent': {
+      'parent-tunisian': 'Parent was a Tunisian national',
+      'chain-documented': 'Intervening parent\u2019s Tunisian citizenship documented and transcribed',
+      'records': 'Can complete consular transcription with full birth certificate and parent\u2019s CIN/passport'
+    },
+    'turkey/descent': {
+      'parent-turkish': 'Parent was a Turkish citizen at your birth',
+      'paternity-established': 'Out-of-wedlock paternal claim: legal paternity (soy bağı) established',
+      'records': 'Can document with apostilled, Turkish-translated birth certificate and parent\u2019s Kimlik/nüfus kaydı'
+    },
+    'turkey/investment': {
+      'inv-real-estate': 'Can invest US$400,000 in eligible real estate (3-year no-sale annotation)',
+      'inv-500k': 'Can invest US$500,000 in capital, deposit, bonds, fund shares, or BES pension',
+      'inv-jobs': 'Can create at least 50 jobs in Turkey',
+      'property-type': 'Property is kat mülkiyeti / kat irtifakı / zoned with building (not raw or agricultural land)',
+      'conformity-and-discretion': 'Can obtain Certificate of Conformity and investor residence permit'
+    },
+    'uae/golden-visa': {
+      'gv-real-estate': 'Owns UAE property valued at 2 million AED or more',
+      'gv-other-categories': 'Fits another Golden Visa category (investor, founder, talent, skilled professional)',
+      'maintain-basis': 'Can maintain the qualifying property, company, or employment basis',
+      'records': 'Can document with title deeds, attested records, medical clearance, and Emirates ID enrollment'
+    },
+    'uruguay/descent': {
+      'parent-or-grandparent-natural-born': 'Parent or grandparent was a natural-born Uruguayan',
+      'inscription': 'Foreign birth inscribed in the Civil Registry (Libro de Extranjeros)',
+      'records': 'Can document with the ancestor\u2019s Uruguayan birth certificate and apostilled records'
+    },
+    'vietnam/facilitated': {
+      'parent-or-grandparent-citizen': 'Biological parent or grandparent is or was a Vietnamese citizen',
+      'dual-retention': 'Other state permits dual nationality (for keeping a foreign passport)',
+      'records': 'Can document the parent\u2019s/grandparent\u2019s Vietnamese citizenship and lodge the file'
+    },
+    'vietnam/birth-registration': {
+      'one-vietnamese-parent': 'Child born abroad to one Vietnamese and one foreign parent',
+      'parental-agreement': 'Both parents formally agreed to choose Vietnamese citizenship at birth registration'
     }
   };
 
