@@ -14,7 +14,10 @@
  * guide states an archive's domain, the finder links to it exactly
  * as stated; the guide states no URL for Chronicling America, Trove,
  * or the FamilySearch Digital Library, so those archives are listed
- * by name without an outbound link.
+ * by name without an outbound link. Archion is the one archive in
+ * the finder that charges: its catalogue search is free, and viewing
+ * its digitized church books requires a paid pass, as its coverage
+ * text states.
  */
 (function () {
   'use strict';
@@ -33,6 +36,24 @@
       url: 'https://matricula-online.eu',
       urlText: 'matricula-online.eu',
       coverage: 'Hosts digitized parish registers, mostly Catholic, from Central Europe, free to browse page by page. Parish baptism, marriage, and burial entries matter where civil registration started late or where a claim needs a record a civil registry no longer holds.'
+    },
+    antenati: {
+      name: 'Antenati',
+      url: 'https://antenati.cultura.gov.it',
+      urlText: 'antenati.cultura.gov.it',
+      coverage: 'The Ancestors Portal of the Italian State Archives, run by the Directorate General for Archives of the Ministry of Culture. It publishes digital reproductions of the civil status registers the State Archives hold, the registers that record births, marriages, and deaths, and consulting them is free of charge. Use it to confirm each Italian record exists and note its archive, register, and year before ordering the certified copy.'
+    },
+    szukajwarchiwach: {
+      name: 'Szukajwarchiwach',
+      url: 'https://szukajwarchiwach.gov.pl',
+      urlText: 'szukajwarchiwach.gov.pl',
+      coverage: 'The Polish state archives\' own service, run by the National Digital Archives. It presents scans and descriptions of archive materials held across the Polish state archives, free of charge and with no login required to search. For descent research it carries the metrical records, the parish and civil registration registers of births, marriages, and deaths that the state archives hold.'
+    },
+    archion: {
+      name: 'Archion',
+      url: 'https://www.archion.de',
+      urlText: 'archion.de',
+      coverage: 'The church book portal of the Protestant church in Germany, holding digitized Protestant church books: baptisms, marriages, burials, and confirmations. Archion charges for viewing: searching its database is free, but viewing the digitized church books requires a paid pass (Archion lists a one-month pass at 19.90 euros including VAT, and passes run for a set period and are not automatically renewed). Confirm a parish\'s books are online in the free search before buying a pass.'
     },
     chroniclingAmerica: {
       name: 'Chronicling America',
@@ -68,8 +89,9 @@
    * descent route covered on this site. */
   var COUNTRIES = [
     { id: 'ireland', name: 'Ireland', matches: { birth: ['irishGenealogy'], marriage: ['irishGenealogy'], death: ['irishGenealogy'], genealogies: ['familySearchLibrary'] } },
-    { id: 'germany', name: 'Germany', matches: { birth: ['matricula'], marriage: ['matricula'], death: ['matricula'], genealogies: ['familySearchLibrary'] } },
-    { id: 'poland', name: 'Poland', matches: { birth: ['matricula'], marriage: ['matricula'], death: ['matricula'], genealogies: ['familySearchLibrary'] } },
+    { id: 'italy', name: 'Italy', matches: { birth: ['antenati'], marriage: ['antenati'], death: ['antenati'], genealogies: ['familySearchLibrary'] } },
+    { id: 'germany', name: 'Germany', matches: { birth: ['matricula', 'archion'], marriage: ['matricula', 'archion'], death: ['matricula', 'archion'], genealogies: ['familySearchLibrary'] } },
+    { id: 'poland', name: 'Poland', matches: { birth: ['matricula', 'szukajwarchiwach'], marriage: ['matricula', 'szukajwarchiwach'], death: ['matricula', 'szukajwarchiwach'], genealogies: ['familySearchLibrary'] } },
     { id: 'croatia', name: 'Croatia', matches: { birth: ['matricula'], marriage: ['matricula'], death: ['matricula'], genealogies: ['familySearchLibrary'] } },
     { id: 'austria', name: 'Austria', matches: { birth: ['matricula'], marriage: ['matricula'], death: ['matricula'], genealogies: ['familySearchLibrary'] } },
     { id: 'united-states', name: 'United States', matches: { newspapers: ['chroniclingAmerica'], genealogies: ['familySearchLibrary'] } },

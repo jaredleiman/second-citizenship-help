@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dual Citizenship Checker | Second Citizenship Help</title>
+  <meta name="description" content="Pick your current citizenship and a country you are looking at. The checker reports the dual nationality position stated in that country's guide on this site: allowed, restricted or conditional, not allowed, or a special status instead. Countries whose guides state no position are shown as not covered yet. General information only, not legal advice.">
+  <link rel="canonical" href="https://secondcitizenshiphelp.com/dual-citizenship-checker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Second Citizenship Help">
+  <meta property="og:title" content="Dual Citizenship Checker | Second Citizenship Help">
+  <meta property="og:description" content="Pick your current citizenship and a country you are looking at. The checker reports the dual nationality position stated in that country's guide on this site: allowed, restricted or conditional, not allowed, or a special status instead. Countries whose guides state no position are shown as not covered yet. General information only, not legal advice.">
+  <meta property="og:url" content="https://secondcitizenshiphelp.com/dual-citizenship-checker.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dual Citizenship Checker | Second Citizenship Help">
+  <meta name="twitter:description" content="Pick your current citizenship and a country you are looking at. The checker reports the dual nationality position stated in that country's guide on this site: allowed, restricted or conditional, not allowed, or a special status instead. Countries whose guides state no position are shown as not covered yet. General information only, not legal advice.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Dual Citizenship Checker | Second Citizenship Help",
+        "description": "Pick your current citizenship and a country you are looking at. The checker reports the dual nationality position stated in that country's guide on this site: allowed, restricted or conditional, not allowed, or a special status instead. Countries whose guides state no position are shown as not covered yet. General information only, not legal advice.",
+        "url": "https://secondcitizenshiphelp.com/dual-citizenship-checker.html",
+        "isPartOf": {
+          "@id": "https://secondcitizenshiphelp.com/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://secondcitizenshiphelp.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Dual Citizenship Checker",
+            "item": "https://secondcitizenshiphelp.com/dual-citizenship-checker.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where do these answers come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each answer is drawn from that country's guide on this site, and every result names the guide and the section the position came from. The guides cover 90 countries. Eight of them state no dual nationality position, and those countries are shown as not covered yet rather than answered from outside sources."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does restricted or conditional mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It means the guide states a permission with conditions attached, or a permission that covers some routes and not others. The conditions on this page include treaty-only permission, a permitted-country list, an exemption from renouncing that applies to one route only, and approval that must be granted case by case. The result text states the condition the guide names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my current country get a say?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Two sets of law apply at once. This checker reports the target country's position as its guide states it. Your current country has its own rules about holding another citizenship, and several guides make the same point in their own words: whether your existing citizenship survives is decided by your own country's law. Check both sides before filing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does an allowed answer mean I qualify for citizenship?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The answer covers one question only: whether the target country's law, as its guide states it, lets a person hold its citizenship alongside another one. It says nothing about whether you qualify for a route. The eligibility checker tests route qualifications from the same guides, and a firm reviews a full case before anything is filed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does special status instead mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It means the guide for that country covers a status that is not citizenship. India's Overseas Citizen of India registration is a lifelong visa status, Hong Kong's Right of Abode is a residency status, and the United Arab Emirates routes in the guide are residency permits only. There is no second citizenship in those guides to hold alongside your current one."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .dual-tool { background: var(--surface-alt); border: 1px solid var(--rule); padding: 1.5rem; margin: 1.5rem 0; }
+    .dual-field { margin: 0 0 1.25rem; }
+    .dual-field label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    .dual-select { width: 100%; max-width: 34rem; padding: 0.6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); }
+    .dual-verdict { font-weight: 700; font-size: 1.15rem; border-left: 4px solid var(--navy); padding-left: 0.75rem; margin: 1rem 0 0.75rem; }
+    .dual-verdict-none { border-left-color: var(--rule); color: var(--ink-secondary); }
+    .dual-note { font-weight: 600; }
+    .dual-source { display: block; color: var(--ink-secondary); font-size: 0.88rem; margin-top: 0.35rem; }
+    .dual-count { color: var(--ink-secondary); margin: 0.5rem 0 0; }
+    .dual-prompt { margin: 1rem 0 0; }
+    .alerts-signup { background: var(--surface-alt); border: 1px solid var(--rule); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .alerts-signup h2 { margin-top: 0; }
+    .alerts-label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    .alerts-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .alerts-input { flex: 1 1 16rem; padding: 0.6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); }
+    .alerts-button { background: var(--navy); color: #FFFFFF; border: none; padding: 0.6rem 1.3rem; font: inherit; font-weight: 600; cursor: pointer; }
+    .alerts-button:hover { background: var(--navy-hover); }
+    .alerts-button:disabled { opacity: 0.6; cursor: default; }
+    .alerts-status { margin: 0.75rem 0 0; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M4.2 7.5h15.6M4.2 16.5h15.6"/></svg>
+        <span>Second Citizenship Help</span>
+      </a>
+      <a class="menu-toggle" href="#site-menu" data-menu-toggle aria-controls="site-menu" aria-expanded="false">
+        <span>Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </a>
+    </div>
+  </header>
+
+  <nav id="site-menu" class="site-menu" aria-label="Primary navigation" aria-hidden="true">
+    <div class="site-menu-inner">
+      <div class="site-menu-bar">
+        <p class="site-menu-title">Second Citizenship Help</p>
+        <a class="menu-close" href="#main-content" data-menu-close aria-label="Close menu">Close &times;</a>
+      </div>
+      <ul class="menu-primary-links">
+        <li><a href="index.html">Directory</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+      </ul>
+      <p class="menu-section-label">Browse by Route</p>
+      <ul class="menu-route-list">
+        <li><a href="citizenship-by-descent.html">Citizenship by Descent</a></li>
+        <li><a href="citizenship-by-marriage.html">Citizenship by Marriage</a></li>
+        <li><a href="residency-routes.html">Residency and Investment Routes</a></li>
+        <li><a href="citizenship-law-changes.html">Citizenship Law Changes</a></li>
+        <li><a href="citizenship-deadlines.html">Citizenship Deadlines</a></li>
+        <li><a href="eligibility-checker.html">Eligibility Checker</a></li>
+      </ul>
+      <p class="menu-section-label">Country Guides</p>
+      <ul class="menu-country-list">
+          <li><a href="italy.html">Italy</a></li>
+          <li><a href="poland.html">Poland</a></li>
+          <li><a href="germany.html">Germany</a></li>
+          <li><a href="spain.html">Spain</a></li>
+          <li><a href="ireland.html">Ireland</a></li>
+          <li><a href="france.html">France</a></li>
+          <li><a href="greece.html">Greece</a></li>
+          <li><a href="portugal.html">Portugal</a></li>
+          <li><a href="hungary.html">Hungary</a></li>
+          <li><a href="croatia.html">Croatia</a></li>
+          <li><a href="romania.html">Romania</a></li>
+          <li><a href="lithuania.html">Lithuania</a></li>
+          <li><a href="austria.html">Austria</a></li>
+          <li><a href="czechia.html">Czechia</a></li>
+          <li><a href="slovakia.html">Slovakia</a></li>
+          <li><a href="latvia.html">Latvia</a></li>
+          <li><a href="estonia.html">Estonia</a></li>
+          <li><a href="bulgaria.html">Bulgaria</a></li>
+          <li><a href="serbia.html">Serbia</a></li>
+          <li><a href="bosnia.html">Bosnia and Herzegovina</a></li>
+          <li><a href="montenegro.html">Montenegro</a></li>
+          <li><a href="north-macedonia.html">North Macedonia</a></li>
+          <li><a href="albania.html">Albania</a></li>
+          <li><a href="cyprus.html">Cyprus</a></li>
+          <li><a href="malta.html">Malta</a></li>
+          <li><a href="israel.html">Israel</a></li>
+          <li><a href="mexico.html">Mexico</a></li>
+          <li><a href="brazil.html">Brazil</a></li>
+          <li><a href="philippines.html">Philippines</a></li>
+          <li><a href="argentina.html">Argentina</a></li>
+          <li><a href="chile.html">Chile</a></li>
+          <li><a href="ecuador.html">Ecuador</a></li>
+          <li><a href="dominican-republic.html">Dominican Republic</a></li>
+          <li><a href="peru.html">Peru</a></li>
+          <li><a href="colombia.html">Colombia</a></li>
+          <li><a href="uae.html">United Arab Emirates</a></li>
+          <li><a href="south-korea.html">South Korea</a></li>
+          <li><a href="india.html">India</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-band">
+      <div class="container">
+        <p class="kicker">Dual Citizenship Checker</p>
+        <h1>Can you hold two citizenships?</h1>
+      </div>
+    </section>
+
+    <div class="content-section">
+      <div class="container">
+        <article class="editorial-column">
+
+          <p class="lead">
+            Before a route matters, this question comes first: will the country let you hold its citizenship alongside the one you already have? Some countries permit it outright. Some permit it only on conditions, or only on some routes. Some require renunciation, and a few guides on this site cover statuses that are not citizenship at all. This checker reports the position each country guide on this site states, names the guide section it came from, and says so plainly where a guide states no position.
+          </p>
+          <p>
+            Two sets of law decide a real case. This page reports the target country's side, taken from its guide. Your current country has its own rules about holding another citizenship, and those rules are the other half of the answer. Nothing here tests whether you qualify for a route; the <a href="eligibility-checker.html">eligibility checker</a> does that, from the same guides.
+          </p>
+
+          <div class="dual-tool" id="dual-citizenship">
+            <div class="dual-field">
+              <label for="dual-origin">Your current citizenship</label>
+              <select class="dual-select" id="dual-origin">
+              </select>
+            </div>
+            <div class="dual-field">
+              <label for="dual-target">Country you are looking at</label>
+              <select class="dual-select" id="dual-target">
+              </select>
+            </div>
+            <div id="dual-body"></div>
+            <p class="dual-count" id="dual-count"></p>
+          </div>
+
+          <noscript>
+            <p>
+              The interactive checker needs JavaScript, but every position it reports is stated in the country guides themselves. Three examples: the <a href="germany.html">Germany guide</a> states that dual and multiple citizenships are permitted across descent, restoration, declaration, spousal naturalization, and residence naturalization; the <a href="nicaragua.html">Nicaragua guide</a> states that dual nationality was eliminated on January 16, 2026 under Ley No. 1268; and the <a href="india.html">India guide</a> states that Overseas Citizen of India registration is a visa status rather than citizenship, in a country that prohibits dual citizenship. Start from the <a href="index.html">country directory</a> and read the guide for the country you are interested in.
+            </p>
+          </noscript>
+
+          <section aria-labelledby="dual-verdicts-heading">
+            <h2 id="dual-verdicts-heading">What the verdicts mean</h2>
+            <p>
+              <strong>Allowed</strong> means the guide states that the country permits holding its citizenship alongside an existing one, with no renunciation condition on the routes the guide covers. A retention rule can still apply to citizens born abroad in some of these countries, and the result text says so where the guide states one.
+            </p>
+            <p>
+              <strong>Restricted or conditional</strong> means the guide states a permission with conditions attached, or a permission that covers some routes and not others. Read the condition in the result text before drawing any conclusion, because the condition is usually the whole answer.
+            </p>
+            <p>
+              <strong>Not allowed</strong> means the guide states that the country prohibits dual nationality, or that taking its citizenship requires renouncing the citizenship you hold. Treat these answers as a stop sign for dual citizenship planning, not as a comment on the country's other routes.
+            </p>
+            <p>
+              <strong>Special status instead</strong> means the guide for that country covers a status that is not citizenship, such as India's OCI registration, Hong Kong's Right of Abode, or residency permits in the United Arab Emirates. There is no second citizenship in those guides to hold alongside your current one.
+            </p>
+          </section>
+
+          <section aria-labelledby="dual-origin-heading">
+            <h2 id="dual-origin-heading">Where your current citizenship changes the answer</h2>
+            <p>
+              For most countries the position in the guide is stated generally, and the checker reports it the same way for every current citizenship. Three guides make the answer depend on the citizenship you already hold, and the checker applies those rules when you select one of them. Latvia permits ordinary dual nationality only with EU, EFTA, and NATO member states plus Australia, Brazil, and New Zealand, while its exile-descendant registration carries no such limit. Kyrgyzstan prohibits dual citizenship with its four bordering states outright. India bars OCI registration to anyone who is or ever was a citizen of Pakistan or Bangladesh. Everywhere else, remember the second half of the test: your own country's rules decide whether your existing citizenship survives taking another one.
+            </p>
+          </section>
+
+          <section id="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <h3>Where do these answers come from?</h3>
+                <p>
+                  Each answer is drawn from that country's guide on this site, and every result names the guide and the section the position came from. The guides cover 90 countries. Eight of them state no dual nationality position, and those countries are shown as not covered yet rather than answered from outside sources.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>What does restricted or conditional mean?</h3>
+                <p>
+                  It means the guide states a permission with conditions attached, or a permission that covers some routes and not others. The conditions on this page include treaty-only permission, a permitted-country list, an exemption from renouncing that applies to one route only, and approval that must be granted case by case. The result text states the condition the guide names.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Does my current country get a say?</h3>
+                <p>
+                  Yes. Two sets of law apply at once. This checker reports the target country's position as its guide states it. Your current country has its own rules about holding another citizenship, and several guides make the same point in their own words: whether your existing citizenship survives is decided by your own country's law. Check both sides before filing.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Does an allowed answer mean I qualify for citizenship?</h3>
+                <p>
+                  No. The answer covers one question only: whether the target country's law, as its guide states it, lets a person hold its citizenship alongside another one. It says nothing about whether you qualify for a route. The eligibility checker tests route qualifications from the same guides, and a firm reviews a full case before anything is filed.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>What does special status instead mean?</h3>
+                <p>
+                  It means the guide for that country covers a status that is not citizenship. India's Overseas Citizen of India registration is a lifelong visa status, Hong Kong's Right of Abode is a residency status, and the United Arab Emirates routes in the guide are residency permits only. There is no second citizenship in those guides to hold alongside your current one.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="alerts-signup" aria-labelledby="alerts-signup-heading">
+            <h2 id="alerts-signup-heading">Get citizenship law changes by email</h2>
+            <p>A short email about once a month, and whenever a tracked law changes, covering the changes documented on this site.</p>
+            <form class="alerts-form" action="https://formspree.io/f/mbgyjgje" method="post" data-alerts-form>
+              <input type="hidden" name="signup_type" value="law-change-alerts">
+              <input type="hidden" name="_subject" value="Law-change alerts signup">
+              <label class="alerts-label" for="alerts-email">Email address</label>
+              <span class="alerts-row">
+                <input class="alerts-input" type="email" id="alerts-email" name="email" required autocomplete="email" placeholder="you@example.com">
+                <button class="alerts-button" type="submit">Sign up</button>
+              </span>
+              <p class="alerts-status" data-alerts-status role="status" hidden></p>
+            </form>
+          </section>
+
+          <section aria-labelledby="dual-disclosure">
+            <h2 id="dual-disclosure">Disclosure</h2>
+            <p>
+              Second Citizenship Help is a matching service, not a law firm. We do not provide legal advice, we do not prepare or file applications, and we are not affiliated with any government. When you submit an inquiry, it is sent to one independent law firm or licensed consultancy that handles cases for the country and route you selected. That firm may pay us a fixed fee for the introduction. The firm, not Second Citizenship Help, reviews your situation, decides whether you qualify, and sets its own fees for any legal work. Any information on this site is general information about how routes work, not advice about your case.
+            </p>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Second Citizenship Help</p>
+      <p class="footer-disclosure">
+        Submitting sends your inquiry to one independent firm for this country and route. Second Citizenship Help is a matching service, not a law firm.
+      </p>
+      <ul class="footer-links">
+        <li><a href="about.html">About and Full Disclosure</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="index.html">Directory</a></li>
+        <li><a href="poland.html">Poland</a></li>
+        <li><a href="germany.html">Germany</a></li>
+        <li><a href="spain.html">Spain</a></li>
+      </ul>
+    
+      <p class="footer-meta">Design: HTML5 UP</p>
+    </div>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script src="assets/dual-citizenship.js"></script>
+  <script src="assets/alerts.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7e71be1d6e6440db949580a06666170"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
