@@ -25,11 +25,11 @@
  *                 residency), so there is no dual citizenship
  *                 answer to give.
  *
- * Two entries also depend on the visitor's current citizenship,
+ * Four entries also depend on the visitor's current citizenship,
  * because their guides make the answer depend on it: Latvia's
- * permitted-country list (originAllowed) and the statutory bars
- * for particular origins in the Kyrgyzstan and India guides
- * (originBlocked).
+ * permitted-country list and Spain's renunciation exemptions
+ * (originAllowed), and the statutory bars for particular origins
+ * in the Kyrgyzstan and India guides (originBlocked).
  */
 (function () {
   'use strict';
@@ -150,9 +150,9 @@
         explanation: 'Canada places no restriction on dual or multiple nationality. Securing a Citizenship Certificate by descent requires no renunciation of US or other foreign citizenship.'
       },
       {
-        id: 'chile', name: 'Chile', guide: 'chile.html', verdict: null,
-        source: null,
-        explanation: null
+        id: 'chile', name: 'Chile', guide: 'chile.html', verdict: 'allowed',
+        source: 'Chile guide, "Dual nationality under the Constitution"',
+        explanation: 'Chilean consular guidance treats dual nationality as permitted, and recognizing Chilean nationality by descent does not require giving up an existing citizenship under Chilean law. Article 11 of the Constitution lists loss causes, including voluntary naturalization abroad with exceptions for Spain and treaty countries, so Chileans taking another citizenship should read those causes first.'
       },
       {
         id: 'colombia', name: 'Colombia', guide: 'colombia.html', verdict: 'allowed',
@@ -230,9 +230,9 @@
         explanation: 'Under Germany\'s current Nationality Act, dual and multiple citizenships are permitted across descent, restoration, declaration, spousal naturalization, and five-year residence naturalization, though applicants must check whether their own home country restricts dual nationality.'
       },
       {
-        id: 'greece', name: 'Greece', guide: 'greece.html', verdict: null,
-        source: null,
-        explanation: null
+        id: 'greece', name: 'Greece', guide: 'greece.html', verdict: 'allowed',
+        source: 'Greece guide, "Dual citizenship under the Citizenship Code"',
+        explanation: 'Greek law treats persons with more than one nationality, one of which is Greek, as Greek citizens, and the Citizenship Code (Law 3284/2004) does not require a person recognized as Greek by descent to renounce an existing citizenship. Under Article 16 of the Code, acquiring a foreign citizenship ends Greek citizenship only with permission of the Minister of the Interior.'
       },
       {
         id: 'grenada', name: 'Grenada', guide: 'grenada.html', verdict: 'allowed',
@@ -285,9 +285,9 @@
         explanation: 'Law of Return immigrants may retain dual citizenship. The renunciation condition sits on the separate track: general naturalisation under the Nationality Law for non-Law-of-Return residents generally requires renouncing existing foreign nationality.'
       },
       {
-        id: 'italy', name: 'Italy', guide: 'italy.html', verdict: null,
-        source: null,
-        explanation: null
+        id: 'italy', name: 'Italy', guide: 'italy.html', verdict: 'allowed',
+        source: 'Italy guide, "Dual citizenship under Law 91/1992"',
+        explanation: 'Dual citizenship is permitted by Italian law. Article 11 of Law 91/1992 provides that an Italian citizen who acquires another citizenship keeps Italian citizenship unless they expressly renounce it, and claiming Italian citizenship by descent or marriage does not require giving up a current citizenship under Italian law.'
       },
       {
         id: 'jamaica', name: 'Jamaica', guide: 'jamaica.html', verdict: 'allowed',
@@ -395,9 +395,9 @@
         explanation: 'Paraguay does not demand renunciation of prior nationality to grant a Carta de Naturalización, and Article 149 addresses multiple nationality via reciprocity treaty. But Constitution Article 150 revokes naturalized Paraguayan citizenship upon judicially declared unjustified absence from Paraguay exceeding three years, or upon voluntarily acquiring another nationality afterwards.'
       },
       {
-        id: 'peru', name: 'Peru', guide: 'peru.html', verdict: null,
-        source: null,
-        explanation: null
+        id: 'peru', name: 'Peru', guide: 'peru.html', verdict: 'allowed',
+        source: 'Peru guide, "Dual nationality under the Constitution and Law 26574"',
+        explanation: 'Peru accepts dual and even multiple nationality. Article 53 of the Constitution provides that Peruvian nationality is not lost except by express renunciation before a Peruvian authority, and Article 9 of Law No. 26574 provides that Peruvians by birth who adopt another nationality keep Peruvian nationality unless they expressly renounce it. Recognizing Peruvian nationality by descent does not require giving up a current citizenship under Peruvian law.'
       },
       {
         id: 'philippines', name: 'Philippines', guide: 'philippines.html', verdict: 'allowed',
@@ -405,14 +405,14 @@
         explanation: 'Republic Act No. 9225 explicitly permits former natural-born Filipino citizens who naturalized abroad to reacquire Philippine citizenship by taking the statutory Oath of Allegiance while holding dual citizenship with their foreign nationality. The route applies strictly to former natural-born citizens and their included unmarried children under 18, not as a first-time ancestry route for people who never held Philippine citizenship.'
       },
       {
-        id: 'poland', name: 'Poland', guide: 'poland.html', verdict: null,
-        source: null,
-        explanation: null
+        id: 'poland', name: 'Poland', guide: 'poland.html', verdict: 'allowed',
+        source: 'Poland guide, "Dual citizenship under the 2009 Citizenship Act"',
+        explanation: 'Article 3 of the Act of 2 April 2009 on Polish Citizenship provides that a Polish citizen who also holds another citizenship has the same rights and obligations as a person holding only Polish citizenship, and cannot invoke the other citizenship against Poland. Confirming Polish citizenship by descent does not require renouncing a current citizenship under Polish law.'
       },
       {
-        id: 'portugal', name: 'Portugal', guide: 'portugal.html', verdict: null,
-        source: null,
-        explanation: null
+        id: 'portugal', name: 'Portugal', guide: 'portugal.html', verdict: 'allowed',
+        source: 'Portugal guide, "Dual citizenship under the Nationality Law"',
+        explanation: 'Portuguese law allows dual citizenship, and acquiring Portuguese citizenship does not imply loss of the citizenship of origin. Under Article 8 of the Nationality Law (Law No. 37/81), loss follows a declaration by a dual national that they do not want to be Portuguese, without prejudice to other provisions of the law.'
       },
       {
         id: 'romania', name: 'Romania', guide: 'romania.html', verdict: 'allowed',
@@ -455,9 +455,14 @@
         explanation: 'Under Articles 9 and 10 of the Nationality Act, South Korea generally prohibits dual nationality upon restoration or naturalization. The specific exception is former Korean nationals aged 65 or older who restore nationality intending to reside permanently in South Korea, provided they submit the Foreign Nationality Non-Exercise Vow within one year of approval. The Overseas Korean F-4 visa is a residence permit, not citizenship.'
       },
       {
-        id: 'spain', name: 'Spain', guide: 'spain.html', verdict: null,
-        source: null,
-        explanation: null
+        id: 'spain', name: 'Spain', guide: 'spain.html', verdict: 'restricted',
+        source: 'Spain guide, "Dual nationality: the general rule and its exceptions"',
+        explanation: 'Spain restricts dual nationality with wide exceptions. Article 23(b) of the Civil Code generally requires renouncing a previous nationality when acquiring Spanish nationality by option, naturalization letter, or residence, but nationals of Ibero-American countries, Andorra, the Philippines, Equatorial Guinea, and Portugal, and Sephardic Jews originating from Spain, are exempt, and French nationals are covered by the 2022 Spain-France convention. Descent-based nationality of origin sits outside the renunciation condition.',
+        originAllowed: {
+          origins: ['argentina', 'colombia', 'mexico', 'philippines'],
+          verdict: 'allowed',
+          note: 'Your current citizenship is on the exempt list in Article 23(b) of the Civil Code (Ibero-American countries and the Philippines are named there, along with Andorra, Equatorial Guinea, and France), so acquiring Spanish nationality does not require renouncing it under Spanish law.'
+        }
       },
       {
         id: 'sri-lanka', name: 'Sri Lanka', guide: 'sri-lanka.html', verdict: 'restricted',
@@ -485,9 +490,9 @@
         explanation: 'Naturalisation carries a renunciation condition: under Article 9 of the Nationality Act, a foreign national approved for naturalisation must provide a certificate of loss of the original nationality within one year of permission, or of reaching the age at which renunciation is allowed under the home country\'s law. The guide\'s dual nationality warning sits on the naturalisation routes, including naturalisation through marriage.'
       },
       {
-        id: 'thailand', name: 'Thailand', guide: 'thailand.html', verdict: null,
-        source: null,
-        explanation: null
+        id: 'thailand', name: 'Thailand', guide: 'thailand.html', verdict: 'restricted',
+        source: 'Thailand guide, "Dual nationality: what the statute actually says"',
+        explanation: 'Thai law does not recognize dual nationality as a general right. The Nationality Act B.E. 2508 provides renunciation declarations in Sections 13 to 15, loss of Thai nationality on foreign naturalization under Section 22, and revocation of naturalized Thai nationality in defined cases under Sections 16 and 19, including continued use of a former nationality. Official guidance treats cases individually, so get advice on your specific facts.'
       },
       {
         id: 'trinidad-and-tobago', name: 'Trinidad and Tobago', guide: 'trinidad-and-tobago.html', verdict: 'restricted',
@@ -645,7 +650,8 @@
 
     var covered = 0;
     DATA.countries.forEach(function (c) { if (c.verdict) covered++; });
-    count.textContent = covered + ' of the ' + DATA.countries.length + ' country guides on this site state a dual nationality position. The rest are shown as not covered yet.';
+    count.textContent = covered + ' of the ' + DATA.countries.length + ' country guides on this site state a dual nationality position.' +
+      (covered < DATA.countries.length ? ' The rest are shown as not covered yet.' : '');
 
     function update() {
       render(originSelect.value, targetSelect.value, body);
