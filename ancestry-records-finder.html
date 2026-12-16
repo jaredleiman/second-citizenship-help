@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ancestry Records Finder | Second Citizenship Help</title>
+  <meta name="description" content="Pick a country and a record type and get the free archives that hold those records: Irish Genealogy, Matricula, Chronicling America, Trove, and the FamilySearch Digital Library, the five free sites the genealogy guide on this site cites.">
+  <link rel="canonical" href="https://secondcitizenshiphelp.com/ancestry-records-finder.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Second Citizenship Help">
+  <meta property="og:title" content="Document Checklist | Second Citizenship Help">
+  <meta property="og:description" content="Pick a country and a record type and get the free archives that hold those records: Irish Genealogy, Matricula, Chronicling America, Trove, and the FamilySearch Digital Library, the five free sites the genealogy guide on this site cites.">
+  <meta property="og:url" content="https://secondcitizenshiphelp.com/ancestry-records-finder.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Document Checklist | Second Citizenship Help">
+  <meta name="twitter:description" content="Pick a country and a record type and get the free archives that hold those records: Irish Genealogy, Matricula, Chronicling America, Trove, and the FamilySearch Digital Library, the five free sites the genealogy guide on this site cites.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Ancestry Records Finder | Second Citizenship Help",
+        "description": "Pick a country and a record type and get the free archives that hold those records: Irish Genealogy, Matricula, Chronicling America, Trove, and the FamilySearch Digital Library, the five free sites the genealogy guide on this site cites.",
+        "url": "https://secondcitizenshiphelp.com/ancestry-records-finder.html",
+        "isPartOf": {
+          "@id": "https://secondcitizenshiphelp.com/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://secondcitizenshiphelp.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Ancestry Records Finder",
+            "item": "https://secondcitizenshiphelp.com/ancestry-records-finder.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are the archives in this finder really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Irish Genealogy, Matricula, Chronicling America, Trove, and the FamilySearch Digital Library are all free to search or read, as the genealogy guide on this site describes. Free sites locate a record and confirm it exists. The certified copies a filing rests on are ordered separately and can carry fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which countries does the finder cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only the countries the genealogy guide ties to a named archive: Ireland, Germany, Poland, Croatia, Austria, the United States, and Australia. A country with no cited free archive does not appear, rather than being matched to an archive the site does not cite."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I file my claim with records from these sites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The records are enough to build the chain and check it. The filing itself rests on official or certified records, such as long-form civil certificates and registry extracts, with apostilles and certified translations where the country requires them. Use the free sites to find each record first, then order certified copies of the ones your route requires."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .records-tool { background: var(--surface-alt); border: 1px solid var(--rule); padding: 1.5rem; margin: 1.5rem 0; }
+    .records-field { margin: 0 0 1.25rem; }
+    .records-field label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    .records-select { width: 100%; max-width: 34rem; padding: 0.6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); }
+    .records-result { border: 1px solid var(--rule); background: var(--surface); padding: 0.5rem 1.25rem 1rem; margin: 0 0 1rem; }
+    .records-result h3 { margin-bottom: 0.35rem; }
+    .records-source { color: var(--ink-secondary); margin: 0.5rem 0 0; }
+    .records-empty { margin: 0; }
+    .alerts-signup { background: var(--surface-alt); border: 1px solid var(--rule); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .alerts-signup h2 { margin-top: 0; }
+    .alerts-label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    .alerts-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .alerts-input { flex: 1 1 16rem; padding: 0.6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); }
+    .alerts-button { background: var(--navy); color: #FFFFFF; border: none; padding: 0.6rem 1.3rem; font: inherit; font-weight: 600; cursor: pointer; }
+    .alerts-button:hover { background: var(--navy-hover); }
+    .alerts-button:disabled { opacity: 0.6; cursor: default; }
+    .alerts-status { margin: 0.75rem 0 0; font-weight: 600; }
+    @media print {
+      .site-header, .site-menu, .site-footer, .alerts-signup, .skip-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M4.2 7.5h15.6M4.2 16.5h15.6"/></svg>
+        <span>Second Citizenship Help</span>
+      </a>
+      <a class="menu-toggle" href="#site-menu" data-menu-toggle aria-controls="site-menu" aria-expanded="false">
+        <span>Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </a>
+    </div>
+  </header>
+
+  <nav id="site-menu" class="site-menu" aria-label="Primary navigation" aria-hidden="true">
+    <div class="site-menu-inner">
+      <div class="site-menu-bar">
+        <p class="site-menu-title">Second Citizenship Help</p>
+        <a class="menu-close" href="#main-content" data-menu-close aria-label="Close menu">Close &times;</a>
+      </div>
+      <ul class="menu-primary-links">
+        <li><a href="index.html">Directory</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+      </ul>
+      <p class="menu-section-label">Browse by Route</p>
+      <ul class="menu-route-list">
+        <li><a href="citizenship-by-descent.html">Citizenship by Descent</a></li>
+        <li><a href="citizenship-by-marriage.html">Citizenship by Marriage</a></li>
+        <li><a href="residency-routes.html">Residency and Investment Routes</a></li>
+        <li><a href="citizenship-law-changes.html">Citizenship Law Changes</a></li>
+        <li><a href="citizenship-deadlines.html">Citizenship Deadlines</a></li>
+        <li><a href="eligibility-checker.html">Eligibility Checker</a></li>
+      </ul>
+      <p class="menu-section-label">Country Guides</p>
+      <ul class="menu-country-list">
+          <li><a href="italy.html">Italy</a></li>
+          <li><a href="poland.html">Poland</a></li>
+          <li><a href="germany.html">Germany</a></li>
+          <li><a href="spain.html">Spain</a></li>
+          <li><a href="ireland.html">Ireland</a></li>
+          <li><a href="france.html">France</a></li>
+          <li><a href="greece.html">Greece</a></li>
+          <li><a href="portugal.html">Portugal</a></li>
+          <li><a href="hungary.html">Hungary</a></li>
+          <li><a href="croatia.html">Croatia</a></li>
+          <li><a href="romania.html">Romania</a></li>
+          <li><a href="lithuania.html">Lithuania</a></li>
+          <li><a href="austria.html">Austria</a></li>
+          <li><a href="czechia.html">Czechia</a></li>
+          <li><a href="slovakia.html">Slovakia</a></li>
+          <li><a href="latvia.html">Latvia</a></li>
+          <li><a href="estonia.html">Estonia</a></li>
+          <li><a href="bulgaria.html">Bulgaria</a></li>
+          <li><a href="serbia.html">Serbia</a></li>
+          <li><a href="bosnia.html">Bosnia and Herzegovina</a></li>
+          <li><a href="montenegro.html">Montenegro</a></li>
+          <li><a href="north-macedonia.html">North Macedonia</a></li>
+          <li><a href="albania.html">Albania</a></li>
+          <li><a href="cyprus.html">Cyprus</a></li>
+          <li><a href="malta.html">Malta</a></li>
+          <li><a href="israel.html">Israel</a></li>
+          <li><a href="mexico.html">Mexico</a></li>
+          <li><a href="brazil.html">Brazil</a></li>
+          <li><a href="philippines.html">Philippines</a></li>
+          <li><a href="argentina.html">Argentina</a></li>
+          <li><a href="chile.html">Chile</a></li>
+          <li><a href="ecuador.html">Ecuador</a></li>
+          <li><a href="dominican-republic.html">Dominican Republic</a></li>
+          <li><a href="peru.html">Peru</a></li>
+          <li><a href="colombia.html">Colombia</a></li>
+          <li><a href="uae.html">United Arab Emirates</a></li>
+          <li><a href="south-korea.html">South Korea</a></li>
+          <li><a href="india.html">India</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-band">
+      <div class="container">
+        <p class="kicker">Ancestry Records Finder</p>
+        <h1>Find the free archive that holds your ancestor's record</h1>
+      </div>
+    </section>
+
+    <div class="content-section">
+      <div class="container">
+        <article class="editorial-column">
+
+          <p class="lead">
+            Citizenship by descent claims stand on records: births, marriages, deaths, and the paper trail of an ancestor's emigration and naturalization. Pick the country where the record was created and the type of record you need, and this finder returns the free archives that hold it. Every archive listed here is one the <a href="blog/free-genealogy-sites-citizenship.html">genealogy guide</a> on this site already cites, with the coverage that guide states. The finder runs entirely in your browser: nothing is stored, tracked, or sent anywhere.
+          </p>
+          <p>
+            Free archives locate a record and confirm it exists. A filing rests on official or certified records, such as long-form civil certificates and registry extracts, with apostilles and certified translations where the country requires them. Use this finder to locate each record first, then work through the <a href="document-checklist.html">document checklist</a> for the certified set your route asks for. If you have not checked whether the route itself is open to you, start with the <a href="eligibility-checker.html">eligibility checker</a>.
+          </p>
+
+          <div class="records-tool" id="ancestry-records-finder">
+            <div class="records-field">
+              <label for="records-country">Country where the record was created</label>
+              <select class="records-select" id="records-country">
+                <option value="">Select a country&#8230;</option>
+              </select>
+            </div>
+            <div class="records-field">
+              <label for="records-type">Record type</label>
+              <select class="records-select" id="records-type">
+                <option value="">Select a record type&#8230;</option>
+              </select>
+            </div>
+            <div id="records-results" aria-live="polite"></div>
+          </div>
+
+          <noscript>
+            <p>
+              The interactive finder needs JavaScript, but the archives it draws on are set out in full in the genealogy guide on this site:
+              <a href="blog/free-genealogy-sites-citizenship.html">Stop Paying Ancestry: 5 Free Sites That Prove Your Citizenship Claim</a>.
+            </p>
+          </noscript>
+
+          <section aria-labelledby="records-archives-heading">
+            <h2 id="records-archives-heading">The archives in this finder</h2>
+            <p>
+              Five free sites, each matched below to the records the genealogy guide says it holds. Countries and record types with no cited archive do not appear in the finder, rather than being matched to a source the site has not cited.
+            </p>
+            <h3>Irish Genealogy</h3>
+            <p>
+              Irish Genealogy (<a href="https://www.irishgenealogy.ie">irishgenealogy.ie</a>) publishes Ireland's civil records of births, marriages, and deaths, together with church records, at no cost. It is where you locate the Irish-side records and confirm the names, dates, and districts before ordering the certified copies the Foreign Births Register requires.
+            </p>
+            <h3>Matricula</h3>
+            <p>
+              Matricula (<a href="https://matricula-online.eu">matricula-online.eu</a>) hosts digitized parish registers, mostly Catholic, from Central Europe, free to browse page by page. Parish baptism, marriage, and burial entries matter where civil registration started late or where a claim needs a record a civil registry no longer holds. The genealogy guide ties Matricula to the German, Polish, Croatian, and Austrian routes.
+            </p>
+            <h3>Chronicling America</h3>
+            <p>
+              Chronicling America is the Library of Congress archive of historical American newspapers, free to search. Newspaper naturalization notices, obituaries, marriage announcements, and ship-arrival reporting help pin down when an ancestor arrived, naturalized, married, and died, and they point to the official record that proves each event.
+            </p>
+            <h3>Trove</h3>
+            <p>
+              Trove, run by the National Library of Australia, offers free digitized Australian newspapers and other published material. It documents the Australian side of a family's history, including birth, marriage, death, and naturalization notices for ancestors who emigrated to Australia.
+            </p>
+            <h3>FamilySearch Digital Library</h3>
+            <p>
+              The FamilySearch Digital Library holds digitized genealogy books, family histories, and local histories, free to read. A published genealogy rarely decides a claim on its own. It corroborates names, dates, and places across generations, and it often names the parish, registry office, or archive that holds the original record.
+            </p>
+          </section>
+
+          <section aria-labelledby="records-faq-heading">
+            <h2 id="records-faq-heading">Frequently asked questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <h3>Are the archives in this finder really free?</h3>
+                <p>
+                  Yes. Irish Genealogy, Matricula, Chronicling America, Trove, and the FamilySearch Digital Library are all free to search or read, as the genealogy guide on this site describes. Free sites locate a record and confirm it exists. The certified copies a filing rests on are ordered separately and can carry fees.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Which countries does the finder cover?</h3>
+                <p>
+                  Only the countries the genealogy guide ties to a named archive: Ireland, Germany, Poland, Croatia, Austria, the United States, and Australia. A country with no cited free archive does not appear, rather than being matched to an archive the site does not cite.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Can I file my claim with records from these sites?</h3>
+                <p>
+                  The records are enough to build the chain and check it. The filing itself rests on official or certified records, such as long-form civil certificates and registry extracts, with apostilles and certified translations where the country requires them. Use the free sites to find each record first, then order certified copies of the ones your route requires.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="alerts-signup" aria-labelledby="alerts-signup-heading">
+            <h2 id="alerts-signup-heading">Get citizenship law changes by email</h2>
+            <p>A short email about once a month, and whenever a tracked law changes, covering the changes documented on this site.</p>
+            <form class="alerts-form" action="https://formspree.io/f/mbgyjgje" method="post" data-alerts-form>
+              <input type="hidden" name="signup_type" value="law-change-alerts">
+              <input type="hidden" name="_subject" value="Law-change alerts signup">
+              <label class="alerts-label" for="alerts-email">Email address</label>
+              <span class="alerts-row">
+                <input class="alerts-input" type="email" id="alerts-email" name="email" required autocomplete="email" placeholder="you@example.com">
+                <button class="alerts-button" type="submit">Sign up</button>
+              </span>
+              <p class="alerts-status" data-alerts-status role="status" hidden></p>
+            </form>
+          </section>
+
+          <section aria-labelledby="records-disclosure">
+            <h2 id="records-disclosure">Disclosure</h2>
+            <p>
+              Second Citizenship Help is a matching service, not a law firm. We do not provide legal advice, we do not prepare or file applications, and we are not affiliated with any government. When you submit an inquiry, it is sent to one independent law firm or licensed consultancy that handles cases for the country and route you selected. That firm may pay us a fixed fee for the introduction. The firm, not Second Citizenship Help, reviews your situation, decides whether you qualify, and sets its own fees for any legal work. Any information on this site is general information about how routes work, not advice about your case.
+            </p>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Second Citizenship Help</p>
+      <p class="footer-disclosure">
+        Submitting sends your inquiry to one independent firm for this country and route. Second Citizenship Help is a matching service, not a law firm.
+      </p>
+      <ul class="footer-links">
+        <li><a href="about.html">About and Full Disclosure</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="index.html">Directory</a></li>
+        <li><a href="poland.html">Poland</a></li>
+        <li><a href="germany.html">Germany</a></li>
+        <li><a href="spain.html">Spain</a></li>
+      </ul>
+    
+      <p class="footer-meta">Design: HTML5 UP</p>
+    </div>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script src="assets/records-finder.js"></script>
+  <script src="assets/alerts.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7e71be1d6e6440db949580a06666170"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
