@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citizenship Timeline Calculator | Second Citizenship Help</title>
+  <meta name="description" content="Apply the official processing estimate for your citizenship route to your own filing date: a projected decision window, where you sit in it today, and what to do while you wait. General information only, not legal advice.">
+  <link rel="canonical" href="https://secondcitizenshiphelp.com/citizenship-timeline-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Second Citizenship Help">
+  <meta property="og:title" content="Citizenship Timeline Calculator | Second Citizenship Help">
+  <meta property="og:description" content="Apply the official processing estimate for your citizenship route to your own filing date: a projected decision window, where you sit in it today, and what to do while you wait. General information only, not legal advice.">
+  <meta property="og:url" content="https://secondcitizenshiphelp.com/citizenship-timeline-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Citizenship Timeline Calculator | Second Citizenship Help">
+  <meta name="twitter:description" content="Apply the official processing estimate for your citizenship route to your own filing date: a projected decision window, where you sit in it today, and what to do while you wait. General information only, not legal advice.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Citizenship Timeline Calculator | Second Citizenship Help",
+        "description": "Apply the official processing estimate for your citizenship route to your own filing date: a projected decision window, where you sit in it today, and what to do while you wait. General information only, not legal advice.",
+        "url": "https://secondcitizenshiphelp.com/citizenship-timeline-calculator.html",
+        "isPartOf": {
+          "@id": "https://secondcitizenshiphelp.com/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://secondcitizenshiphelp.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Citizenship Timeline Calculator",
+            "item": "https://secondcitizenshiphelp.com/citizenship-timeline-calculator.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does this calculator do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It takes the official processing estimate for one of the sixteen routes on the Processing Times Tracker and applies it to the filing date you enter. The result is the date or window that the official statement points to for a case filed on that day, with the official statement quoted in full so you can see exactly what the arithmetic rests on."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is this?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The arithmetic is exact and the prediction is not. A projected date is the official statement shifted by your filing date, nothing more. Offices run faster and slower than their stated figures, backlogs shift, and an office can pause a case by asking for more documents. Where a source states only one side of a window, such as a maximum with no typical time, the calculator shows only that side. Where a source states no decision timeline counted from a filing date, the calculator shows the statement and computes nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do some routes show a single date instead of a window?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because that is the shape of the official statement. Some offices state a range, some state one figure, some state a maximum, and some state a minimum. The calculator keeps the shape of the source instead of turning a one-sided statement into a two-sided window the source never gave."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is anything I enter stored or sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The calculator runs entirely in your browser. The route and the date you enter are not submitted, stored, or tracked, and there is no form on this page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do the estimates come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From the same official sources as the Processing Times Tracker: the deciding office's own published guidance, or the country guide on this site where the guide states a timeline. Every result names its source and links to the official page where the source is online."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .calc-tool { background: var(--surface-alt); border: 1px solid var(--rule); padding: 1.5rem; margin: 1.5rem 0; }
+    .tracker-field { margin: 0 0 1.25rem; }
+    .tracker-field label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    .tracker-select { width: 100%; max-width: 34rem; padding: 0.6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); }
+    .calc-tool input[type="date"] { width: 100%; max-width: 34rem; padding: 0.6rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); }
+    .calc-button { background: var(--navy); color: #FFFFFF; border: none; padding: 0.6rem 1.3rem; font: inherit; font-weight: 600; cursor: pointer; }
+    .calc-button:hover { background: var(--navy-hover); }
+    .calc-variant-label { font-weight: 600; margin: 0 0 0.5rem; }
+    .calc-result-heading { margin: 1.5rem 0 0.5rem; }
+    .calc-quote { border-left: 3px solid var(--rule); margin: 1rem 0; padding: 0.25rem 0 0.25rem 1rem; }
+    .calc-source { color: var(--ink-secondary); font-size: 0.88rem; }
+    .calc-bar { background: var(--surface); border: 1px solid var(--rule); height: 0.9rem; margin: 0.75rem 0 0.25rem; max-width: 34rem; }
+    .calc-bar-fill { background: var(--navy); height: 100%; }
+    .calc-progress-text { margin: 0.25rem 0 0; }
+    .calc-message { font-weight: 600; margin: 1rem 0 0; }
+    .calc-note { color: var(--ink-secondary); }
+    .calc-honesty { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M4.2 7.5h15.6M4.2 16.5h15.6"/></svg>
+        <span>Second Citizenship Help</span>
+      </a>
+      <a class="menu-toggle" href="#site-menu" data-menu-toggle aria-controls="site-menu" aria-expanded="false">
+        <span>Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </a>
+    </div>
+  </header>
+
+  <nav id="site-menu" class="site-menu" aria-label="Primary navigation" aria-hidden="true">
+    <div class="site-menu-inner">
+      <div class="site-menu-bar">
+        <p class="site-menu-title">Second Citizenship Help</p>
+        <a class="menu-close" href="#main-content" data-menu-close aria-label="Close menu">Close &times;</a>
+      </div>
+      <ul class="menu-primary-links">
+        <li><a href="index.html">Directory</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+      </ul>
+      <p class="menu-section-label">Browse by Route</p>
+      <ul class="menu-route-list">
+        <li><a href="citizenship-by-descent.html">Citizenship by Descent</a></li>
+        <li><a href="citizenship-by-marriage.html">Citizenship by Marriage</a></li>
+        <li><a href="residency-routes.html">Residency and Investment Routes</a></li>
+        <li><a href="citizenship-law-changes.html">Citizenship Law Changes</a></li>
+        <li><a href="citizenship-deadlines.html">Citizenship Deadlines</a></li>
+        <li><a href="eligibility-checker.html">Eligibility Checker</a></li>
+      </ul>
+      <p class="menu-section-label">Country Guides</p>
+      <ul class="menu-country-list">
+          <li><a href="italy.html">Italy</a></li>
+          <li><a href="poland.html">Poland</a></li>
+          <li><a href="germany.html">Germany</a></li>
+          <li><a href="spain.html">Spain</a></li>
+          <li><a href="ireland.html">Ireland</a></li>
+          <li><a href="france.html">France</a></li>
+          <li><a href="greece.html">Greece</a></li>
+          <li><a href="portugal.html">Portugal</a></li>
+          <li><a href="hungary.html">Hungary</a></li>
+          <li><a href="croatia.html">Croatia</a></li>
+          <li><a href="romania.html">Romania</a></li>
+          <li><a href="lithuania.html">Lithuania</a></li>
+          <li><a href="austria.html">Austria</a></li>
+          <li><a href="czechia.html">Czechia</a></li>
+          <li><a href="slovakia.html">Slovakia</a></li>
+          <li><a href="latvia.html">Latvia</a></li>
+          <li><a href="estonia.html">Estonia</a></li>
+          <li><a href="bulgaria.html">Bulgaria</a></li>
+          <li><a href="serbia.html">Serbia</a></li>
+          <li><a href="bosnia.html">Bosnia and Herzegovina</a></li>
+          <li><a href="montenegro.html">Montenegro</a></li>
+          <li><a href="north-macedonia.html">North Macedonia</a></li>
+          <li><a href="albania.html">Albania</a></li>
+          <li><a href="cyprus.html">Cyprus</a></li>
+          <li><a href="malta.html">Malta</a></li>
+          <li><a href="israel.html">Israel</a></li>
+          <li><a href="mexico.html">Mexico</a></li>
+          <li><a href="brazil.html">Brazil</a></li>
+          <li><a href="philippines.html">Philippines</a></li>
+          <li><a href="argentina.html">Argentina</a></li>
+          <li><a href="chile.html">Chile</a></li>
+          <li><a href="ecuador.html">Ecuador</a></li>
+          <li><a href="dominican-republic.html">Dominican Republic</a></li>
+          <li><a href="peru.html">Peru</a></li>
+          <li><a href="colombia.html">Colombia</a></li>
+          <li><a href="uae.html">United Arab Emirates</a></li>
+          <li><a href="south-korea.html">South Korea</a></li>
+          <li><a href="india.html">India</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-band">
+      <div class="container">
+        <p class="kicker">Timeline Calculator</p>
+        <h1>When will I be a citizen?</h1>
+      </div>
+    </section>
+
+    <div class="content-section">
+      <div class="container">
+        <article class="editorial-column">
+
+          <p class="lead">
+            The <a href="processing-times.html">Processing Times Tracker</a> lists the processing timeline each deciding office states for its own route. This calculator makes that figure personal: pick one of the sixteen tracked routes, enter the date you filed or plan to file, and it applies the official statement to your date. You get the projected window the statement points to, where you sit in that window today, and the official statement itself, quoted in full, so you can see exactly what the dates rest on.
+          </p>
+          <p>
+            Read the result the way the source wrote it. Some offices state a range, some state one figure, some state a maximum, and some state a minimum, and the calculator keeps that shape instead of rounding a one-sided statement into a tidy window. Two of the sixteen routes state no decision timeline counted from a filing date at all; for those, the calculator shows the statement and computes nothing. Nothing you enter here is submitted or stored: the arithmetic happens in your browser.
+          </p>
+
+          <div class="calc-tool" id="timeline-calculator">
+            <div class="tracker-field">
+              <label for="calc-route">Route</label>
+              <select class="tracker-select" id="calc-route">
+                <option value="">Select a route</option>
+              </select>
+            </div>
+            <div class="tracker-field" id="calc-variant" hidden>
+              <p class="calc-variant-label">The official statement for this route gives different figures for minors and adults.</p>
+              <div class="choice-item">
+                <input type="radio" id="calc-app-minor" name="calc-applicant" value="minor">
+                <label for="calc-app-minor">Applicant is a minor</label>
+              </div>
+              <div class="choice-item">
+                <input type="radio" id="calc-app-adult" name="calc-applicant" value="adult">
+                <label for="calc-app-adult">Applicant is an adult</label>
+              </div>
+            </div>
+            <div class="tracker-field">
+              <label for="calc-filed">Filing date</label>
+              <input type="date" id="calc-filed">
+            </div>
+            <button type="button" class="calc-button" id="calc-go">Show my timeline</button>
+            <div id="calc-result" aria-live="polite"></div>
+          </div>
+
+          <noscript>
+            <p>
+              The calculator needs JavaScript. The figures it works from are on the <a href="processing-times.html">Processing Times Tracker</a>: Italy's consular network states a maximum of 24 months for descent recognition, and 36 months for applications submitted in 2026 onwards. Germany's federal service portal states 2 to 3 years for Section 5 declarations and 1 to 1.5 years for citizenship certificates. Ireland's Department of Foreign Affairs states Foreign Birth Registration is currently taking approximately 12 months. Mexico's SRE states a maximum response time of 20 business days for a nationality declaration. The tracker quotes all sixteen official statements in full.
+            </p>
+          </noscript>
+
+          <section aria-labelledby="calc-method-heading">
+            <h2 id="calc-method-heading">How the projection works</h2>
+            <p>
+              There is no model behind this tool and no data from other people's cases. The calculator takes the one official statement for the route you picked and shifts it by your filing date. A stated range of 2 to 3 years becomes a window opening two years after you filed and closing three years after. A stated maximum becomes a single date, labeled as a maximum, with no invented start. A stated minimum becomes a "no earlier than" date with no invented end. The progress bar measures the time elapsed since you filed against the stated figure, so you can see how much of the official timeline your wait has used up.
+            </p>
+            <p>
+              That is also the limit of the tool. The official statement describes the route in general terms, and your case can finish sooner or later than it. Treat the dates as planning markers drawn from the government's own words, and the decision on your file as the only date that counts.
+            </p>
+          </section>
+
+          <section id="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <h3>What does this calculator do?</h3>
+                <p>
+                  It takes the official processing estimate for one of the sixteen routes on the Processing Times Tracker and applies it to the filing date you enter. The result is the date or window that the official statement points to for a case filed on that day, with the official statement quoted in full so you can see exactly what the arithmetic rests on.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>How accurate is this?</h3>
+                <p>
+                  The arithmetic is exact and the prediction is not. A projected date is the official statement shifted by your filing date, nothing more. Offices run faster and slower than their stated figures, backlogs shift, and an office can pause a case by asking for more documents. Where a source states only one side of a window, such as a maximum with no typical time, the calculator shows only that side. Where a source states no decision timeline counted from a filing date, the calculator shows the statement and computes nothing.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Why do some routes show a single date instead of a window?</h3>
+                <p>
+                  Because that is the shape of the official statement. Some offices state a range, some state one figure, some state a maximum, and some state a minimum. The calculator keeps the shape of the source instead of turning a one-sided statement into a two-sided window the source never gave.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Is anything I enter stored or sent anywhere?</h3>
+                <p>
+                  No. The calculator runs entirely in your browser. The route and the date you enter are not submitted, stored, or tracked, and there is no form on this page.
+                </p>
+              </div>
+              <div class="faq-item">
+                <h3>Where do the estimates come from?</h3>
+                <p>
+                  From the same official sources as the Processing Times Tracker: the deciding office's own published guidance, or the country guide on this site where the guide states a timeline. Every result names its source and links to the official page where the source is online.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="calc-disclosure">
+            <h2 id="calc-disclosure">Disclosure</h2>
+            <p>
+              Second Citizenship Help is a matching service, not a law firm. We do not provide legal advice, we do not prepare or file applications, and we are not affiliated with any government. When you submit an inquiry, it is sent to one independent law firm or licensed consultancy that handles cases for the country and route you selected. That firm may pay us a fixed fee for the introduction. The firm, not Second Citizenship Help, reviews your situation, decides whether you qualify, and sets its own fees for any legal work. Any information on this site is general information about how routes work, not advice about your case.
+            </p>
+          </section>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Second Citizenship Help</p>
+      <p class="footer-disclosure">
+        Submitting sends your inquiry to one independent firm for this country and route. Second Citizenship Help is a matching service, not a law firm.
+      </p>
+      <ul class="footer-links">
+        <li><a href="about.html">About and Full Disclosure</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="index.html">Directory</a></li>
+        <li><a href="poland.html">Poland</a></li>
+        <li><a href="germany.html">Germany</a></li>
+        <li><a href="spain.html">Spain</a></li>
+      </ul>
+    
+      <p class="footer-meta">Design: HTML5 UP</p>
+    </div>
+  </footer>
+
+  <script src="assets/nav.js"></script>
+  <script src="assets/timeline-calculator.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7e71be1d6e6440db949580a06666170"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
