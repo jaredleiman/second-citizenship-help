@@ -16,7 +16,9 @@
  * processing-times.html (a plain Formspree POST, enhanced below to
  * submit via fetch and confirm inline); counted reports are added
  * to this data by hand, so a community median appears only when
- * real reports support one.
+ * real reports support one. Each entry also carries a slug: the
+ * per-route page under processing-times/ that quotes the same
+ * entry on its own page, linked from the route name in the table.
  */
 (function () {
   'use strict';
@@ -28,6 +30,7 @@
       {
         country: 'Israel',
         route: 'Marriage: the Gradual Process for spouses of Israeli citizens',
+        slug: 'israel-gradual-process-spouses',
         routeType: 'Marriage',
         guide: 'israel.html',
         source: 'Israel guide, "Status for spouses of Israeli citizens (Gradual Process)"',
@@ -38,6 +41,7 @@
       {
         country: 'New Zealand',
         route: 'Citizenship by descent registration (Section 7)',
+        slug: 'new-zealand-citizenship-by-descent-registration',
         routeType: 'Descent',
         guide: 'new-zealand.html',
         source: 'New Zealand guide, "Citizenship by descent under Section 7 and registration"',
@@ -48,6 +52,7 @@
       {
         country: 'Egypt',
         route: 'Nationality through an Egyptian parent (Law 26 of 1975, Article 2)',
+        slug: 'egypt-nationality-through-parent',
         routeType: 'Descent',
         guide: 'egypt.html',
         source: 'Egypt guide, "Nationality Through an Egyptian Parent (Law 26 of 1975, Article 2)"',
@@ -58,6 +63,7 @@
       {
         country: 'Italy',
         route: 'Citizenship by descent: consular recognition (jure sanguinis)',
+        slug: 'italy-citizenship-by-descent',
         routeType: 'Descent',
         guide: 'italy.html',
         source: 'Consulate General of Italy in Toronto, "Citizenship by descent" (Ministry of Foreign Affairs consular network)',
@@ -69,6 +75,7 @@
       {
         country: 'Germany',
         route: 'Citizenship by declaration under Section 5 of the Nationality Act (BVA)',
+        slug: 'germany-section-5-declaration',
         routeType: 'Descent',
         guide: 'germany.html',
         source: 'German federal service portal, service description for the Section 5 declaration (Federal Office of Administration, BVA)',
@@ -80,6 +87,7 @@
       {
         country: 'Germany',
         route: 'Determination of German citizenship: citizenship certificate under Section 30 (BVA)',
+        slug: 'germany-citizenship-certificate-section-30',
         routeType: 'Descent',
         guide: 'germany.html',
         source: 'German federal service portal, service description for the citizenship certificate for persons abroad (Federal Office of Administration, BVA)',
@@ -91,6 +99,7 @@
       {
         country: 'Ireland',
         route: 'Foreign Birth Registration',
+        slug: 'ireland-foreign-birth-registration',
         routeType: 'Descent',
         guide: 'ireland.html',
         source: 'Department of Foreign Affairs (ireland.ie), "Registering a foreign birth"',
@@ -102,6 +111,7 @@
       {
         country: 'Poland',
         route: 'Confirmation of possession of Polish citizenship (voivode)',
+        slug: 'poland-citizenship-confirmation',
         routeType: 'Descent',
         guide: 'poland.html',
         source: 'Lower Silesian Voivodeship Office service card on gov.pl (Article 10(3a) of the Polish Citizenship Act)',
@@ -113,6 +123,7 @@
       {
         country: 'Spain',
         route: 'Nationality under the Democratic Memory Law (Ley 20/2022), consular files',
+        slug: 'spain-democratic-memory-law',
         routeType: 'Descent',
         guide: 'spain.html',
         source: 'Consulate General of Spain in Sydney, Democratic Memory Law information document (exteriores.gob.es)',
@@ -124,6 +135,7 @@
       {
         country: 'Portugal',
         route: 'Nationality attribution for children of Portuguese citizens (consular filing)',
+        slug: 'portugal-nationality-children-of-citizens',
         routeType: 'Descent',
         guide: 'portugal.html',
         source: 'Consulate General of Portugal in Newark, "Nationality for children of Portuguese parents" (Ministry of Foreign Affairs)',
@@ -135,6 +147,7 @@
       {
         country: 'United Kingdom',
         route: 'British citizenship registration and citizenship applications',
+        slug: 'united-kingdom-citizenship-applications',
         routeType: 'Descent',
         guide: 'united-kingdom.html',
         source: 'GOV.UK, citizenship applications: "After you apply"',
@@ -146,6 +159,7 @@
       {
         country: 'France',
         route: 'Certificate of French nationality (certificat de nationalite francaise)',
+        slug: 'france-nationality-certificate',
         routeType: 'Descent',
         guide: 'france.html',
         source: 'Ministry of Justice (justice.gouv.fr), "Certificat de nationalite francaise: what is changing"',
@@ -157,6 +171,7 @@
       {
         country: 'Greece',
         route: 'Acquisition of Greek nationality from birth: declaratory decision',
+        slug: 'greece-nationality-declaratory-decision',
         routeType: 'Descent',
         guide: 'greece.html',
         source: 'National Registry of Administrative Public Services (mitos.gov.gr), Ministry of the Interior service entry',
@@ -168,6 +183,7 @@
       {
         country: 'Lithuania',
         route: 'Reinstatement of Lithuanian citizenship (Migration Department)',
+        slug: 'lithuania-citizenship-reinstatement',
         routeType: 'Descent',
         guide: 'lithuania.html',
         source: 'Consulate General of Lithuania in Grodno (mfa.lt), citizenship information',
@@ -179,6 +195,7 @@
       {
         country: 'Croatia',
         route: 'Acquisition of Croatian citizenship through a consulate (Ministry of the Interior decides)',
+        slug: 'croatia-citizenship-through-consulate',
         routeType: 'Descent',
         guide: 'croatia.html',
         source: 'Ministry of Foreign and European Affairs (mvep.gov.hr), "Applying for Croatian Citizenship" (Australia overview)',
@@ -190,6 +207,7 @@
       {
         country: 'Mexico',
         route: 'Declaration of Mexican nationality (Declaratoria de nacionalidad mexicana, SRE)',
+        slug: 'mexico-declaration-of-nationality',
         routeType: 'Descent',
         guide: 'mexico.html',
         source: 'Secretaria de Relaciones Exteriores (sre.gob.mx), nationality service costs and response times',
@@ -260,7 +278,16 @@
         countryCell.appendChild(guideLink);
         row.appendChild(countryCell);
 
-        row.appendChild(el('td', null, entry.route));
+        var routeCell = el('td');
+        if (entry.slug) {
+          var pageLink = document.createElement('a');
+          pageLink.href = 'processing-times/' + entry.slug + '.html';
+          pageLink.textContent = entry.route;
+          routeCell.appendChild(pageLink);
+        } else {
+          routeCell.textContent = entry.route;
+        }
+        row.appendChild(routeCell);
 
         var estimateCell = el('td');
         estimateCell.appendChild(el('span', null, entry.estimate));
