@@ -1,12 +1,15 @@
 /* Second Citizenship Help: processing times tracker.
  *
  * The table is rendered in the visitor's browser from the data
- * object below. Every row is a route whose country guide on this
- * site states a processing timeline in its own text; the estimate
- * field quotes that timeline at the level the guide states it, and
- * the source field names the guide section it came from. Routes
- * whose guides state no timeline are not listed, because this page
- * does not fill gaps with guesses or third-party claims.
+ * object below. Every row is a route for which an official source
+ * states a processing timeline: either the country guide on this
+ * site states it in its own text, or the deciding office states it
+ * on its own official page. The estimate field quotes that timeline
+ * at the level the source states it; the source field names the
+ * source, and sourceUrl links to it when the source is an official
+ * page online. Routes with no officially stated timeline are not
+ * listed, because this page does not fill gaps with guesses or
+ * third-party claims.
  *
  * The community columns start empty on purpose: every row begins
  * at 0 reports and no median. Reports arrive through the form on
@@ -49,6 +52,149 @@
         guide: 'egypt.html',
         source: 'Egypt guide, "Nationality Through an Egyptian Parent (Law 26 of 1975, Article 2)"',
         estimate: 'The Ministry of Foreign Affairs states that the mission sends the file to the competent authorities in Egypt, that issuing a new birth certificate through a mission takes 6 to 8 weeks, and that a computerized birth certificate can be issued in Egypt within 1 to 2 weeks at the main headquarters for expatriate births in Abbasiya, Cairo, once the foreign birth certificate has been authenticated.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Italy',
+        route: 'Citizenship by descent: consular recognition (jure sanguinis)',
+        routeType: 'Descent',
+        guide: 'italy.html',
+        source: 'Consulate General of Italy in Toronto, "Citizenship by descent" (Ministry of Foreign Affairs consular network)',
+        sourceUrl: 'https://constoronto.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/cittadinanza/cittadinanza-italiana-per-discendenza/',
+        estimate: 'The consulate states a maximum processing time of 24 months from submission of the complete application, and 36 months for applications submitted in 2026 onwards, under Article 10(7) of Legislative Decree 71/2011 as amended.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Germany',
+        route: 'Citizenship by declaration under Section 5 of the Nationality Act (BVA)',
+        routeType: 'Descent',
+        guide: 'germany.html',
+        source: 'German federal service portal, service description for the Section 5 declaration (Federal Office of Administration, BVA)',
+        sourceUrl: 'https://halle.de/serviceportal/dienstleistungen/leistung/deutsche-staatsangehoerigkeit-als-im-ausland-lebende-person-durch-erklaerung-erwerben/423463607',
+        estimate: 'The official service description states a processing time of 2 to 3 years (Bearbeitungsdauer: 2 - 3 Jahre) for acquiring German citizenship by declaration as a person living abroad.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Germany',
+        route: 'Determination of German citizenship: citizenship certificate under Section 30 (BVA)',
+        routeType: 'Descent',
+        guide: 'germany.html',
+        source: 'German federal service portal, service description for the citizenship certificate for persons abroad (Federal Office of Administration, BVA)',
+        sourceUrl: 'https://halle.de/serviceportal/dienstleistungen/leistung/staatsangehoerigkeitsausweis-fuer-personen-im-ausland-beantragen/423463603',
+        estimate: 'The official service description states a processing time of 1 to 1.5 years, and notes that processing can take longer in individual cases.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Ireland',
+        route: 'Foreign Birth Registration',
+        routeType: 'Descent',
+        guide: 'ireland.html',
+        source: 'Department of Foreign Affairs (ireland.ie), "Registering a foreign birth"',
+        sourceUrl: 'https://www.ireland.ie/en/dfa/citizenship/born-abroad/registering-a-foreign-birth/',
+        estimate: 'The Department of Foreign Affairs states that Foreign Birth Registration applications are processed in strict date order, and that the process is currently taking approximately 12 months.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Poland',
+        route: 'Confirmation of possession of Polish citizenship (voivode)',
+        routeType: 'Descent',
+        guide: 'poland.html',
+        source: 'Lower Silesian Voivodeship Office service card on gov.pl (Article 10(3a) of the Polish Citizenship Act)',
+        sourceUrl: 'https://www.gov.pl/web/dolnoslaski-uw/potwierdzenie-posiadania-lub-utraty-obywatelstwa-polskiego',
+        estimate: 'The voivodeship office service card states that the case is settled within 6 months of the application reaching the office competent to issue the decision. Time spent waiting on other authorities, or on the applicant supplementing documents, does not count toward that term.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Spain',
+        route: 'Nationality under the Democratic Memory Law (Ley 20/2022), consular files',
+        routeType: 'Descent',
+        guide: 'spain.html',
+        source: 'Consulate General of Spain in Sydney, Democratic Memory Law information document (exteriores.gob.es)',
+        sourceUrl: 'http://exteriores.gob.es/Consulados/sydney/es/Comunicacion/Noticias/Documents/Ley%20de%20la%20Memoria%20Democr%C3%A1tica%20Consulado%20General%20Espa%C3%B1a%20en%20Sydney.pdf',
+        estimate: 'The consulate states that, because of the high number of applications received, resolution of its Democratic Memory Law files is currently taking 12 months. The law closed to new applications on October 22, 2025; files already submitted are still being resolved.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Portugal',
+        route: 'Nationality attribution for children of Portuguese citizens (consular filing)',
+        routeType: 'Descent',
+        guide: 'portugal.html',
+        source: 'Consulate General of Portugal in Newark, "Nationality for children of Portuguese parents" (Ministry of Foreign Affairs)',
+        sourceUrl: 'https://newark.consuladoportugal.mne.gov.pt/pt/assuntos-consulares/registo-civil/nacionalidade-para-filhos-de-pais-portugueses',
+        estimate: 'The consulate lists the processing times recently observed at the Central Registry Office (Conservatoria dos Registos Centrais) in Lisbon: less than 6 months for minors, and more than 2 years for adults. It notes that times vary from case to case.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'United Kingdom',
+        route: 'British citizenship registration and citizenship applications',
+        routeType: 'Descent',
+        guide: 'united-kingdom.html',
+        source: 'GOV.UK, citizenship applications: "After you apply"',
+        sourceUrl: 'https://www.gov.uk/apply-citizenship-british-nationality/after-you-apply',
+        estimate: 'GOV.UK states that you will usually get a decision within 6 months, and that some applications can take longer.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'France',
+        route: 'Certificate of French nationality (certificat de nationalite francaise)',
+        routeType: 'Descent',
+        guide: 'france.html',
+        source: 'Ministry of Justice (justice.gouv.fr), "Certificat de nationalite francaise: what is changing"',
+        sourceUrl: 'https://www.justice.gouv.fr/actualites/actualite/certificat-nationalite-francaise-ce-qui-change',
+        estimate: 'The Ministry of Justice states that the decision period is fixed at six months, counted from the date of the receipt confirming that the complete file has been submitted.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Greece',
+        route: 'Acquisition of Greek nationality from birth: declaratory decision',
+        routeType: 'Descent',
+        guide: 'greece.html',
+        source: 'National Registry of Administrative Public Services (mitos.gov.gr), Ministry of the Interior service entry',
+        sourceUrl: 'https://en.mitos.gov.gr/index.php/%CE%94%CE%94:Acquisition_of_Greek_nationality_from_birth_by_issuance_of_a_declaratory_decision',
+        estimate: 'The official registry entry for this procedure states an estimated time of 18 months.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Lithuania',
+        route: 'Reinstatement of Lithuanian citizenship (Migration Department)',
+        routeType: 'Descent',
+        guide: 'lithuania.html',
+        source: 'Consulate General of Lithuania in Grodno (mfa.lt), citizenship information',
+        sourceUrl: 'https://consulate-grodno.mfa.lt/konsuline-informacija/aktualiausia-informacija/pilietybe/36',
+        estimate: 'The consulate states an examination term of 6 months, counted from the last document the Migration Department requested and received. Applications filed at a consulate are forwarded to the Migration Department.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Croatia',
+        route: 'Acquisition of Croatian citizenship through a consulate (Ministry of the Interior decides)',
+        routeType: 'Descent',
+        guide: 'croatia.html',
+        source: 'Ministry of Foreign and European Affairs (mvep.gov.hr), "Applying for Croatian Citizenship" (Australia overview)',
+        sourceUrl: 'https://mvep.gov.hr/consular-information-145927/applying-for-croatian-citizenship/180429',
+        estimate: 'The ministry states that the waiting period is not strictly defined, and that the expected waiting time for a fully completed application is around 12 to 24 months, though it may take longer or shorter in some cases.',
+        reports: 0,
+        median: null
+      },
+      {
+        country: 'Mexico',
+        route: 'Declaration of Mexican nationality (Declaratoria de nacionalidad mexicana, SRE)',
+        routeType: 'Descent',
+        guide: 'mexico.html',
+        source: 'Secretaria de Relaciones Exteriores (sre.gob.mx), nationality service costs and response times',
+        sourceUrl: 'https://sre.gob.mx/naturalizacion-costos-y-tiempos',
+        estimate: 'The SRE services page states a maximum response time of 20 business days (tiempo maximo de respuesta: 20 dias habiles) for the Declaratoria de nacionalidad mexicana.',
         reports: 0,
         median: null
       }
@@ -94,7 +240,7 @@
       var table = el('table', 'directory-table tracker-table');
       var thead = el('thead');
       var headRow = el('tr');
-      ['Country', 'Route', 'Official estimate (from the guide)', 'Community reports'].forEach(function (h) {
+      ['Country', 'Route', 'Official estimate', 'Community reports'].forEach(function (h) {
         headRow.appendChild(el('th', null, h));
       });
       thead.appendChild(headRow);
@@ -118,7 +264,18 @@
 
         var estimateCell = el('td');
         estimateCell.appendChild(el('span', null, entry.estimate));
-        estimateCell.appendChild(el('span', 'tracker-source', 'Source: ' + entry.source + '.'));
+        var sourceSpan = el('span', 'tracker-source');
+        if (entry.sourceUrl) {
+          sourceSpan.appendChild(document.createTextNode('Source: '));
+          var sourceLink = document.createElement('a');
+          sourceLink.href = entry.sourceUrl;
+          sourceLink.textContent = entry.source;
+          sourceSpan.appendChild(sourceLink);
+          sourceSpan.appendChild(document.createTextNode('.'));
+        } else {
+          sourceSpan.textContent = 'Source: ' + entry.source + '.';
+        }
+        estimateCell.appendChild(sourceSpan);
         row.appendChild(estimateCell);
 
         var reportsCell = el('td');
@@ -136,11 +293,11 @@
 
       if (shown === 0) {
         bodyWrap.appendChild(el('p', 'tracker-empty',
-          'No tracked route matches that filter. Most routes are not tracked yet, because their guides state no official processing timeline.'));
+          'No tracked route matches that filter. Most routes are not tracked yet, because no official source states a processing timeline for them.'));
       }
 
       countWrap.textContent = 'Showing ' + shown + ' of ' + DATA.entries.length +
-        ' tracked routes. A route is tracked only when its guide on this site states a processing timeline.';
+        ' tracked routes. A route is tracked only when an official source states a processing timeline for it.';
     }
 
     countrySelect.addEventListener('change', render);
