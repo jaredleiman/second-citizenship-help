@@ -3295,6 +3295,50 @@
         guide: 'st-kitts-and-nevis.html',
         routes: [
           {
+            id: 'descent',
+            name: 'Descent registration (section 3A)',
+            source: 'St. Kitts and Nevis guide, "Citizenship by descent: section 3A registration (2026)"',
+            summary: 'Registration as a citizen under section 3A of the Citizenship Act, Cap. 1.05, inserted by the Citizenship (Amendment) Act, 2026, for adults born abroad on or after September 19, 1983: a parent pathway (Form D.2) and a grandparent pathway (Form D.1) under the Citizenship (Adult Applications and Forms) Regulations, 2026 (S.R.O. No. 27 of 2026), with a non-refundable fee of XCD 1,350 covering the oath of allegiance and one certificate of registration, lineage documents, and a national security review. Applications are received from November 2, 2026.',
+            openWhy: 'Section 3A closed a gap that had stood since Independence in 1983: many people born abroad to Kittitian and Nevisian parents had no route to citizenship where a parent had never registered them as children. Section 93 of the Constitution protects dual citizenship, so registration does not require giving up another nationality, and a person refused registration before the 2026 Regulations because no provision applied to them may apply under section 3A with the earlier refusal disregarded.',
+            questions: [
+              {
+                id: 'born-1983',
+                text: 'Were you born outside St. Kitts and Nevis on or after September 19, 1983?',
+                failIf: 'no',
+                note: 'Section 3A reaches only adults born abroad on or after September 19, 1983, Independence Day. Anyone born before that date is outside the route whatever their parentage, and the guide documents no other descent registration route for that case.'
+              },
+              {
+                id: 'adult',
+                text: 'Are you 18 or older?',
+                failIf: 'no',
+                note: 'Section 3A is an adult route: Regulation 8 of the 2026 Regulations requires an applicant of full age and capacity. Children of citizens are registered instead under the Citizenship (Marriage and Child Applications) Regulations, 2024 (S.R.O. No. 21 of 2024).'
+              },
+              {
+                id: 'parent-qualifies',
+                text: 'Is at least one of your parents a citizen of St. Kitts and Nevis because they became one at Independence under section 90(a), (b), (c) or (f) or section 91 of the Constitution, or because they were registered under section 3(2) of the Citizenship Act?',
+                anyOf: 'ancestor',
+                note: 'This is the parent pathway, filed on Form D.2. A parent born in the Federation after 1983 can qualify you. A parent who became a citizen only by marriage registration, naturalisation, investment, or section 3A itself does not.'
+              },
+              {
+                id: 'grandparent-qualifies',
+                text: 'Did at least one of your grandparents become a citizen of St. Kitts and Nevis at Independence under section 90(a) or (b) of the Constitution, for example a grandparent born in St. Kitts and Nevis, or born outside it to a parent born there?',
+                anyOf: 'ancestor',
+                note: 'This is the grandparent pathway, filed on Form D.1. Your parent does not need to hold or have held citizenship. A grandparent born in the Federation before September 19, 1983 is presumed to have held the British citizen or British Dependent Territories citizen status the section requires, and their Federation birth certificate is accepted as evidence of it.'
+              },
+              {
+                id: 'records',
+                text: 'Can you assemble the lineage file: your own birth certificate showing both parents\u2019 names, the birth certificate of each parent in the line and, for a grandparent claim, the grandparent\u2019s birth certificate, a record for every change of name in the line, your current passport or national identity document, two passport-size photographs from the last six months, and police certificates from the countries you have lived in?',
+                dependsIf: 'no',
+                note: 'Regulation 10 of the 2026 Regulations sets the document list, and the burden of proving the lineage rests on the applicant throughout: the Ministry does not accept an unsupported assertion of descent. The fee is XCD 1,350, non-refundable in any circumstance, and the application is not treated as received until the fee is paid.'
+              }
+            ],
+            anyGroups: {
+              ancestor: {
+                note: 'At least one qualifying ancestor is required: a parent on the section 90, 91 or 3(2) grounds, or a grandparent under section 90(a) or (b). Regulation 8(4) of the 2026 Regulations excludes ancestors who became citizens only by registration under section 92 of the Constitution, by naturalisation under section 6 of the Act, by investment under section 3(5), or under section 3A itself.'
+              }
+            }
+          },
+          {
             id: 'investment',
             name: 'Citizenship by investment',
             source: 'St. Kitts and Nevis guide, "St. Kitts and Nevis direct citizenship options"',
@@ -4461,6 +4505,13 @@
       'age-65-dual-exception': 'Aged 65+, restoring with permanent residence intent, can sign the Non-Exercise Vow',
       'restoration-steps': 'Can complete Report of Loss, domestic residence, and MOJ approval steps',
       'records': 'Can document with family registry extracts, loss report, and apostilled clearances'
+    },
+    'st-kitts-and-nevis/descent': {
+      'born-1983': 'Born abroad on or after Sep 19, 1983',
+      'adult': 'Aged 18 or older',
+      'parent-qualifies': 'Parent is a citizen under s.90/91 of the Constitution or an s.3(2) registration',
+      'grandparent-qualifies': 'Grandparent became a citizen at Independence under s.90(a) or (b)',
+      'records': 'Can assemble the lineage file (birth certificates, name-change records, passport, photos, police certificates)'
     },
     'st-kitts-and-nevis/investment': {
       'inv-sisc': 'Can contribute US$250,000 to the Sustainable Island State Contribution',

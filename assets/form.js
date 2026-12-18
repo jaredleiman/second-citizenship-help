@@ -80,7 +80,7 @@
     "Antigua and Barbuda": ["Investment"],
     Dominica: ["Investment"],
     Grenada: ["Investment"],
-    "St. Kitts and Nevis": ["Investment"],
+    "St. Kitts and Nevis": ["Descent", "Investment"],
     "El Salvador": ["Investment"],
     Panama: ["Residency"],
     Bahamas: ["Residency"],

@@ -980,6 +980,38 @@
             ]
           }
         ]
+      },
+      {
+        id: 'st-kitts-and-nevis',
+        name: 'St. Kitts and Nevis',
+        guide: 'st-kitts-and-nevis.html',
+        source: 'St. Kitts and Nevis guide, "Citizenship by descent: section 3A registration (2026)"',
+        groups: [
+          {
+            title: 'Ancestor documents',
+            items: [
+              'For a grandparent born in the Federation before September 19, 1983, the grandparent\u2019s Federation birth certificate, which the Regulations accept as evidence of the required British citizen status',
+              'Where the qualifying ancestor\u2019s citizenship came from a registration or naturalisation, that certificate of registration or naturalisation, or a certified extract from the register'
+            ]
+          },
+          {
+            title: 'Linking documents \u2014 every generation',
+            items: [
+              'Your own birth certificate, showing both parents\u2019 names',
+              'The birth certificate of each parent through whom you claim',
+              'For a grandparent claim, the birth certificate of that grandparent',
+              'A marriage certificate, deed poll, adoption order or other official record for every change of name of any person in the line'
+            ]
+          },
+          {
+            title: 'Applicant documents',
+            items: [
+              'A current passport or national identity document',
+              'Two passport-size photographs taken within the last six months',
+              'Police certificates from the countries you have lived in'
+            ]
+          }
+        ]
       }
     ]
   };
