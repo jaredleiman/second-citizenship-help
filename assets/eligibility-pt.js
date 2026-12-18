@@ -3542,6 +3542,50 @@
       "guide": "../st-kitts-and-nevis.html",
       "routes": [
         {
+          "id": "descent",
+          "name": "Registo por descendência (secção 3A)",
+          "source": "Guia de São Cristóvão e Névis, «Cidadania por descendência: registo da secção 3A (2026)»",
+          "summary": "Registo como cidadão ao abrigo da secção 3A da Citizenship Act, Cap. 1.05, inserida pela Citizenship (Amendment) Act, 2026, para adultos nascidos no estrangeiro em ou após 19 de setembro de 1983: uma via por progenitor (Formulário D.2) e uma via por avô ou avó (Formulário D.1) ao abrigo das Citizenship (Adult Applications and Forms) Regulations, 2026 (S.R.O. n.º 27 de 2026), com uma taxa não reembolsável de XCD 1,350 que cobre o juramento de fidelidade e um certificado de registo, os documentos de linhagem e uma análise de segurança nacional. Os pedidos são recebidos desde 2 de novembro de 2026.",
+          "openWhy": "A secção 3A encerrou uma lacuna que existia desde a Independência, em 1983: muitas pessoas nascidas no estrangeiro, filhas de pais de São Cristóvão e Névis, não tinham qualquer via para a cidadania quando um progenitor nunca as tinha registado em crianças. A Secção 93 da Constituição protege a dupla cidadania, pelo que o registo não exige a renúncia a outra nacionalidade, e quem viu o seu registo recusado antes das Regulations de 2026, por não lhe ser aplicável qualquer disposição, pode apresentar um pedido ao abrigo da secção 3A sem que a recusa anterior seja tida em conta.",
+          "questions": [
+            {
+              "id": "born-1983",
+              "text": "Nasceu fora de São Cristóvão e Névis em ou após 19 de setembro de 1983?",
+              "failIf": "no",
+              "note": "A secção 3A abrange apenas adultos nascidos no estrangeiro em ou após 19 de setembro de 1983, o Dia da Independência. Qualquer pessoa nascida antes dessa data fica fora da via, seja qual for a sua ascendência, e o guia não documenta qualquer outra via de registo por descendência para esse caso."
+            },
+            {
+              "id": "adult",
+              "text": "Tem 18 anos ou mais?",
+              "failIf": "no",
+              "note": "A secção 3A é uma via para adultos: a Regulation 8 das Regulations de 2026 exige que o requerente seja maior e capaz. Os filhos de cidadãos são registados, em alternativa, ao abrigo das Citizenship (Marriage and Child Applications) Regulations, 2024 (S.R.O. n.º 21 de 2024)."
+            },
+            {
+              "id": "parent-qualifies",
+              "text": "Pelo menos um dos seus pais é cidadão de São Cristóvão e Névis por o ter passado a ser na Independência ao abrigo da secção 90(a), (b), (c) ou (f) ou da secção 91 da Constituição, ou por ter sido registado ao abrigo da secção 3(2) da Citizenship Act?",
+              "anyOf": "ancestor",
+              "note": "Esta é a via por progenitor, apresentada no Formulário D.2. Um progenitor nascido na Federação depois de 1983 pode qualificá-lo. Não o qualifica um progenitor que só se tornou cidadão por registo por casamento, naturalização, investimento ou pela própria secção 3A."
+            },
+            {
+              "id": "grandparent-qualifies",
+              "text": "Pelo menos um dos seus avós se tornou cidadão de São Cristóvão e Névis na Independência ao abrigo da secção 90(a) ou (b) da Constituição, por exemplo um avô nascido em São Cristóvão e Névis, ou nascido fora do país, filho de um progenitor lá nascido?",
+              "anyOf": "ancestor",
+              "note": "Esta é a via por avô ou avó, apresentada no Formulário D.1. O seu progenitor não precisa de deter nem de ter detido a cidadania. Presume-se que um avô nascido na Federação antes de 19 de setembro de 1983 detinha o estatuto de British citizen ou de British Dependent Territories citizen que a secção exige, e a sua certidão de nascimento da Federação é aceite como prova desse estatuto."
+            },
+            {
+              "id": "records",
+              "text": "Pode reunir o dossiê de linhagem: a sua própria certidão de nascimento com os nomes de ambos os pais, a certidão de nascimento de cada progenitor da linha e, num pedido por avô ou avó, a certidão de nascimento do avô ou da avó, um registo de cada mudança de nome na linha, o seu passaporte atual ou documento nacional de identidade, duas fotografias tipo passe dos últimos seis meses e certificados de registo criminal dos países onde viveu?",
+              "dependsIf": "no",
+              "note": "A Regulation 10 das Regulations de 2026 estabelece a lista de documentos, e o ónus de provar a linhagem recai sempre sobre o requerente: o Ministério não aceita uma afirmação de descendência sem suporte documental. A taxa é de XCD 1,350, não reembolsável em qualquer circunstância, e o pedido não é tratado como recebido até a taxa ser paga."
+            }
+          ],
+          "anyGroups": {
+            "ancestor": {
+              "note": "É necessário pelo menos um antepassado qualificado: um progenitor pelos fundamentos das secções 90, 91 ou 3(2), ou um avô ou avó ao abrigo da secção 90(a) ou (b). A Regulation 8(4) das Regulations de 2026 exclui os antepassados que só se tornaram cidadãos por registo ao abrigo da secção 92 da Constituição, por naturalização ao abrigo da secção 6 da Act, por investimento ao abrigo da secção 3(5) ou ao abrigo da própria secção 3A."
+            }
+          }
+        },
+        {
           "id": "investment",
           "name": "Cidadania por investimento",
           "source": "Guia de São Cristóvão e Névis, «Opções de cidadania direta de São Cristóvão e Névis»",
@@ -4756,6 +4800,13 @@
     "age-65-dual-exception": "65 anos ou mais, restabelece com intenção de residência permanente, pode assinar o Voto de Não Exercício",
     "restoration-steps": "Consegue concluir as etapas de Declaração de Perda, residência doméstica e aprovação do Ministério da Justiça",
     "records": "Consegue documentar com extratos do registo familiar, declaração de perda e certidões apostiladas"
+  },
+  "st-kitts-and-nevis/descent": {
+    "born-1983": "Nascido no estrangeiro em ou após 19 de setembro de 1983",
+    "adult": "18 anos ou mais",
+    "parent-qualifies": "O progenitor é cidadão ao abrigo das ss. 90/91 da Constituição ou de um registo da s. 3(2)",
+    "grandparent-qualifies": "O avô ou a avó tornou-se cidadão na Independência ao abrigo da s. 90(a) ou (b)",
+    "records": "Pode reunir o dossiê de linhagem (certidões de nascimento, registos de mudança de nome, passaporte, fotografias, certificados de registo criminal)"
   },
   "st-kitts-and-nevis/investment": {
     "inv-sisc": "Pode contribuir com US$250,000 para a Sustainable Island State Contribution",

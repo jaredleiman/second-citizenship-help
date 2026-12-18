@@ -3542,6 +3542,50 @@
       "guide": "../st-kitts-and-nevis.html",
       "routes": [
         {
+          "id": "descent",
+          "name": "Registro por descendencia (sección 3A)",
+          "source": "Guía de San Cristóbal y Nieves, «Ciudadanía por descendencia: registro de la sección 3A (2026)»",
+          "summary": "Registro como ciudadano en virtud de la sección 3A de la Ley de Ciudadanía, Cap. 1.05, insertada por la Ley de Ciudadanía (Enmienda) de 2026, para adultos nacidos en el extranjero el 19 de septiembre de 1983 o después: una vía por progenitor (Formulario D.2) y una vía por abuelo (Formulario D.1) en virtud del Reglamento de Ciudadanía (Solicitudes y Formularios para Adultos) de 2026 (S.R.O. n.º 27 de 2026), con una tasa no reembolsable de XCD 1,350 que cubre el juramento de lealtad y un certificado de registro, los documentos de linaje y una revisión de seguridad nacional. Las solicitudes se reciben desde el 2 de noviembre de 2026.",
+          "openWhy": "La sección 3A cerró una laguna que existía desde la Independencia en 1983: muchas personas nacidas en el extranjero, hijas de padres de San Cristóbal y Nieves, carecían de vía a la ciudadanía cuando un progenitor nunca las había registrado siendo niños. La Sección 93 de la Constitución protege la doble ciudadanía, de modo que el registro no exige renunciar a otra nacionalidad, y quien vio denegado su registro antes del Reglamento de 2026 porque no le era aplicable ninguna disposición puede presentar una solicitud en virtud de la sección 3A sin que la denegación anterior se tenga en cuenta.",
+          "questions": [
+            {
+              "id": "born-1983",
+              "text": "¿Nació fuera de San Cristóbal y Nieves el 19 de septiembre de 1983 o después?",
+              "failIf": "no",
+              "note": "La sección 3A alcanza solo a los adultos nacidos en el extranjero el 19 de septiembre de 1983 o después, el Día de la Independencia. Toda persona nacida antes de esa fecha queda fuera de la vía sea cual sea su ascendencia, y la guía no documenta ninguna otra vía de registro por descendencia para ese caso."
+            },
+            {
+              "id": "adult",
+              "text": "¿Tiene 18 años o más?",
+              "failIf": "no",
+              "note": "La sección 3A es una vía para adultos: el artículo 8 del Reglamento de 2026 exige que el solicitante tenga plena edad y capacidad. Los hijos de ciudadanos se registran, en cambio, en virtud del Reglamento de Ciudadanía (Solicitudes por Matrimonio e Hijos) de 2024 (S.R.O. n.º 21 de 2024)."
+            },
+            {
+              "id": "parent-qualifies",
+              "text": "¿Es al menos uno de sus padres ciudadano de San Cristóbal y Nieves por haberlo llegado a ser en la Independencia en virtud de la sección 90(a), (b), (c) o (f) o de la sección 91 de la Constitución, o por haber sido registrado en virtud de la sección 3(2) de la Ley de Ciudadanía?",
+              "anyOf": "ancestor",
+              "note": "Esta es la vía por progenitor, que se presenta con el Formulario D.2. Un progenitor nacido en la Federación después de 1983 puede darle acceso. No lo da un progenitor que llegó a ser ciudadano solo por registro por matrimonio, naturalización, inversión o la propia sección 3A."
+            },
+            {
+              "id": "grandparent-qualifies",
+              "text": "¿Llegó al menos uno de sus abuelos a ser ciudadano de San Cristóbal y Nieves en la Independencia en virtud de la sección 90(a) o (b) de la Constitución, por ejemplo un abuelo nacido en San Cristóbal y Nieves, o nacido fuera de allí de un progenitor nacido allí?",
+              "anyOf": "ancestor",
+              "note": "Esta es la vía por abuelo, que se presenta con el Formulario D.1. Su progenitor no necesita tener ni haber tenido la ciudadanía. Se presume que un abuelo nacido en la Federación antes del 19 de septiembre de 1983 tenía el estatus de ciudadano británico o de ciudadano de los Territorios Británicos Dependientes que la sección exige, y su certificado de nacimiento de la Federación se acepta como prueba de ello."
+            },
+            {
+              "id": "records",
+              "text": "¿Puede reunir el expediente de linaje: su propio certificado de nacimiento con los nombres de ambos padres, el certificado de nacimiento de cada progenitor de la línea y, en una solicitud por abuelo, el certificado de nacimiento del abuelo, un documento por cada cambio de nombre en la línea, su pasaporte vigente o documento nacional de identidad, dos fotografías tamaño pasaporte de los últimos seis meses y certificados de antecedentes penales de los países en los que ha vivido?",
+              "dependsIf": "no",
+              "note": "El artículo 10 del Reglamento de 2026 establece la lista de documentos, y la carga de probar el linaje recae en todo momento sobre el solicitante: el Ministerio no acepta una afirmación de descendencia sin respaldo. La tasa es de XCD 1,350, no reembolsable en ninguna circunstancia, y la solicitud no se considera recibida hasta que se paga la tasa."
+            }
+          ],
+          "anyGroups": {
+            "ancestor": {
+              "note": "Se requiere al menos un ascendiente que califique: un progenitor por los motivos de las secciones 90, 91 o 3(2), o un abuelo en virtud de la sección 90(a) o (b). El artículo 8(4) del Reglamento de 2026 excluye a los ascendientes que llegaron a ser ciudadanos solo por registro en virtud de la sección 92 de la Constitución, por naturalización en virtud de la sección 6 de la Ley, por inversión en virtud de la sección 3(5) o en virtud de la propia sección 3A."
+            }
+          }
+        },
+        {
           "id": "investment",
           "name": "Ciudadanía por inversión",
           "source": "Guía de San Cristóbal y Nieves, «Opciones de ciudadanía directa de San Cristóbal y Nieves»",
@@ -4756,6 +4800,13 @@
     "age-65-dual-exception": "65 años o más, restablece con intención de residencia permanente, puede firmar el Juramento de No Ejercicio",
     "restoration-steps": "Puede completar los pasos de Declaración de Pérdida, residencia en el país y aprobación del Ministerio de Justicia",
     "records": "Puede documentarlo con extractos del registro familiar, declaración de pérdida y certificados apostillados"
+  },
+  "st-kitts-and-nevis/descent": {
+    "born-1983": "Nacido en el extranjero el 19 de septiembre de 1983 o después",
+    "adult": "18 años o más",
+    "parent-qualifies": "El progenitor es ciudadano en virtud de las ss. 90/91 de la Constitución o de un registro de la s. 3(2)",
+    "grandparent-qualifies": "El abuelo llegó a ser ciudadano en la Independencia en virtud de la s. 90(a) o (b)",
+    "records": "Puede reunir el expediente de linaje (certificados de nacimiento, documentos de cambio de nombre, pasaporte, fotografías, certificados de antecedentes penales)"
   },
   "st-kitts-and-nevis/investment": {
     "inv-sisc": "Puede aportar US$250,000 a la Contribución para un Estado Insular Sostenible",
