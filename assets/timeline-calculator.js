@@ -13,7 +13,8 @@
  * (a stated range), point (a single stated figure), max (a
  * one-sided maximum: a "no later than" date and no start), min
  * (a one-sided minimum: a "no earlier than" date and no end),
- * variant (bounds split by applicant type), statement (the
+ * variant (figures split by category: applicant type, kind of
+ * file, or category of child), statement (the
  * source states no decision timeline counted from a filing
  * date, so the statement is shown and nothing is computed).
  */
@@ -181,6 +182,7 @@
       "estimate": "The consulate lists the processing times recently observed at the Central Registry Office (Conservatoria dos Registos Centrais) in Lisbon: less than 6 months for minors, and more than 2 years for adults. It notes that times vary from case to case.",
       "conv": {
         "mode": "variant",
+        "variantPrompt": "The official statement for this route gives different figures for minors and adults.",
         "variants": {
           "minor": {
             "label": "Applicant is a minor",
@@ -222,7 +224,7 @@
       "routeType": "Descent",
       "guide": "france.html",
       "source": "Ministry of Justice (justice.gouv.fr), \"Certificat de nationalite francaise: what is changing\"",
-      "estimate": "The Ministry of Justice states that the decision period is fixed at six months, counted from the date of the receipt confirming that the complete file has been submitted.",
+      "estimate": "The Ministry of Justice states that the decision period is fixed at six months, counted from the date of the receipt confirming that the complete file has been submitted. The official service portal (service-public.fr) states that this six month period may be extended at most twice, by the same length each time, so a decision can take up to 18 months.",
       "conv": {
         "mode": "point",
         "months": 6,
@@ -296,6 +298,356 @@
         "businessDays": 20
       },
       "sourceUrl": "https://sre.gob.mx/naturalizacion-costos-y-tiempos"
+    },
+
+    /* romania-citizenship-reacquisition: Source wording: the National Citizenship Authority (ANC) "publishes average resolution times for reacquisition files, calculated on February 4, 2026: 2 years and 10 months for Article 10 files, 3 years and 10 months for Article 11 files, and 2 years and 5 months for minors". The three averages split by kind of file, so the calculator asks which applies and converts each separately as a point. */
+    /* romania-citizenship-reacquisition [art10]: Source wording: average resolution times "calculated on February 4, 2026: 2 years and 10 months for Article 10 files". Conversion: a single projected date at filing + 34 months, labeled as the published average. */
+    /* romania-citizenship-reacquisition [art11]: Source wording: average resolution times "calculated on February 4, 2026: 3 years and 10 months for Article 11 files". Conversion: a single projected date at filing + 46 months, labeled as the published average. */
+    /* romania-citizenship-reacquisition [minor]: Source wording: average resolution times "calculated on February 4, 2026: 2 years and 5 months for minors". Conversion: a single projected date at filing + 29 months, labeled as the published average. */
+    {
+      "country": "Romania",
+      "route": "Reacquisition of Romanian citizenship (redobandire): Articles 10 and 11, and minors",
+      "slug": "romania-citizenship-reacquisition",
+      "routeType": "Descent",
+      "guide": "romania.html",
+      "source": "National Citizenship Authority (Autoritatea Nationala pentru Cetatenie), guide to estimated resolution times for citizenship applications",
+      "estimate": "The National Citizenship Authority (ANC) publishes average resolution times for reacquisition files, calculated on February 4, 2026: 2 years and 10 months for Article 10 files, 3 years and 10 months for Article 11 files, and 2 years and 5 months for minors.",
+      "conv": {
+        "mode": "variant",
+        "variantPrompt": "The official statement for this route gives a different average resolution time for each kind of file.",
+        "variants": {
+          "art10": {
+            "label": "Article 10 file",
+            "mode": "point",
+            "months": 34,
+            "note": "The figure is the National Citizenship Authority average resolution time for this kind of file, calculated on 4 February 2026. An average is not a deadline: individual files finish sooner and later."
+          },
+          "art11": {
+            "label": "Article 11 file",
+            "mode": "point",
+            "months": 46,
+            "note": "The figure is the National Citizenship Authority average resolution time for this kind of file, calculated on 4 February 2026. An average is not a deadline: individual files finish sooner and later."
+          },
+          "minor": {
+            "label": "File for a minor",
+            "mode": "point",
+            "months": 29,
+            "note": "The figure is the National Citizenship Authority average resolution time for this kind of file, calculated on 4 February 2026. An average is not a deadline: individual files finish sooner and later."
+          }
+        }
+      },
+      "sourceUrl": "https://cetatenie.just.ro/ghid-informativ-partea-a-ii-a-timp-estimativ-de-solutionare-a-cererilor-de-cetatenie/"
+    },
+
+    /* slovakia-citizenship-grant-section-7: Source wording: the Ministry of the Interior "decides on an application for a grant of Slovak citizenship within 24 months at the latest from delivery of the application to the Ministry". One-sided maximum: only a "no later than" date is shown, filing + 24 months. The source states no typical time, so no window start is shown. */
+    {
+      "country": "Slovakia",
+      "route": "Grant of Slovak citizenship under Section 7 of the Citizenship Act",
+      "slug": "slovakia-citizenship-grant-section-7",
+      "routeType": "Descent",
+      "guide": "slovakia.html",
+      "source": "Ministry of the Interior of the Slovak Republic (minv.sk), grant of citizenship",
+      "estimate": "The Ministry of the Interior states that it decides on an application for a grant of Slovak citizenship within 24 months at the latest from delivery of the application to the Ministry. The Section 7 grant includes the Section 7(8) grant for descendants of former Czechoslovak citizens.",
+      "conv": {
+        "mode": "max",
+        "highMonths": 24
+      },
+      "sourceUrl": "https://www.minv.sk/?udelenie-statneho-obcianstva-slovenskej-republiky-ouke"
+    },
+
+    /* slovakia-citizenship-certificate: Source wording: a certificate of Slovak citizenship "is generally issued within 30 days of the application being filed", and can take longer where the consent of the Ministry is needed. One-sided maximum counted in days: only a "no later than" date is shown, filing + 30 days. The source states no typical time, so no window start is shown. */
+    {
+      "country": "Slovakia",
+      "route": "Certificate of Slovak citizenship under Section 9a (descent confirmation)",
+      "slug": "slovakia-citizenship-certificate",
+      "routeType": "Descent",
+      "guide": "slovakia.html",
+      "source": "Ministry of the Interior of the Slovak Republic (minv.sk), certificate of citizenship",
+      "estimate": "The Ministry of the Interior states that a certificate of Slovak citizenship is generally issued within 30 days of the application being filed. It can take longer where the consent of the Ministry is needed.",
+      "conv": {
+        "mode": "max",
+        "highDays": 30,
+        "note": "The ministry says \"generally\": where the consent of the Ministry is needed, the certificate can take longer than 30 days."
+      },
+      "sourceUrl": "https://www.minv.sk/?osvedcenie-o-statnom-obcianstve-slovenskej-republiky-ouke"
+    },
+
+    /* hungary-citizenship-verification: Source wording: the Consulate General in New York states that "the verification of citizenship procedure takes an average of 8 to 12 months". Conversion: window from filing + 8 months to filing + 12 months. The Brussels figure is noted on the result rather than converted, because the two consulates state different figures and this entry is sourced to New York. */
+    {
+      "country": "Hungary",
+      "route": "Verification of Hungarian citizenship (descent confirmation)",
+      "slug": "hungary-citizenship-verification",
+      "routeType": "Descent",
+      "guide": "hungary.html",
+      "source": "Consulate General of Hungary in New York, \"Verification of Hungarian citizenship\"",
+      "estimate": "Hungarian consulates state different figures for the same procedure. The Consulate General in New York states that the verification of citizenship procedure takes an average of 8 to 12 months. The Embassy in Brussels states that the procedure might take up to 6 to 8 months.",
+      "conv": {
+        "mode": "window",
+        "lowMonths": 8,
+        "highMonths": 12,
+        "note": "The Embassy in Brussels states a shorter figure for the same procedure: the procedure might take up to 6 to 8 months. The window above applies the New York consulate range, which is the source this entry quotes."
+      },
+      "sourceUrl": "https://newyork.mfa.gov.hu/en/verification-of-hun-citizenship"
+    },
+
+    /* hungary-simplified-naturalization: Source wording: the Consulate General in Toronto states that "the application takes about 6 to 12 months to process". Conversion: window from filing + 6 months to filing + 12 months. The Tel Aviv figure is noted on the result rather than converted, because the two consulates state different figures and this entry is sourced to Toronto. */
+    {
+      "country": "Hungary",
+      "route": "Simplified naturalization by ancestry",
+      "slug": "hungary-simplified-naturalization",
+      "routeType": "Descent",
+      "guide": "hungary.html",
+      "source": "Consulate General of Hungary in Toronto, \"Simplified Hungarian naturalization\"",
+      "estimate": "Hungarian consulates state different figures for simplified naturalization. The Consulate General in Toronto states that the application takes about 6 to 12 months to process. The Embassy in Tel Aviv states that the process usually takes 3 months, which can be extended by 60 days.",
+      "conv": {
+        "mode": "window",
+        "lowMonths": 6,
+        "highMonths": 12,
+        "note": "The Embassy in Tel Aviv states a shorter figure for the same procedure: the process usually takes 3 months, which can be extended by 60 days. The window above applies the Toronto consulate range, which is the source this entry quotes."
+      },
+      "sourceUrl": "https://toronto.mfa.gov.hu/en/simplified-hungarian-naturalization"
+    },
+
+    /* czech-republic-section-31-declaration: Source wording: the Consulate General in New York states that "processing takes approximately 3 to 6 months from the time the complete application is sent to the Czech Republic". Conversion: window from filing + 3 months to filing + 6 months. The Los Angeles figure is noted on the result because its clock starts at a different point. */
+    {
+      "country": "Czech Republic",
+      "route": "Declaration under Section 31 of Act No. 186/2013 Coll.",
+      "slug": "czech-republic-section-31-declaration",
+      "routeType": "Descent",
+      "guide": "czechia.html",
+      "source": "Consulate General of the Czech Republic in New York, citizenship by declaration under Section 31",
+      "estimate": "The Consulate General in New York states that processing takes approximately 3 to 6 months from the time the complete application is sent to the Czech Republic. The Consulate General in Los Angeles states approximately 4 to 6 months from submission. The two clocks start at different points.",
+      "conv": {
+        "mode": "window",
+        "lowMonths": 3,
+        "highMonths": 6,
+        "note": "The Consulate General in Los Angeles states approximately 4 to 6 months counted from submission. The New York clock starts when the complete application is sent to the Czech Republic, which can be later than the day you hand it in."
+      },
+      "sourceUrl": "https://mzv.gov.cz/consulate.newyork/en/visa_and_consular_information/consular_information/about_czech_citizenship_and_dual/new_citizenship_legislation_of_the_czech.html"
+    },
+
+    /* denmark-citizenship-proof-retention: Source wording: the current processing time in proof and retention cases "is approximately 13 to 15 months from receipt of the application at the Ministry", and the ministry target average is "around 12 months or less". Conversion: window from filing + 13 months to filing + 15 months, using the current figure rather than the target. */
+    {
+      "country": "Denmark",
+      "route": "Proof and retention of Danish citizenship",
+      "slug": "denmark-citizenship-proof-retention",
+      "routeType": "Descent",
+      "guide": "denmark.html",
+      "source": "Ministry of Immigration and Integration (uim.dk), retention of Danish citizenship",
+      "estimate": "The Ministry of Immigration and Integration states that the current processing time in proof and retention cases is approximately 13 to 15 months from receipt of the application at the Ministry. The Ministry's target average for these cases is around 12 months or less.",
+      "conv": {
+        "mode": "window",
+        "lowMonths": 13,
+        "highMonths": 15,
+        "note": "The ministry target average for these cases is around 12 months or less. The window above applies the current processing time the ministry states, not the target."
+      },
+      "sourceUrl": "https://uim.dk/statsborgerskab/danske-statsborgere/bevarelse-af-dansk-statsborgerskab/"
+    },
+
+    /* denmark-certificate-confirmation: Source wording: "the current processing time in certificate confirmation cases is 3 to 4 months". Conversion: window from filing + 3 months to filing + 4 months. */
+    {
+      "country": "Denmark",
+      "route": "Confirmation of a previously issued citizenship certificate (bevisbekraeftelse)",
+      "slug": "denmark-certificate-confirmation",
+      "routeType": "Descent",
+      "guide": "denmark.html",
+      "source": "Ministry of Immigration and Integration (uim.dk), proof of Danish citizenship",
+      "estimate": "The Ministry of Immigration and Integration states that the current processing time in certificate confirmation cases is 3 to 4 months.",
+      "conv": {
+        "mode": "window",
+        "lowMonths": 3,
+        "highMonths": 4
+      },
+      "sourceUrl": "https://uim.dk/statsborgerskab/danske-statsborgere/bevis-for-dansk-statsborgerskab/"
+    },
+
+    /* sweden-citizenship-by-notification: Source wording: the Swedish Migration Agency waiting-time statistics, "covering 75 percent of recently decided cases, state 6 months for children who become citizens through notification, 9 months for children with a Swedish parent, and 7 months for children of a Swedish father born abroad before 1 April 2015". The figures split by category of child, so the calculator asks which applies and converts each separately as a point. */
+    /* sweden-citizenship-by-notification [notification]: Source wording: the waiting-time statistics, covering 75 percent of recently decided cases, "state 6 months for children who become citizens through notification". Conversion: a single projected date at filing + 6 months, labeled as the 75 percent statistic. */
+    /* sweden-citizenship-by-notification [swedish-parent]: Source wording: the waiting-time statistics, covering 75 percent of recently decided cases, "state 9 months for children with a Swedish parent". Conversion: a single projected date at filing + 9 months, labeled as the 75 percent statistic. */
+    /* sweden-citizenship-by-notification [swedish-father]: Source wording: the waiting-time statistics, covering 75 percent of recently decided cases, "state 7 months for children of a Swedish father born abroad before 1 April 2015". Conversion: a single projected date at filing + 7 months, labeled as the 75 percent statistic. */
+    {
+      "country": "Sweden",
+      "route": "Citizenship by notification and for children with a Swedish parent",
+      "slug": "sweden-citizenship-by-notification",
+      "routeType": "Descent",
+      "guide": "sweden.html",
+      "source": "Swedish Migration Agency (migrationsverket.se), waiting times",
+      "estimate": "The Swedish Migration Agency's waiting-time statistics, covering 75 percent of recently decided cases, state 6 months for children who become citizens through notification, 9 months for children with a Swedish parent, and 7 months for children of a Swedish father born abroad before 1 April 2015.",
+      "conv": {
+        "mode": "variant",
+        "variantPrompt": "The official statement for this route gives a different waiting-time figure for each category of child.",
+        "variants": {
+          "notification": {
+            "label": "Child who becomes a citizen through notification",
+            "mode": "point",
+            "months": 6,
+            "note": "The figure is the Swedish Migration Agency waiting-time statistic for this category: the point by which 75 percent of recently decided cases were finished. It is not an average, and it is not a maximum: a quarter of cases took longer."
+          },
+          "swedish-parent": {
+            "label": "Child with a Swedish parent",
+            "mode": "point",
+            "months": 9,
+            "note": "The figure is the Swedish Migration Agency waiting-time statistic for this category: the point by which 75 percent of recently decided cases were finished. It is not an average, and it is not a maximum: a quarter of cases took longer."
+          },
+          "swedish-father": {
+            "label": "Child of a Swedish father born abroad before 1 April 2015",
+            "mode": "point",
+            "months": 7,
+            "note": "The figure is the Swedish Migration Agency waiting-time statistic for this category: the point by which 75 percent of recently decided cases were finished. It is not an average, and it is not a maximum: a quarter of cases took longer."
+          }
+        }
+      },
+      "sourceUrl": "https://www.migrationsverket.se/en/contact-us/waiting-times.html"
+    },
+
+    /* netherlands-option-procedure: Source wording: "the municipality has 13 weeks to decide on an option application. This decision period can be extended once by a maximum of 13 weeks." One-sided maximum counted in days: 13 weeks plus 13 weeks is 26 weeks, and 26 weeks is exactly 182 days, so only a "no later than" date is shown, filing + 182 days. The source states no typical time, so no window start is shown. */
+    {
+      "country": "Netherlands",
+      "route": "Option procedure (optieprocedure)",
+      "slug": "netherlands-option-procedure",
+      "routeType": "Descent",
+      "guide": "netherlands.html",
+      "source": "Government of the Netherlands, Single Digital Gateway service pages (sdg.government.nl)",
+      "estimate": "The Dutch government's official service pages state that the municipality has 13 weeks to decide on an option application. This decision period can be extended once by a maximum of 13 weeks.",
+      "conv": {
+        "mode": "max",
+        "highDays": 182,
+        "note": "The first decision period is 13 weeks, and many decisions arrive inside it. The date shown is the outer limit after the one extension of up to 13 weeks that the source allows."
+      },
+      "sourceUrl": "https://sdg.government.nl/government-services-in-the-netherlands/applying-for-dutch-citizenship-by-naturalisation-in-the-netherlands/municipality-hoorn"
+    },
+
+    /* norway-citizenship-notification: Source wording: "it normally takes 3 months from the time you deliver the documents to the police or the Norwegian foreign service mission until you receive a reply". Conversion: a single projected date at filing + 3 months, labeled approximate. */
+    {
+      "country": "Norway",
+      "route": "Notification of citizenship for former Norwegian citizens",
+      "slug": "norway-citizenship-notification",
+      "routeType": "Descent",
+      "guide": "norway.html",
+      "source": "Norwegian Directorate of Immigration (udi.no), waiting time for citizenship notifications",
+      "estimate": "The Norwegian Directorate of Immigration (UDI) states that it normally takes 3 months from the time you deliver the documents to the police or the Norwegian foreign service mission until you receive a reply.",
+      "conv": {
+        "mode": "point",
+        "months": 3,
+        "note": "The UDI counts the 3 months from the day you deliver the documents to the police or the Norwegian foreign service mission, which is the filing date this calculator works from."
+      },
+      "sourceUrl": "https://www.udi.no/en/waiting-time/citizenship/?c=pol&h=2"
+    },
+
+    /* switzerland-facilitated-naturalization: Source wording: the Swiss representation abroad "submits its inquiry report to the SEM within twelve months of the application being filed", and "the SEM decides, in principle, within twelve months of receiving that report. The two stated periods run one after the other." One-sided maximum: because the periods are sequential, the outer date the statement supports is filing + 24 months, and only that "no later than" date is shown. The source states no typical time, so no window start is shown. */
+    {
+      "country": "Switzerland",
+      "route": "Facilitated naturalization from abroad: foreign child of a Swiss parent (Article 51)",
+      "slug": "switzerland-facilitated-naturalization",
+      "routeType": "Descent",
+      "guide": "switzerland.html",
+      "source": "State Secretariat for Migration (sem.admin.ch), Nationality Handbook, Chapter 6",
+      "estimate": "The State Secretariat for Migration's Nationality Handbook states that the Swiss representation abroad submits its inquiry report to the SEM within twelve months of the application being filed, and that the SEM decides, in principle, within twelve months of receiving that report. The two stated periods run one after the other.",
+      "conv": {
+        "mode": "max",
+        "highMonths": 24,
+        "note": "The 24 months is the sum of the two stated 12 month periods, not a single deadline the source states. The SEM period is stated \"in principle\", so a real file can run past the combined figure."
+      },
+      "sourceUrl": "https://www.sem.admin.ch/dam/fr/sd-web/pqTaItugeFp1/hb-bueg20-kap6.pdf"
+    },
+
+    /* argentina-nationality-option: Source wording states two document times that run after the option is granted: for minors, the definitive Argentine birth certificate "can take approximately 12 months to arrive from the Central Civil Registry in Buenos Aires", and for adults, the DNI issued in Argentina and shipped to the consulate takes approximately 2 months. Both figures time the delivery of a document after the decision, not a decision time counted from a filing date, so no window is computed. */
+    {
+      "country": "Argentina",
+      "route": "Option for Argentine nationality (opcion por la nacionalidad argentina)",
+      "slug": "argentina-nationality-option",
+      "routeType": "Descent",
+      "guide": "argentina.html",
+      "source": "Consulate General of Argentina in Montevideo (cancilleria.gob.ar), option for Argentine nationality",
+      "estimate": "The Consulate General in Montevideo states two document times for the option. For minors, the definitive Argentine birth certificate can take approximately 12 months to arrive from the Central Civil Registry in Buenos Aires. For adults, the DNI issued in Argentina and shipped to the consulate takes approximately 2 months. Both figures cover delivery of a document after the option is granted.",
+      "conv": {
+        "mode": "statement"
+      },
+      "sourceUrl": "https://cmdeo.cancilleria.gob.ar/es/node/770"
+    },
+
+    /* chile-birth-registration: Source wording: consular birth registration "takes 12 to 18 months", stated for children under 6, for ages 7 to 17, and for adults. Conversion: window from filing + 12 months to filing + 18 months. */
+    {
+      "country": "Chile",
+      "route": "Consular birth registration for children of Chilean parents",
+      "slug": "chile-birth-registration",
+      "routeType": "Descent",
+      "guide": "chile.html",
+      "source": "Consulate General of Chile in Madrid (chile.gob.cl), civil registry procedures",
+      "estimate": "The Consulate General in Madrid states that consular birth registration takes 12 to 18 months, and that the exact completion date cannot be guaranteed. The consulate states the same figure for children under 6, for ages 7 to 17, and for adults.",
+      "conv": {
+        "mode": "window",
+        "lowMonths": 12,
+        "highMonths": 18,
+        "note": "The consulate states that the exact completion date cannot be guaranteed."
+      },
+      "sourceUrl": "https://www.chile.gob.cl/madrid/tramites-del-registro-civil-de-chile"
+    },
+
+    /* south-africa-citizenship-determination: Source wording: "the average processing time for a determination of South African citizenship is six months". Conversion: a single projected date at filing + 6 months, labeled as the stated average. */
+    {
+      "country": "South Africa",
+      "route": "Determination of South African citizenship (Form DHA-529)",
+      "slug": "south-africa-citizenship-determination",
+      "routeType": "Descent",
+      "guide": "south-africa.html",
+      "source": "Embassy of South Africa in Berne (dirco.gov.za), determination of South African citizenship",
+      "estimate": "The Embassy in Berne states that the average processing time for a determination of South African citizenship is six months.",
+      "conv": {
+        "mode": "point",
+        "months": 6
+      },
+      "sourceUrl": "https://dirco.gov.za/berne/determination-of-south-african-citizenship/"
+    },
+
+    /* south-africa-birth-registration: Source wording: "birth registration and a passport application take approximately 12 months to be finalised". Conversion: a single projected date at filing + 12 months, labeled approximate. */
+    {
+      "country": "South Africa",
+      "route": "Birth registration abroad (with passport application)",
+      "slug": "south-africa-birth-registration",
+      "routeType": "Descent",
+      "guide": "south-africa.html",
+      "source": "High Commission of South Africa in Canberra (dirco.gov.za), birth registration",
+      "estimate": "The High Commission in Canberra states that birth registration and a passport application take approximately 12 months to be finalised.",
+      "conv": {
+        "mode": "point",
+        "months": 12
+      },
+      "sourceUrl": "https://dirco.gov.za/canberra/south-african-birth-registration-and-birth-certificate/"
+    },
+
+    /* mexico-consular-birth-registration: Source wording: "if the documentation is correct, the person being registered obtains Mexican nationality on the same day as the appointment". Conversion: a single projected date on the filing date itself, filing + 0 months. This route is separate from the declaration of Mexican nationality, which has its own entry. */
+    {
+      "country": "Mexico",
+      "route": "Consular birth registration (doble nacionalidad)",
+      "slug": "mexico-consular-birth-registration",
+      "routeType": "Descent",
+      "guide": "mexico.html",
+      "source": "Consulate of Mexico in Kansas City (consulmex.sre.gob.mx), doble nacionalidad",
+      "estimate": "The Consulate in Kansas City states that, if the documentation is correct, the person being registered obtains Mexican nationality on the same day as the appointment. The appointment lasts approximately 2 hours. This route is different from the declaration of Mexican nationality, which the SRE answers within a maximum of 20 business days.",
+      "conv": {
+        "mode": "point",
+        "months": 0,
+        "note": "The consulate states the same-day result for an appointment where the documentation is correct. The appointment itself lasts approximately 2 hours."
+      },
+      "sourceUrl": "https://consulmex.sre.gob.mx/kansascity/index.php/doble-nacionalidad"
+    },
+
+    /* bulgaria-citizenship-by-origin: Source wording: "the whole procedure lasts a minimum of one year after the documents are registered with the Ministry of Justice, and that it may be longer. The source states a floor, not an expected completion time." One-sided minimum: only a "no earlier than" date is shown, filing + 12 months. The source states no maximum, so no window end is shown. */
+    {
+      "country": "Bulgaria",
+      "route": "Citizenship by Bulgarian origin (Article 15)",
+      "slug": "bulgaria-citizenship-by-origin",
+      "routeType": "Descent",
+      "guide": "bulgaria.html",
+      "source": "Ministry of Justice document list, hosted by the Ministry of Foreign Affairs (mfa.bg)",
+      "estimate": "The Ministry of Justice document list states that the whole procedure lasts a minimum of one year after the documents are registered with the Ministry of Justice, and that it may be longer. The source states a floor, not an expected completion time.",
+      "conv": {
+        "mode": "min",
+        "lowMonths": 12,
+        "note": "The source states a floor, not an expected completion time, and states no maximum. Files run past the date shown; the source does not say by how much."
+      },
+      "sourceUrl": "https://www.mfa.bg/upload/2125/Bulgarian%20citizenship.pdf"
     }
   ];
 
@@ -399,10 +751,30 @@
       routeSelect.appendChild(group);
     });
 
+    var variantLabel = document.getElementById('calc-variant-label');
+    var variantOptions = document.getElementById('calc-variant-options');
+
     function syncVariant() {
       var entry = bySlug[routeSelect.value];
       var show = !!(entry && entry.conv.mode === 'variant');
       variantWrap.hidden = !show;
+      if (!show) return;
+      variantLabel.textContent = entry.conv.variantPrompt ||
+        'The official statement for this route gives different figures for different kinds of case.';
+      variantOptions.innerHTML = '';
+      Object.keys(entry.conv.variants).forEach(function (key) {
+        var item = el('div', 'choice-item');
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.id = 'calc-app-' + key;
+        input.name = 'calc-applicant';
+        input.value = key;
+        var label = el('label', null, entry.conv.variants[key].label);
+        label.htmlFor = input.id;
+        item.appendChild(input);
+        item.appendChild(label);
+        variantOptions.appendChild(item);
+      });
     }
     routeSelect.addEventListener('change', syncVariant);
     syncVariant();
@@ -410,6 +782,7 @@
     function progressBlock(filed, today, scaleEnd, framing) {
       var wrap = el('div', 'calc-progress');
       var pct = Math.round(100 * (today - filed) / (scaleEnd - filed));
+      if (isNaN(pct)) pct = 100;
       if (pct < 0) pct = 0;
       if (pct > 100) pct = 100;
       var barOuter = el('div', 'calc-bar');
@@ -441,7 +814,7 @@
         var checked = root.querySelector('input[name="calc-applicant"]:checked');
         if (!checked) {
           resultWrap.appendChild(el('p', 'calc-message',
-            'This route states different figures for minors and adults. Choose which applies, then run the calculator again.'));
+            'This route states different figures for different kinds of case. Choose which applies, then run the calculator again.'));
           return;
         }
         variantKey = checked.value;
@@ -522,6 +895,19 @@
             ? 'That date is ' + durationText(today, bdEnd) + ' from now, on the stated maximum.'
             : 'The stated maximum has now passed. The maximum is a general statement about the route, and the answer date on your own file is the one that counts.';
           resultWrap.appendChild(progressBlock(filed, today, scaleEnd, bframing));
+        }
+      } else if (conv.mode === 'max' && conv.highDays != null) {
+        var hdEnd = addDays(filed, conv.highDays);
+        scaleEnd = hdEnd;
+        resultWrap.appendChild(el('p', null,
+          'The official statement gives a maximum of ' + conv.highDays +
+          ' days and no typical time. Applied to your filing date, the stated maximum runs out on ' +
+          fmt(hdEnd) + '. Your decision can arrive any time before that date. The source states no start to the window, so this tool does not invent one.'));
+        if (!filedInFuture) {
+          var dframing = today <= hdEnd
+            ? 'That date is ' + durationText(today, hdEnd) + ' from now, on the stated maximum.'
+            : 'The stated maximum has now passed. A maximum in a general statement is not a deadline the office owes any one file, and cases do run past one.';
+          resultWrap.appendChild(progressBlock(filed, today, scaleEnd, dframing));
         }
       } else if (conv.mode === 'max') {
         var highMonths = conv.highMonths;

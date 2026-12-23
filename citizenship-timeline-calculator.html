@@ -52,7 +52,7 @@
             "name": "What does this calculator do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It takes the official processing estimate for one of the sixteen routes on the Processing Times Tracker and applies it to the filing date you enter. The result is the date or window that the official statement points to for a case filed on that day, with the official statement quoted in full so you can see exactly what the arithmetic rests on."
+              "text": "It takes the official processing estimate for one of the thirty-four routes on the Processing Times Tracker and applies it to the filing date you enter. The result is the date or window that the official statement points to for a case filed on that day, with the official statement quoted in full so you can see exactly what the arithmetic rests on."
             }
           },
           {
@@ -207,10 +207,10 @@
         <article class="editorial-column">
 
           <p class="lead">
-            The <a href="processing-times.html">Processing Times Tracker</a> lists the processing timeline each deciding office states for its own route. This calculator makes that figure personal: pick one of the sixteen tracked routes, enter the date you filed or plan to file, and it applies the official statement to your date. You get the projected window the statement points to, where you sit in that window today, and the official statement itself, quoted in full, so you can see exactly what the dates rest on.
+            The <a href="processing-times.html">Processing Times Tracker</a> lists the processing timeline each deciding office states for its own route. This calculator makes that figure personal: pick one of the thirty-four tracked routes, enter the date you filed or plan to file, and it applies the official statement to your date. You get the projected window the statement points to, where you sit in that window today, and the official statement itself, quoted in full, so you can see exactly what the dates rest on.
           </p>
           <p>
-            Read the result the way the source wrote it. Some offices state a range, some state one figure, some state a maximum, and some state a minimum, and the calculator keeps that shape instead of rounding a one-sided statement into a tidy window. Two of the sixteen routes state no decision timeline counted from a filing date at all; for those, the calculator shows the statement and computes nothing. Nothing you enter here is submitted or stored: the arithmetic happens in your browser.
+            Read the result the way the source wrote it. Some offices state a range, some state one figure, some state a maximum, and some state a minimum, and the calculator keeps that shape instead of rounding a one-sided statement into a tidy window. Three of the thirty-four routes state no decision timeline counted from a filing date at all; for those, the calculator shows the statement and computes nothing. Nothing you enter here is submitted or stored: the arithmetic happens in your browser.
           </p>
 
           <div class="calc-tool" id="timeline-calculator">
@@ -221,15 +221,8 @@
               </select>
             </div>
             <div class="tracker-field" id="calc-variant" hidden>
-              <p class="calc-variant-label">The official statement for this route gives different figures for minors and adults.</p>
-              <div class="choice-item">
-                <input type="radio" id="calc-app-minor" name="calc-applicant" value="minor">
-                <label for="calc-app-minor">Applicant is a minor</label>
-              </div>
-              <div class="choice-item">
-                <input type="radio" id="calc-app-adult" name="calc-applicant" value="adult">
-                <label for="calc-app-adult">Applicant is an adult</label>
-              </div>
+              <p class="calc-variant-label" id="calc-variant-label"></p>
+              <div id="calc-variant-options"></div>
             </div>
             <div class="tracker-field">
               <label for="calc-filed">Filing date</label>
@@ -241,7 +234,7 @@
 
           <noscript>
             <p>
-              The calculator needs JavaScript. The figures it works from are on the <a href="processing-times.html">Processing Times Tracker</a>: Italy's consular network states a maximum of 24 months for descent recognition, and 36 months for applications submitted in 2026 onwards. Germany's federal service portal states 2 to 3 years for Section 5 declarations and 1 to 1.5 years for citizenship certificates. Ireland's Department of Foreign Affairs states Foreign Birth Registration is currently taking approximately 12 months. Mexico's SRE states a maximum response time of 20 business days for a nationality declaration. The tracker quotes all sixteen official statements in full.
+              The calculator needs JavaScript. The figures it works from are on the <a href="processing-times.html">Processing Times Tracker</a>: Italy's consular network states a maximum of 24 months for descent recognition, and 36 months for applications submitted in 2026 onwards. Germany's federal service portal states 2 to 3 years for Section 5 declarations and 1 to 1.5 years for citizenship certificates. Ireland's Department of Foreign Affairs states Foreign Birth Registration is currently taking approximately 12 months. Mexico's SRE states a maximum response time of 20 business days for a nationality declaration. Romania's National Citizenship Authority publishes average resolution times of 2 years and 10 months for Article 10 files, 3 years and 10 months for Article 11 files, and 2 years and 5 months for minors. The tracker quotes all thirty-four official statements in full.
             </p>
           </noscript>
 
@@ -261,7 +254,7 @@
               <div class="faq-item">
                 <h3>What does this calculator do?</h3>
                 <p>
-                  It takes the official processing estimate for one of the sixteen routes on the Processing Times Tracker and applies it to the filing date you enter. The result is the date or window that the official statement points to for a case filed on that day, with the official statement quoted in full so you can see exactly what the arithmetic rests on.
+                  It takes the official processing estimate for one of the thirty-four routes on the Processing Times Tracker and applies it to the filing date you enter. The result is the date or window that the official statement points to for a case filed on that day, with the official statement quoted in full so you can see exactly what the arithmetic rests on.
                 </p>
               </div>
               <div class="faq-item">
